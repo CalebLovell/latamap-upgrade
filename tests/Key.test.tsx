@@ -12,8 +12,8 @@ vi.mock("@tanstack/react-router", () => ({
 	}),
 }));
 
-import { Key } from "~/components/Key";
-import { leaningLabels } from "~/data/types";
+import { Key, keyLeanings, keyRegimes } from "~/components/Key";
+import { leaningLabels, leanings } from "~/data/types";
 
 afterEach(() => {
 	cleanup();
@@ -27,29 +27,33 @@ describe("Key", () => {
 		expect(container).toBeEmptyDOMElement();
 	});
 
-	it("renders a label for every leaning, with 'None' moved to the end", () => {
+	it("renders the three-category leanings, with 'None' last", () => {
 		render(<Key />);
-		const labels = screen.getAllByText(
-			new RegExp(Object.values(leaningLabels).join("|")),
-		);
-		expect(labels).toHaveLength(Object.keys(leaningLabels).length);
-		expect(labels[labels.length - 1]).toHaveTextContent(leaningLabels[0]);
-		expect(labels[0]).not.toHaveTextContent(leaningLabels[0]);
+		const labels = keyLeanings.map((l) => screen.getByText(leaningLabels[l]));
+		expect(labels).toHaveLength(6);
+		expect(keyLeanings[keyLeanings.length - 1]).toBe(leanings.NONE);
+		expect(screen.queryByText(leaningLabels[leanings.FAR_LEFT])).toBeNull();
 	});
 
-	it("uses the default color scheme's Far Left color when scheme is 'default'", () => {
-		searchValue = { key: true, scheme: "default" };
+	it("renders the autocracy patterns and a no-data entry", () => {
 		render(<Key />);
-		const farLeft = screen.getByText(leaningLabels[1]);
-		const swatch = farLeft.previousElementSibling as HTMLElement;
-		expect(swatch.style.backgroundColor).toBe("rgb(157, 0, 0)");
+		for (const { label } of keyRegimes)
+			expect(screen.getByText(label)).toBeInTheDocument();
+		expect(screen.getByText("No Data")).toBeInTheDocument();
 	});
 
-	it("uses the inverted color scheme's Far Left color when scheme is 'inverted'", () => {
+	it("uses the default color scheme's Left color when scheme is 'default'", () => {
+		render(<Key />);
+		const left = screen.getByText(leaningLabels[leanings.LEFT]);
+		const swatch = left.previousElementSibling as HTMLElement;
+		expect(swatch.style.backgroundColor).toBe("rgb(215, 17, 27)");
+	});
+
+	it("uses the inverted color scheme's Left color when scheme is 'inverted'", () => {
 		searchValue = { key: true, scheme: "inverted" };
 		render(<Key />);
-		const farLeft = screen.getByText(leaningLabels[1]);
-		const swatch = farLeft.previousElementSibling as HTMLElement;
-		expect(swatch.style.backgroundColor).toBe("rgb(0, 96, 147)");
+		const left = screen.getByText(leaningLabels[leanings.LEFT]);
+		const swatch = left.previousElementSibling as HTMLElement;
+		expect(swatch.style.backgroundColor).toBe("rgb(28, 133, 196)");
 	});
 });

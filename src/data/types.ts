@@ -4,6 +4,8 @@ export type LeaderReturn = {
 	name: string;
 	party: string;
 	leaning: number;
+	leaningSource: string;
+	leaningSourceUrl: string | null;
 	tookOffice: Date;
 	leftOffice: Date | null;
 	Country: { name: string };
@@ -15,8 +17,108 @@ export type LeaderSeed = {
 	name: string;
 	party: string;
 	leaning: number;
+	leaningSource: SourceKey;
+	leaningSourceUrl: string;
 	tookOffice: string;
 	leftOffice: string | null;
+};
+
+export type RegimePeriodReturn = {
+	regime: number;
+	startYear: number;
+	endYear: number | null;
+	source: string;
+	sourceUrl: string | null;
+	Country: { name: string };
+};
+
+export type RegimePeriodSeed = {
+	countryId: number;
+	regime: number;
+	startYear: number;
+	endYear: number | null;
+	source: SourceKey;
+	sourceUrl: string;
+};
+
+/** Who coded a value. Every leaning and regime row names one of these. */
+export const sources = {
+	herre: {
+		name: `Herre (2023), Global Leader Ideology`,
+		shortName: `Herre 2023`,
+		description: `Peer-reviewed dataset coding each leader's economic ideology, 1945–2020.`,
+		url: `https://doi.org/10.1017/S0007123422000217`,
+	},
+	lied: {
+		name: `Lexical Index of Electoral Democracy (LIED)`,
+		shortName: `LIED`,
+		description: `Rule-based regime classification by Skaaning, Gerring and Bartusevičius, built only from yes/no facts about elections, parties and suffrage. Published by Our World in Data.`,
+		url: `https://doi.org/10.1177/0010414015581050`,
+	},
+	latamap: {
+		name: `Latamap`,
+		shortName: `Latamap (Wikipedia)`,
+		description: `Coded by Latamap from Wikipedia party descriptions. Not yet checked against an academic source.`,
+		url: null,
+	},
+} as const;
+
+export type SourceKey = keyof typeof sources;
+
+export const getSource = (key: string) =>
+	key in sources ? sources[key as SourceKey] : sources.latamap;
+
+/** LIED regime categories, ordered from least to most democratic (as published by Our World in Data). */
+export const regimes = {
+	NON_ELECTORAL_AUTOCRACY: 0,
+	ONE_PARTY_AUTOCRACY: 1,
+	MULTI_PARTY_AUTOCRACY_UNELECTED_EXECUTIVE: 2,
+	MULTI_PARTY_AUTOCRACY: 3,
+	EXCLUSIVE_DEMOCRACY: 4,
+	MALE_DEMOCRACY: 5,
+	ELECTORAL_DEMOCRACY: 6,
+	FULL_DEMOCRACY: 7,
+} as const;
+
+export const regimeLabels = {
+	0: `Non-Electoral Autocracy`,
+	1: `One-Party Autocracy`,
+	2: `Multi-Party Autocracy (Unelected Executive)`,
+	3: `Multi-Party Autocracy`,
+	4: `Exclusive Democracy`,
+	5: `Male-Only Democracy`,
+	6: `Electoral Democracy`,
+	7: `Full Democracy`,
+};
+
+/** Map overlay patterns (see RegimePatterns): cross-hatch where no opposition may compete, single hatch where it may but the regime is still an autocracy. */
+export const regimePatterns = {
+	closed: `regime-closed-autocracy`,
+	multiParty: `regime-multi-party-autocracy`,
+} as const;
+
+export const regimePatternIds: Record<number, string | undefined> = {
+	0: regimePatterns.closed,
+	1: regimePatterns.closed,
+	2: regimePatterns.multiParty,
+	3: regimePatterns.multiParty,
+};
+
+/** Fill for countries with no leader data at the selected date. */
+export const noDataColor = `rgb(229,231,235)`;
+
+export const getRegimeByDate = (
+	periods: RegimePeriodReturn[],
+	country: string,
+	date: Date,
+) => {
+	const year = date.getFullYear();
+	return periods.find(
+		(p) =>
+			p.Country.name === country &&
+			p.startYear <= year &&
+			(p.endYear === null || year <= p.endYear),
+	);
 };
 
 export const leanings = {
@@ -30,18 +132,18 @@ export const leanings = {
 	FAR_RIGHT: 7,
 	MILITARY: 8,
 	MONARCHY: 9,
-};
+} as const;
 
 export const leaningLabels = {
 	0: `None`,
 	1: `Far Left`,
-	2: `Left Wing`,
+	2: `Left`,
 	3: `Center Left`,
-	4: `Center / Independent`,
+	4: `Center`,
 	5: `Center Right`,
-	6: `Right Wing`,
+	6: `Right`,
 	7: `Far Right`,
-	8: `Military Non-Aligned`,
+	8: `Military`,
 	9: `Monarchy`,
 };
 

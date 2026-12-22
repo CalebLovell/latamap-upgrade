@@ -3,6 +3,9 @@ import { createMockLeader } from "./factories";
 import {
 	getLeadersByDate,
 	getLeaningColors,
+	getRegimeByDate,
+	regimePatternIds,
+	regimes,
 	leaningLabels,
 	leanings,
 } from "~/data/types";
@@ -126,5 +129,41 @@ describe("constants", () => {
 				leaningLabels[value as keyof typeof leaningLabels],
 			).toBeDefined();
 		}
+	});
+});
+
+describe("getRegimeByDate", () => {
+	const period = (regime: number, startYear: number, endYear: number | null) => ({
+		regime,
+		startYear,
+		endYear,
+		source: "lied",
+		sourceUrl: null,
+		Country: { name: "Venezuela" },
+	});
+	const periods = [period(2, 1959, 2001), period(1, 2002, null)];
+
+	it("finds the period containing the date's year", () => {
+		expect(getRegimeByDate(periods, "Venezuela", new Date(2001, 11, 31))?.regime).toBe(2);
+		expect(getRegimeByDate(periods, "Venezuela", new Date(2002, 0, 1))?.regime).toBe(1);
+	});
+
+	it("treats a null end year as still current", () => {
+		expect(getRegimeByDate(periods, "Venezuela", new Date(2026, 5, 1))?.regime).toBe(1);
+	});
+
+	it("hatches only the autocracy categories", () => {
+		const hatched = Object.values(regimes).filter((r) => regimePatternIds[r]);
+		expect(hatched).toEqual([
+			regimes.NON_ELECTORAL_AUTOCRACY,
+			regimes.ONE_PARTY_AUTOCRACY,
+			regimes.MULTI_PARTY_AUTOCRACY_UNELECTED_EXECUTIVE,
+			regimes.MULTI_PARTY_AUTOCRACY,
+		]);
+	});
+
+	it("returns undefined outside coverage or for other countries", () => {
+		expect(getRegimeByDate(periods, "Venezuela", new Date(1900, 0, 1))).toBeUndefined();
+		expect(getRegimeByDate(periods, "Chile", new Date(2010, 0, 1))).toBeUndefined();
 	});
 });

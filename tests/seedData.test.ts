@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { countryNames } from "~/data/map";
-import { type LeaderSeed, leanings } from "~/data/types";
+import { type LeaderSeed, leanings, regimes, sources } from "~/data/types";
 import { countries, leaders, parseSeedDate } from "../prisma/seed/leaders";
+import { regimePeriods } from "../prisma/seed/regimes";
 
 const describeLeader = (l: LeaderSeed) => `${l.id} ${l.name}`;
 
@@ -39,6 +40,27 @@ describe("seed data", () => {
 		const known = new Set<number>(Object.values(leanings));
 		const unknown = leaders.filter((l) => !known.has(l.leaning));
 		expect(unknown.map(describeLeader)).toEqual([]);
+	});
+
+	it("only uses the three-category leanings (plus non-ideological ones)", () => {
+		const allowed = new Set<number>([
+			leanings.NONE,
+			leanings.LEFT,
+			leanings.CENTRIST,
+			leanings.RIGHT,
+			leanings.MILITARY,
+			leanings.MONARCHY,
+		]);
+		const bad = leaders.filter((l) => !allowed.has(l.leaning));
+		expect(bad.map(describeLeader)).toEqual([]);
+	});
+
+	it("names a known source with a link for every leaning", () => {
+		const bad = leaders.filter(
+			(l) =>
+				!(l.leaningSource in sources) || !l.leaningSourceUrl.startsWith("https://"),
+		);
+		expect(bad.map(describeLeader)).toEqual([]);
 	});
 
 	it("has no blank or untrimmed names and parties", () => {
@@ -101,6 +123,37 @@ describe("seed data", () => {
 					problems.push(
 						`overlap: ${describeLeader(prev)} left ${prev.leftOffice}, ${describeLeader(next)} took ${next.tookOffice}`,
 					);
+			}
+			expect(problems).toEqual([]);
+		});
+	});
+
+	describe("regime periods", () => {
+		it("only uses known regimes, sources and countries", () => {
+			const known = new Set<number>(Object.values(regimes));
+			const ids = new Set(countries.map((c) => c.id));
+			const bad = regimePeriods.filter(
+				(p) =>
+					!known.has(p.regime) || !(p.source in sources) || !ids.has(p.countryId),
+			);
+			expect(bad).toEqual([]);
+		});
+
+		it("never overlaps within a country (gaps are years LIED does not code)", () => {
+			const problems: string[] = [];
+			for (const id of new Set(regimePeriods.map((p) => p.countryId))) {
+				const runs = regimePeriods
+					.filter((p) => p.countryId === id)
+					.sort((a, b) => a.startYear - b.startYear);
+				runs.forEach((p, i) => {
+					if (p.endYear !== null && p.endYear < p.startYear)
+						problems.push(`${id}: ${p.startYear}-${p.endYear} reversed`);
+					const next = runs[i + 1];
+					if (next && (p.endYear === null || p.endYear >= next.startYear))
+						problems.push(`${id}: ${p.endYear} -> ${next.startYear}`);
+					if (!next && p.endYear !== null)
+						problems.push(`${id}: last period ends ${p.endYear}`);
+				});
 			}
 			expect(problems).toEqual([]);
 		});
