@@ -6,6 +6,7 @@ dist-ssr
 .claude/settings.local.json
 count.txt
 .env
+.env.prod
 .nitro
 .tanstack
 .wrangler
