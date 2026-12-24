@@ -61,7 +61,7 @@ export const Key = () => {
 						<p className={labelClass}>{leaningLabels[leaning]}</p>
 					</div>
 				))}
-				<div className="mt-2 border-gray-300 border-t pt-1">
+				<div className="mt-2 border-t border-gray-300 pt-1">
 					<svg className="absolute h-0 w-0" aria-hidden="true">
 						<RegimePatterns idSuffix="-key" />
 					</svg>
