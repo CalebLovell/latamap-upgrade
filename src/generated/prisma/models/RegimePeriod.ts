@@ -636,7 +636,7 @@ export type $RegimePeriodPayload<ExtArgs extends runtime.Types.Extensions.Intern
     id: number
     countryId: number
     /**
-     * 0 closed autocracy, 1 electoral autocracy, 2 electoral democracy, 3 liberal democracy
+     * LIED category 0-7, least to most democratic: `regimes` in src/data/types.ts
      */
     regime: number
     startYear: number

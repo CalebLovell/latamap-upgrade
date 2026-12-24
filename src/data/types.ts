@@ -41,25 +41,28 @@ export type RegimePeriodSeed = {
 	sourceUrl: string;
 };
 
-/** Who coded a value. Every leaning and regime row names one of these. */
+/** Who coded a value. Every leaning and regime row names one of these. `leaningLabel` says what the source's leanings measure (null = it codes none). */
 export const sources = {
 	herre: {
 		name: `Herre (2023), Global Leader Ideology`,
 		shortName: `Herre 2023`,
 		description: `Peer-reviewed dataset coding each leader's economic ideology, 1945–2020.`,
 		url: `https://doi.org/10.1017/S0007123422000217`,
+		leaningLabel: `Economic Leaning`,
 	},
 	lied: {
 		name: `Lexical Index of Electoral Democracy (LIED)`,
 		shortName: `LIED`,
 		description: `Rule-based regime classification by Skaaning, Gerring and Bartusevičius, built only from yes/no facts about elections, parties and suffrage. Published by Our World in Data.`,
 		url: `https://doi.org/10.1177/0010414015581050`,
+		leaningLabel: null,
 	},
 	latamap: {
 		name: `Latamap`,
 		shortName: `Latamap (Wikipedia)`,
 		description: `Coded by Latamap from Wikipedia party descriptions. Not yet checked against an academic source.`,
 		url: null,
+		leaningLabel: `Political Leaning`,
 	},
 } as const;
 

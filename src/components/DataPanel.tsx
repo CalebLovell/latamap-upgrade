@@ -74,6 +74,9 @@ export const DataPanel = () => {
 		leader?.leaning != null
 			? leaningLabels[leader.leaning as keyof typeof leaningLabels]
 			: `-`;
+	const leaningLabel =
+		(leader && getSource(leader.leaningSource).leaningLabel) ??
+		`Political Leaning`;
 	const inOffice = `${leader?.tookOffice ? formatDate(leader?.tookOffice) : ``} - ${
 		leader?.leftOffice
 			? formatDate(leader?.leftOffice)
@@ -162,7 +165,7 @@ export const DataPanel = () => {
 								</div>
 								<div className="flex w-full flex-none items-center gap-x-1">
 									<dt className="flex-none">
-										<span className="sr-only">Political Leaning</span>
+										<span className="sr-only">{leaningLabel}</span>
 										<LightBulbIcon
 											className="h-5 w-4 text-gray-600"
 											aria-hidden="true"
@@ -170,6 +173,14 @@ export const DataPanel = () => {
 									</dt>
 									<dd className="text-xs leading-tight text-gray-800 md:text-sm">
 										{leaning}
+										{leader.leaningSource === `herre` ? (
+											<span
+												aria-hidden="true"
+												className="block text-[10px] leading-tight text-gray-500 md:text-xs"
+											>
+												{leaningLabel}
+											</span>
+										) : null}
 										<SourceLink
 											source={leader.leaningSource}
 											url={leader.leaningSourceUrl}

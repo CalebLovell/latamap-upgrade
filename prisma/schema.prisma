@@ -19,7 +19,7 @@ model Country {
 model RegimePeriod {
    id        Int     @id @default(autoincrement())
    countryId Int
-   /// 0 closed autocracy, 1 electoral autocracy, 2 electoral democracy, 3 liberal democracy
+   /// LIED category 0-7, least to most democratic: `regimes` in src/data/types.ts
    regime    Int
    startYear Int
    /// null = still current as of the latest data release
