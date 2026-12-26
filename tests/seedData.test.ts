@@ -203,6 +203,25 @@ describe("seed data", () => {
 			expect(runs(9).length).toBeGreaterThan(0);
 		});
 
+		it("gives places governed from another country that country's government type", () => {
+			const type = (countryId: number, year: number) =>
+				regimePeriods
+					.filter(
+						(p) =>
+							p.countryId === countryId &&
+							p.startYear <= year &&
+							year <= (p.endYear ?? year),
+					)
+					.map(({ regime, sourceUrl }) => ({ regime, sourceUrl }));
+			for (const id of [5, 6, 7, 8]) {
+				expect(type(id, 1821)).toEqual(type(3, 1821));
+				expect(type(id, 1822)).toEqual(type(3, 1822));
+				expect(type(id, 1823)).toEqual([]);
+			}
+			expect(type(21, 1814)).toEqual(type(20, 1814));
+			expect(type(21, 1815)).toEqual([]);
+		});
+
 		it("credits only LIED, except the Central American federation", () => {
 			const own = regimePeriods.filter((p) => p.source !== "lied");
 			expect(own.map((p) => p.countryId).sort()).toEqual([3, 5, 6, 7, 8]);
