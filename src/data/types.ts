@@ -41,6 +41,9 @@ export type RegimePeriodSeed = {
 	sourceUrl: string;
 };
 
+/** Label for ratings that cover economic policy but not social, cultural or foreign policy. */
+export const economicOnly = `Economic policy only`;
+
 /** Who coded a value. Every leaning and regime row names one of these. `leaningLabel` says what the source's leanings measure (null = it codes none). */
 export const sources = {
 	herre: {
@@ -48,14 +51,42 @@ export const sources = {
 		shortName: `Herre 2023`,
 		description: `Peer-reviewed dataset coding each leader's economic ideology, 1945–2020.`,
 		url: `https://doi.org/10.1017/S0007123422000217`,
-		leaningLabel: `Economic Leaning`,
+		leaningLabel: economicOnly,
 	},
 	brambor: {
 		name: `Brambor, Lindvall & Stjernquist (2017), Ideology of Heads of Government`,
 		shortName: `Brambor et al. 2017`,
 		description: `Academic dataset coding heads of government as left, center or right on economic policy, 1870–2012.`,
 		url: `https://heads-of-government.github.io`,
-		leaningLabel: `Economic Leaning`,
+		leaningLabel: economicOnly,
+	},
+	huberStephens: {
+		name: `Huber & Stephens (2012), Latin America and the Caribbean Political Dataset`,
+		shortName: `Huber & Stephens 2012`,
+		description: `Academic dataset placing the president's party from left to right by its ideology and goals, 1945–2012. It rates the party, not the person.`,
+		url: `https://huberandstephens.web.unc.edu/common-works/data/`,
+		leaningLabel: `Political Leaning`,
+	},
+	wiesehomeier: {
+		name: `Wiesehomeier, expert surveys of Latin American presidents and parties (2006, 2015)`,
+		shortName: `Wiesehomeier expert survey`,
+		description: `Country experts placed presidents and parties from left (1) to right (20), taking all aspects of policy into account. Latamap splits the scale into equal thirds.`,
+		url: `https://wiesehomeier.net/prepps/previous-rounds/`,
+		leaningLabel: `Political Leaning`,
+	},
+	kas: {
+		name: `Konrad Adenauer Foundation (2026), Latin America's Party Landscape Shifts to the Right`,
+		shortName: `Konrad Adenauer Foundation 2026`,
+		description: `Published report, not a dataset, by a German foundation tied to the center-right CDU. It does not explain how it chose its labels.`,
+		url: `https://www.kas.de/en/web/auslandsinformationen/artikel/detail/-/content/latin-america-s-party-landscape-shifts-to-the-right`,
+		leaningLabel: `Political Leaning`,
+	},
+	dpi: {
+		name: `Database of Political Institutions 2023`,
+		shortName: `DPI 2023`,
+		description: `Inter-American Development Bank dataset coding the economic policy of the president's party, 1975–2023.`,
+		url: `https://data.iadb.org/dataset/the-database-of-political-institutions-dpi-2023`,
+		leaningLabel: economicOnly,
 	},
 	lied: {
 		name: `Lexical Index of Electoral Democracy (LIED)`,
@@ -72,9 +103,9 @@ export const sources = {
 		leaningLabel: `Political Leaning`,
 	},
 	none: {
-		name: `No academic rating`,
-		shortName: `No academic rating`,
-		description: `No dataset we know of rates this leader as left, center or right.`,
+		name: `No published rating`,
+		shortName: `No published rating`,
+		description: `No source we use rates this leader as left, center or right.`,
 		url: null,
 		leaningLabel: `Political Leaning`,
 	},

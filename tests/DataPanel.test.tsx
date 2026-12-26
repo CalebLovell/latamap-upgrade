@@ -26,7 +26,7 @@ describe("DataPanel leaning label", () => {
 	it("marks Herre ratings as economic, since that is all the dataset measures", () => {
 		mockLeaders = [createMockLeader({ leaningSource: "herre" })];
 		render(<DataPanel />);
-		expect(screen.getAllByText("Economic Leaning").length).toBeGreaterThan(0);
+		expect(screen.getAllByText("Economic policy only").length).toBeGreaterThan(0);
 		expect(screen.queryByText("Political Leaning")).not.toBeInTheDocument();
 		expect(screen.getByText(/Herre 2023/)).toBeInTheDocument();
 	});
@@ -35,7 +35,7 @@ describe("DataPanel leaning label", () => {
 		mockLeaders = [createMockLeader({ leaningSource: "latamap" })];
 		render(<DataPanel />);
 		expect(screen.getByText("Political Leaning")).toBeInTheDocument();
-		expect(screen.queryByText("Economic Leaning")).not.toBeInTheDocument();
+		expect(screen.queryByText("Economic policy only")).not.toBeInTheDocument();
 	});
 
 	it("shows an unrated leader without a source link", () => {
@@ -48,6 +48,6 @@ describe("DataPanel leaning label", () => {
 		];
 		render(<DataPanel />);
 		expect(screen.getByText("Not Rated")).toBeInTheDocument();
-		expect(screen.getByText("No academic rating")).toBeInTheDocument();
+		expect(screen.getByText("No published rating")).toBeInTheDocument();
 	});
 });

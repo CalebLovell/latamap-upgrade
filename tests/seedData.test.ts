@@ -74,7 +74,7 @@ describe("seed data", () => {
 		expect(bad.map(describeLeader)).toEqual([]);
 	});
 
-	it("only rates leaders before 1945 as left, center or right from a dataset", () => {
+	it("only rates leaders as left, center or right from a published source", () => {
 		const leftRight = new Set<number>([
 			leanings.LEFT,
 			leanings.CENTRIST,
@@ -83,8 +83,7 @@ describe("seed data", () => {
 		const bad = leaders.filter(
 			(l) =>
 				leftRight.has(l.leaning) &&
-				l.leaningSource === "latamap" &&
-				parseSeedDate(l.tookOffice).getUTCFullYear() < 1945,
+				l.leaningSource === "latamap",
 		);
 		expect(bad.map(describeLeader)).toEqual([]);
 	});
