@@ -147,8 +147,6 @@ export const leanings = {
 	CENTER_RIGHT: 5,
 	RIGHT: 6,
 	FAR_RIGHT: 7,
-	MILITARY: 8,
-	MONARCHY: 9,
 	/** No dataset rates this leader as left, center or right. */
 	UNRATED: 10,
 } as const;
@@ -162,8 +160,6 @@ export const leaningLabels = {
 	5: `Center Right`,
 	6: `Right`,
 	7: `Far Right`,
-	8: `Military`,
-	9: `Monarchy`,
 	10: `Not Rated`,
 };
 
@@ -179,8 +175,6 @@ export const getLeaningColors = (mapColorType: MapKeyColorScheme) => {
 		5: `rgb(147,184,200)`,
 		6: `rgb(28,133,196)`,
 		7: `rgb(0,96,147)`,
-		8: `rgb(61,129,22)`,
-		9: `gold`,
 		10: noDataColor,
 	};
 	const usaColors = {
@@ -192,8 +186,6 @@ export const getLeaningColors = (mapColorType: MapKeyColorScheme) => {
 		3: `rgb(147,184,200)`,
 		2: `rgb(28,133,196)`,
 		1: `rgb(0,96,147)`,
-		8: `rgb(61,129,22)`,
-		9: `gold`,
 		10: noDataColor,
 	};
 	return mapColorType === `default` ? globalColors : usaColors;

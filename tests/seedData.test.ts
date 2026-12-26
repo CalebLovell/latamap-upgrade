@@ -48,8 +48,6 @@ describe("seed data", () => {
 			leanings.LEFT,
 			leanings.CENTRIST,
 			leanings.RIGHT,
-			leanings.MILITARY,
-			leanings.MONARCHY,
 			leanings.UNRATED,
 		]);
 		const bad = leaders.filter((l) => !allowed.has(l.leaning));

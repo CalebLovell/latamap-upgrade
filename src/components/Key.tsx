@@ -26,8 +26,6 @@ export const keyLeanings = [
 	leanings.LEFT,
 	leanings.CENTRIST,
 	leanings.RIGHT,
-	leanings.MILITARY,
-	leanings.MONARCHY,
 	leanings.NONE,
 ] as const;
 

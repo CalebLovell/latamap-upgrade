@@ -13,9 +13,9 @@ export const suriname: LeaderSeed[] = [
 		tookOffice: `15 December 1954`,
 		leftOffice: `25 November 1975`,
 		party: `Kingdom of the Netherlands`,
-		leaning: leanings.MONARCHY,
-		leaningSource: `latamap`,
-		leaningSourceUrl: source,
+		leaning: leanings.UNRATED,
+		leaningSource: `none`,
+		leaningSourceUrl: null,
 	},
 	{
 		id: 23001,

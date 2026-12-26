@@ -30,7 +30,7 @@ describe("Key", () => {
 	it("renders the three-category leanings, with 'None' last", () => {
 		render(<Key />);
 		const labels = keyLeanings.map((l) => screen.getByText(leaningLabels[l]));
-		expect(labels).toHaveLength(6);
+		expect(labels).toHaveLength(4);
 		expect(keyLeanings[keyLeanings.length - 1]).toBe(leanings.NONE);
 		expect(screen.queryByText(leaningLabels[leanings.FAR_LEFT])).toBeNull();
 	});

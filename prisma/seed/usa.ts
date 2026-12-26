@@ -541,9 +541,9 @@ const spanishRule: LeaderSeed = {
 	countryId: 23,
 	name: `Captain General of Puerto Rico`,
 	party: `Kingdom of Spain`,
-	leaning: leanings.MONARCHY,
-	leaningSource: `latamap`,
-	leaningSourceUrl: source,
+	leaning: leanings.UNRATED,
+	leaningSource: `none`,
+	leaningSourceUrl: null,
 	tookOffice: `1 January 1580`,
 	leftOffice: `1898-10-18T00:00:00.000Z`,
 };

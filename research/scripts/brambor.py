@@ -1,6 +1,6 @@
 """Rate leaders who took office before 1945 from Brambor, Lindvall & Stjernquist (2017), Ideology of Heads of Government v1.5.
-Leaders are matched on country, surname and overlapping dates. Left, center or right ratings that no dataset backs become UNRATED;
-MILITARY, MONARCHY and NONE are kept. Leaders rated by Herre, or who took office from 1945 on, are left alone.
+Leaders are matched on country, surname and overlapping dates. Ratings that no dataset backs become UNRATED and NONE is kept.
+Leaders rated by Herre, or who took office from 1945 on, are left alone, except that MILITARY and MONARCHY (not leanings) always go.
 Usage: python -I brambor.py <seed.json from dump.ts> <HoG_dataset_leader_year_v1.5.xls> <repo root>   (needs pandas and xlrd)
 Data: https://heads-of-government.github.io/download.html
 """
@@ -35,11 +35,12 @@ def match(l):
     return max(found) if found else None
 new, log = {}, []
 for l in seed:
-    if l["leaningSource"] == "herre" or l["took"] >= "1945": continue
-    m = match(l)
     old = NAMES[l["leaning"]]
+    late = l["took"] >= "1945"
+    if l["leaningSource"] == "herre" or (late and l["leaning"] < 8): continue
+    m = None if late else match(l)
     if m and m[3] in RATING: new[l["id"]] = (RATING[m[3]], "brambor", "`https://heads-of-government.github.io`")
-    elif old in RATING.values(): new[l["id"]] = ("UNRATED", "none", "null")
+    elif old != "NONE": new[l["id"]] = ("UNRATED", "none", "null")
     else: continue
     log.append([l["country"], l["id"], l["name"], l["party"], l["took"][:10], (l["left"] or "")[:10], old, new[l["id"]][0], m[2] if m and m[3] in RATING else "", m[3] if m else ""])
 pat = re.compile(r"(\bid:\s*(\d+),(?:(?!\bid:).)*?\n\t+leaning: leanings\.)\w+(,\n\t+leaningSource: )`\w+`(,\n\t+leaningSourceUrl: )[^\n]*(,\n)", re.S)
@@ -54,7 +55,7 @@ for f in glob.glob(f"{repo}/prisma/seed/*.ts"):
     txt = open(f, encoding="utf-8").read()
     out = pat.sub(rep, txt)
     if out != txt: open(f, "w", encoding="utf-8", newline="").write(out)
-with open(f"{repo}/research/pre-1945-ratings.csv", "w", newline="", encoding="utf-8") as f:
+with open(f"{repo}/research/brambor-ratings.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["country", "id", "name", "party", "took_office", "left_office", "old", "new", "brambor_name", "brambor_code"])
     w.writerows(log)

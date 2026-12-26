@@ -108,13 +108,8 @@ describe("getLeadersByDate before left-right ratings start", () => {
 		);
 	});
 
-	it("keeps military, monarchy and none", () => {
-		for (const leaning of [
-			leanings.MILITARY,
-			leanings.MONARCHY,
-			leanings.NONE,
-		])
-			expect(on(leaning, new Date(1869, 0, 1)).leaning).toBe(leaning);
+	it("keeps none", () => {
+		expect(on(leanings.NONE, new Date(1869, 0, 1)).leaning).toBe(leanings.NONE);
 	});
 });
 
@@ -134,7 +129,7 @@ describe("getLeaningColors", () => {
 	it("both schemes have entries for every leaning", () => {
 		const defaultColors = getLeaningColors("default");
 		const invertedColors = getLeaningColors("inverted");
-		for (let i = 0; i <= 10; i++) {
+		for (const i of Object.values(leanings)) {
 			expect(defaultColors[i as keyof typeof defaultColors]).toBeDefined();
 			expect(invertedColors[i as keyof typeof invertedColors]).toBeDefined();
 		}
@@ -146,8 +141,7 @@ describe("constants", () => {
 		expect(leanings.NONE).toBe(0);
 		expect(leanings.FAR_LEFT).toBe(1);
 		expect(leanings.FAR_RIGHT).toBe(7);
-		expect(leanings.MILITARY).toBe(8);
-		expect(leanings.MONARCHY).toBe(9);
+		expect(leanings.UNRATED).toBe(10);
 	});
 
 	it("leaningLabels has a label for every leaning value", () => {
