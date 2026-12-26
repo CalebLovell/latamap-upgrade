@@ -9,6 +9,7 @@ export function createMockLeader(
 		leaning: 4,
 		leaningSource: "latamap",
 		leaningSourceUrl: null,
+		rulerType: null,
 		tookOffice: new Date(2000, 0, 1),
 		leftOffice: new Date(2004, 0, 1),
 		Country: { name: "Test Country" },

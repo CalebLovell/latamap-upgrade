@@ -13,6 +13,7 @@ export const fetchData = createServerFn({
 					leaning: true,
 					leaningSource: true,
 					leaningSourceUrl: true,
+					rulerType: true,
 					tookOffice: true,
 					leftOffice: true,
 					Country: { select: { name: true } },

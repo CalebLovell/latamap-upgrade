@@ -6,6 +6,7 @@ export type LeaderReturn = {
 	leaning: number;
 	leaningSource: string;
 	leaningSourceUrl: string | null;
+	rulerType: string | null;
 	tookOffice: Date;
 	leftOffice: Date | null;
 	Country: { name: string };
@@ -19,6 +20,7 @@ export type LeaderSeed = {
 	leaning: number;
 	leaningSource: SourceKey;
 	leaningSourceUrl: string | null;
+	rulerType?: RulerType;
 	tookOffice: string;
 	leftOffice: string | null;
 };
@@ -78,6 +80,11 @@ export const sources = {
 		shortName: `LIED`,
 		url: `https://doi.org/10.1177/0010414015581050`,
 	},
+	vdem: {
+		name: `Varieties of Democracy (V-Dem), version 16`,
+		shortName: `V-Dem`,
+		url: `https://www.v-dem.net/data/the-v-dem-dataset/`,
+	},
 	latamap: {
 		name: `Latamap`,
 		shortName: `Wikipedia`,
@@ -134,13 +141,41 @@ export const regimePatternIds: Record<number, string | undefined> = {
 /** Fill for countries with no leader data at the selected date, and for unrated leaders. */
 export const noDataColor = `rgb(229,231,235)`;
 
-/** Government type to show: the LIED category if there is one, else "Spanish Colony" under Spanish rule. LIED covers every Portuguese and French colony from 1789, where the map starts. */
+/** Who held power during a leader's term, coded from V-Dem by research/scripts/easy_gains.py. LIED only measures elections, so this is shown next to it. */
+export const rulerTypes = {
+	military: `Military`,
+	monarchy: `Monarchy`,
+	spanishColony: `Spanish Colony`,
+	portugueseColony: `Portuguese Colony`,
+	frenchColony: `French Colony`,
+	haitianRule: `Haitian Rule`,
+	usOccupation: `US Occupation`,
+	foreignOccupation: `Foreign Occupation`,
+} as const;
+
+export type RulerType = keyof typeof rulerTypes;
+
+/** The leader's ruler type, if any. LIED is coded per year, so a military ruler's last year can already count as a democracy: the ruler type is dropped then. */
+export const getRulerLabel = (
+	regime: RegimePeriodReturn | undefined,
+	leader: LeaderReturn | undefined,
+) => {
+	if (!leader?.rulerType || !(leader.rulerType in rulerTypes)) return undefined;
+	if (regime && regime.regime >= regimes.EXCLUSIVE_DEMOCRACY) return undefined;
+	return rulerTypes[leader.rulerType as RulerType];
+};
+
+/** Government type to show: the ruler type and the LIED category, whichever exist. */
 export const getGovernmentLabel = (
 	regime: RegimePeriodReturn | undefined,
 	leader: LeaderReturn | undefined,
 ) =>
-	(regime && regimeLabels[regime.regime as keyof typeof regimeLabels]) ??
-	(leader?.party === `Kingdom of Spain` ? `Spanish Colony` : `No Data`);
+	[
+		getRulerLabel(regime, leader),
+		regime && regimeLabels[regime.regime as keyof typeof regimeLabels],
+	]
+		.filter(Boolean)
+		.join(`, `) || `No Data`;
 
 export const getRegimeByDate = (
 	periods: RegimePeriodReturn[],

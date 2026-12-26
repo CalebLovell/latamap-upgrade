@@ -41,6 +41,8 @@ model Leader {
    /// Who coded `leaning`: a key of `sources` in src/data/types.ts (herre, latamap, ...)
    leaningSource    String    @default("latamap")
    leaningSourceUrl String?
+   /// Form of government during this term, from V-Dem: a key of `rulerTypes` in src/data/types.ts. null = none recorded
+   rulerType        String?
    tookOffice       DateTime
    leftOffice       DateTime?
    Country          Country   @relation(fields: [countryId], references: [id])

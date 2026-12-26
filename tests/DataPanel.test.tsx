@@ -58,4 +58,19 @@ describe("DataPanel", () => {
 		expect(screen.queryByText("No published rating")).not.toBeInTheDocument();
 		expect(sourceLink()).toBeNull();
 	});
+
+	it("links V-Dem for a military ruler", () => {
+		mockLeaders = [
+			createMockLeader({
+				leaning: 10,
+				leaningSource: "none",
+				rulerType: "military",
+			}),
+		];
+		render(<DataPanel />);
+		expect(screen.getByText("Military")).toBeInTheDocument();
+		expect(sourceLink()).toHaveAccessibleName(
+			"Source: V-Dem, opens in a new tab",
+		);
+	});
 });

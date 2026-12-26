@@ -126,9 +126,10 @@ export const DisclaimerModal = () => {
 								pattern. A single set of stripes means an autocracy where
 								opposition parties can compete in elections, and crossed stripes
 								(&#34;Closed Autocracy&#34;) mean there is only one party or no
-								elections at all. Years under Spanish rule without a rating are
-								labeled &#34;Spanish Colony&#34;. Puerto Rico uses the United
-								States&#39; ratings since it came under US rule.
+								elections at all. The data panel also says when a country was a
+								monarchy, a colony, occupied, or under military rule, meaning
+								the armed forces ruled or put the leader in power. Puerto Rico
+								uses the United States&#39; ratings since it came under US rule.
 							</Description>
 							<Description className="mb-2">
 								This gets harder and more absurd the farther back in time you
@@ -150,7 +151,10 @@ export const DisclaimerModal = () => {
 								</DialogTitle>
 							</div>
 							<SourceList title="Political leaning" items={leaningSources} />
-							<SourceList title="Government type" items={[sources.lied]} />
+							<SourceList
+								title="Government type"
+								items={[sources.lied, sources.vdem]}
+							/>
 							<Description className="mb-2">
 								Leaders&#39; names, parties and dates in office come from
 								Wikipedia. The small link icons next to a country&#39;s data

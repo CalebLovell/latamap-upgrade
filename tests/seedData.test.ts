@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { countryNames } from "~/data/map";
-import { type LeaderSeed, leanings, regimes, sources } from "~/data/types";
+import { type LeaderSeed, leanings, regimes, rulerTypes, sources } from "~/data/types";
 import { countries, leaders, parseSeedDate } from "../prisma/seed/leaders";
 import { regimePeriods } from "../prisma/seed/regimes";
 
@@ -84,6 +84,15 @@ describe("seed data", () => {
 			(l) =>
 				leftRight.has(l.leaning) &&
 				l.leaningSource === "latamap",
+		);
+		expect(bad.map(describeLeader)).toEqual([]);
+	});
+
+	it("only uses known ruler types, and one for every Spanish colony", () => {
+		const bad = leaders.filter(
+			(l) =>
+				(l.rulerType !== undefined && !(l.rulerType in rulerTypes)) ||
+				(l.party === "Kingdom of Spain" && l.rulerType !== "spanishColony"),
 		);
 		expect(bad.map(describeLeader)).toEqual([]);
 	});

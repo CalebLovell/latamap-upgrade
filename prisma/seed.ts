@@ -22,7 +22,7 @@ async function main() {
 	console.log({ seededCountries });
 
 	const upsertLeaderPromises = leaders.map(
-		({ id, countryId, name, party, leaning, leaningSource, leaningSourceUrl, tookOffice, leftOffice }) => {
+		({ id, countryId, name, party, leaning, leaningSource, leaningSourceUrl, rulerType, tookOffice, leftOffice }) => {
 			const data = {
 				countryId,
 				name,
@@ -30,6 +30,7 @@ async function main() {
 				leaning,
 				leaningSource,
 				leaningSourceUrl,
+				rulerType: rulerType ?? null,
 				tookOffice: parseSeedDate(tookOffice),
 				leftOffice: leftOffice ? parseSeedDate(leftOffice) : null,
 			};

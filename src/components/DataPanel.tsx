@@ -19,6 +19,7 @@ import {
 	getGovernmentLabel,
 	getLeadersByDate,
 	getRegimeByDate,
+	getRulerLabel,
 	getSource,
 	leaningLabels,
 } from "~/data/types";
@@ -99,6 +100,11 @@ export const DataPanel = () => {
 	const regime = selectedCountry
 		? getRegimeByDate(regimePeriods, selectedCountry, date)
 		: undefined;
+
+	// V-Dem does not cover Puerto Rico.
+	const showRulerSource =
+		selectedCountry !== `Puerto Rico` &&
+		getRulerLabel(regime, leader) !== undefined;
 
 	const country = selectedCountry ? selectedCountry : `Select a Country`;
 	const name = leader?.name ? leader?.name : `-`;
@@ -190,12 +196,17 @@ export const DataPanel = () => {
 									icon={BuildingLibraryIcon}
 									label="Regime Type"
 									source={
-										regime ? (
-											<SourceLink
-												source={regime.source}
-												url={regime.sourceUrl}
-											/>
-										) : null
+										<span className="flex flex-none gap-x-1">
+											{showRulerSource ? (
+												<SourceLink source="vdem" url={null} />
+											) : null}
+											{regime ? (
+												<SourceLink
+													source={regime.source}
+													url={regime.sourceUrl}
+												/>
+											) : null}
+										</span>
 									}
 								>
 									{getGovernmentLabel(regime, leader)}

@@ -12,7 +12,7 @@ import { sources } from "~/data/types";
 it("links every published source the map uses", () => {
 	render(<DisclaimerModal />);
 	const published = Object.values(sources).filter((s) => s.url);
-	expect(published).toHaveLength(7);
+	expect(published).toHaveLength(8);
 	for (const { name, url } of published)
 		expect(screen.getByRole("link", { name })).toHaveAttribute("href", url);
 });

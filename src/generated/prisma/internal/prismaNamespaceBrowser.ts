@@ -102,6 +102,7 @@ export const LeaderScalarFieldEnum = {
   leaning: 'leaning',
   leaningSource: 'leaningSource',
   leaningSourceUrl: 'leaningSourceUrl',
+  rulerType: 'rulerType',
   tookOffice: 'tookOffice',
   leftOffice: 'leftOffice',
   createdAt: 'createdAt'

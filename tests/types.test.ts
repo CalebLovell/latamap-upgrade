@@ -155,27 +155,42 @@ describe("constants", () => {
 });
 
 describe("getGovernmentLabel", () => {
-	const spain = createMockLeader({ party: "Kingdom of Spain" });
-	const rated = {
-		regime: regimes.NON_ELECTORAL_AUTOCRACY,
+	const period = (regime: number) => ({
+		regime,
 		startYear: 1789,
 		endYear: 1898,
 		source: "lied",
 		sourceUrl: null,
 		Country: { name: "Cuba" },
-	};
+	});
+	const autocracy = period(regimes.NON_ELECTORAL_AUTOCRACY);
+	const spain = createMockLeader({ rulerType: "spanishColony" });
 
-	it("names Spanish colonies where LIED has no rating", () => {
+	it("shows the ruler type alone where LIED has no rating", () => {
 		expect(getGovernmentLabel(undefined, spain)).toBe("Spanish Colony");
 	});
 
-	it("prefers the LIED rating, even for a colony", () => {
-		expect(getGovernmentLabel(rated, spain)).toBe("Non-Electoral Autocracy");
+	it("shows the ruler type next to the LIED rating", () => {
+		expect(getGovernmentLabel(autocracy, spain)).toBe(
+			"Spanish Colony, Non-Electoral Autocracy",
+		);
 	});
 
-	it("does not call an independent country a colony", () => {
-		const empire = createMockLeader({ party: "First Mexican Empire" });
-		expect(getGovernmentLabel(undefined, empire)).toBe("No Data");
+	it("shows the LIED rating alone for other leaders", () => {
+		expect(getGovernmentLabel(autocracy, createMockLeader())).toBe(
+			"Non-Electoral Autocracy",
+		);
+	});
+
+	it("drops the ruler type in years LIED rates as a democracy", () => {
+		const general = createMockLeader({ rulerType: "military" });
+		expect(getGovernmentLabel(period(regimes.FULL_DEMOCRACY), general)).toBe(
+			"Full Democracy",
+		);
+	});
+
+	it("shows No Data with neither", () => {
+		expect(getGovernmentLabel(undefined, createMockLeader())).toBe("No Data");
 	});
 });
 

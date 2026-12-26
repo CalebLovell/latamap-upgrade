@@ -544,6 +544,7 @@ const spanishRule: LeaderSeed = {
 	leaning: leanings.UNRATED,
 	leaningSource: `none`,
 	leaningSourceUrl: null,
+	rulerType: `spanishColony`,
 	tookOffice: `1 January 1580`,
 	leftOffice: `1898-10-18T00:00:00.000Z`,
 };
