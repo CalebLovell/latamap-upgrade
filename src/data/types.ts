@@ -85,6 +85,16 @@ export const sources = {
 		shortName: `V-Dem`,
 		url: `https://www.v-dem.net/data/the-v-dem-dataset/`,
 	},
+	bti: {
+		name: `Bertelsmann Transformation Index (BTI) 2026, Peru country report`,
+		shortName: `BTI 2026`,
+		url: `https://bti-project.org/en/reports/country-report/PER`,
+	},
+	cidob: {
+		name: `CIDOB, Biographies of Political Leaders`,
+		shortName: `CIDOB`,
+		url: `https://www.cidob.org/biografias_lideres_politicos`,
+	},
 	wikipedia: {
 		name: `Wikipedia, political position on the page of the leader or their party`,
 		shortName: `Wikipedia`,

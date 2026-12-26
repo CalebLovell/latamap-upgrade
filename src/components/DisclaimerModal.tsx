@@ -24,6 +24,8 @@ const leaningSources = [
 	sources.herre,
 	sources.brambor,
 	sources.dpi,
+	sources.bti,
+	sources.cidob,
 	sources.wikipedia,
 ];
 
@@ -120,9 +122,9 @@ export const DisclaimerModal = () => {
 								right. The ratings come from published sources, not from me.
 								Some rate the leader and others rate the leader&#39;s party.
 								Where no dataset has a rating, I use the political position on
-								the Wikipedia page of the leader or their party. If that gives
-								none either, the leader is marked &#34;Not Rated&#34; and shown
-								in gray.
+								the Wikipedia page of the leader or their party, or a published
+								report or biography. If those give none either, the leader is
+								marked &#34;Not Rated&#34; and shown in gray.
 							</Description>
 							<Description className="mb-2">
 								Patterns show the type of government. Democracies have no
