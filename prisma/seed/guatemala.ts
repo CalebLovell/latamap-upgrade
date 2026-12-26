@@ -281,6 +281,7 @@ export const guatemala: LeaderSeed[] = [
 		leaning: leanings.UNRATED,
 		leaningSource: `none`,
 		leaningSourceUrl: null,
+		rulerType: `military`,
 		tookOffice: `29 June 1871`,
 		leftOffice: `4 June 1873`,
 	},

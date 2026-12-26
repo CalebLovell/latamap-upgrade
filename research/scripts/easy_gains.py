@@ -8,8 +8,10 @@ Leaning, only for unrated leaders from 1870 on, in this order:
   3. Every rated leader of the same party within 10 years has the same rating. The nearest one's source is cited.
 Government form, `rulerType`, for a leader's whole term:
   - colony and occupation: V-Dem's regime name or the head of state's title; monarchy: V-Dem title Emperor.
-  - military: V-Dem names the regime military; or says the armed forces appointed the leader; or its military index (v2x_ex_military)
-    is above 0.5 in at least half of the years in office and the leader is an officer or junta (seed party, original label or OFFICERS).
+  - military: V-Dem alone decides, for every leader whether or not they have a leaning. Any one of:
+      V-Dem names the regime military; V-Dem says the armed forces appointed the leader; its military index (v2x_ex_military, power
+      based on the use or threat of military force) is above 0.5 in at least half of the years in office.
+    The index is yearly, so for terms under six months that V-Dem does not list, it only counts if the seed name or party is a junta or armed force.
 """
 import collections, csv, datetime, glob, json, re, sys, unicodedata, warnings
 import pandas as pd, rdata
@@ -75,11 +77,6 @@ regimes = collections.defaultdict(set)
 for r in v.itertuples():
     if m := re.match(r"(.*?)\s*\((\d\d)/(\d\d)/(\d{4}) - (\d\d)/(\d\d)/(\d{4})\)", str(r.v2reginfo)):
         g = m.groups(); regimes[r.country_name].add((g[0], f"{g[3]}-{g[2]}-{g[1]}", f"{g[6]}-{g[5]}-{g[4]}"))
-labels = {int(r["id"]): r["original_label"] for r in csv.DictReader(open(f"{repo}/research/monarchy-military-labels.csv", encoding="utf-8"))}
-OFFICERS = {"Victoriano Huerta", "Carlos Castillo Armas", "Enrique Peralta Azurdia", "Oswaldo López Arellano", "Gustavo Rojas Pinilla", "Wolfgang Larrazábal", "Manuel A. Odría",
-    "Rafael Franco Ojeda", "Higinio Morínigo", "Fulgencio Batista"}
-# Civilians V-Dem's military-named regime periods also cover (elected, or caretakers), and a civil-military junta.
-CIVILIAN = {"Dumarsais Estimé", "Leslie Manigat", "Rómulo Betancourt", "Julio César Méndez Montenegro", "David Samanez Ocampo", "Rafael Addiego"}
 FRENCH = {15000, 15001, 15002, 10001}
 SPANISH_1861 = {10019, 10020}  # V-Dem: Spanish Colony of Santo Domingo, 1861-1865
 MONARCHS = {"First Mexican Empire", "Second Mexican Empire", "Empire of Brazil", "First Empire of Haiti", "Second Empire of Haiti"}
@@ -96,14 +93,14 @@ def form(l):
     if l["country"] != "Mexico" and l["id"] != 15037:
         if us := [n for n in names if re.match(r"US (\(and OAS\) )?occupation", n, re.I)]: return "usOccupation", us[0]
         if other := [n for n in names if re.search(r"^occupied|occupation", n, re.I)]: return "foreignOccupation", other[0]
-    if l["name"] in CIVILIAN: return None
     if mil := [n for n in names if "milit" in n.lower() and "hybrid" not in n.lower()]: return "military", mil[0]
-    years = [rows[country, y] for y in range(a.year, b.year + 1) if (country, y) in rows]
-    scores = [r.v2x_ex_military for r in years if r.v2x_ex_military == r.v2x_ex_military]
-    own = [r for r in years if len(words(r.v2exnamhos) & words(l["name"])) >= 2 and r.v2x_ex_military > 0.5]
-    if any(r.v2expathhs == 5 for r in own): return "military", "head of state appointed by the military"
-    officer = l["name"] in OFFICERS or labels.get(l["id"]) == "MILITARY" or re.search("armed forces|military", (l["party"] + l["name"]).lower())
-    if officer and scores and sum(s > 0.5 for s in scores) * 2 >= len(scores): return "military", f"military index up to {max(scores):.2f}"
+    years = [r for y in range(a.year, b.year + 1) if (r := rows.get((country, y))) and r.v2x_ex_military == r.v2x_ex_military]
+    own = [r for r in years if len(words(r.v2exnamhos) & words(l["name"])) >= 2]
+    if any(r.v2expathhs == 5 and r.v2x_ex_military > 0.5 for r in own): return "military", "head of state appointed by the military"
+    if not own and (b - a).days < 183 and not re.search("armed forces|military|junta|national guard", (l["party"] + l["name"]).lower()): return None
+    scores = [r.v2x_ex_military for r in own or years]
+    if scores and sum(x > 0.5 for x in scores) * 2 >= len(scores):
+        return "military", f"military index up to {max(scores):.2f}" + ("" if own else " (leader not listed by V-Dem)")
     return None
 forms = {l["id"]: f for l in seed if (f := form(l))}
 

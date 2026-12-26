@@ -127,9 +127,11 @@ export const DisclaimerModal = () => {
 								opposition parties can compete in elections, and crossed stripes
 								(&#34;Closed Autocracy&#34;) mean there is only one party or no
 								elections at all. The data panel also says when a country was a
-								monarchy, a colony, occupied, or under military rule, meaning
-								the armed forces ruled or put the leader in power. Puerto Rico
-								uses the United States&#39; ratings since it came under US rule.
+								monarchy, a colony or occupied. &#34;Military&#34; means the
+								leader&#39;s power rested on armed force, which includes
+								civilians who came to power through a coup or rebellion. Puerto
+								Rico uses the United States&#39; ratings since it came under US
+								rule.
 							</Description>
 							<Description className="mb-2">
 								This gets harder and more absurd the farther back in time you

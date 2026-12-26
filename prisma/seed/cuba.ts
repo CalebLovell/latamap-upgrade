@@ -276,6 +276,7 @@ export const cuba: LeaderSeed[] = [
 		leaning: leanings.RIGHT,
 		leaningSource: `herre`,
 		leaningSourceUrl: `https://github.com/bastianherre/global-leader-ideologies/blob/main/Country%20profiles/pdf/Cuba%20hog.pdf`,
+		rulerType: `military`,
 		tookOffice: `14 August 1954`,
 		leftOffice: `24 February 1955`,
 	},

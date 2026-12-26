@@ -796,6 +796,7 @@ export const uruguay: LeaderSeed[] = [
 		leaning: leanings.UNRATED,
 		leaningSource: `none`,
 		leaningSourceUrl: null,
+		rulerType: `military`,
 		tookOffice: `12 February 1985`,
 		leftOffice: `1 March 1985`,
 	},

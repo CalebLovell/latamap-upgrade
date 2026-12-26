@@ -757,6 +757,7 @@ export const panama: LeaderSeed[] = [
 		leaning: leanings.RIGHT,
 		leaningSource: `herre`,
 		leaningSourceUrl: `https://github.com/bastianherre/global-leader-ideologies/blob/main/Country%20profiles/pdf/Panama%20hog.pdf`,
+		rulerType: `military`,
 		tookOffice: `9 May 1951`,
 		leftOffice: `1 October 1952`,
 	},

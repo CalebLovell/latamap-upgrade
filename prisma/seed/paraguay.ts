@@ -37,6 +37,7 @@ export const paraguay: LeaderSeed[] = [
 		leaning: leanings.UNRATED,
 		leaningSource: `none`,
 		leaningSourceUrl: null,
+		rulerType: `military`,
 		tookOffice: `17 June 1811`,
 		leftOffice: `12 October 1813`,
 	},
