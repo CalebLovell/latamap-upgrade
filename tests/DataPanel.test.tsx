@@ -36,22 +36,13 @@ describe("DataPanel", () => {
 		expect(screen.queryByText(/Source/)).not.toBeInTheDocument();
 	});
 
-	it("marks economic-only ratings on the source link, not in the panel", () => {
+	it("names only the source on the link, with no explanation", () => {
 		mockLeaders = [createMockLeader({ leaningSource: "herre" })];
 		render(<DataPanel />);
-		expect(screen.queryByText(/Economic policy only/)).not.toBeInTheDocument();
 		expect(sourceLink()).toHaveAccessibleName(
-			"Source: Herre 2023 (Economic policy only), opens in a new tab",
+			"Source: Herre 2023, opens in a new tab",
 		);
-		expect(sourceLink()?.title).toContain("Economic policy only");
-	});
-
-	it("does not mark broad ratings as economic", () => {
-		mockLeaders = [createMockLeader({ leaningSource: "huberStephens" })];
-		render(<DataPanel />);
-		expect(sourceLink()).toHaveAccessibleName(
-			"Source: Huber & Stephens 2012, opens in a new tab",
-		);
+		expect(sourceLink()).toHaveAttribute("title", "Source: Herre 2023");
 	});
 
 	it("shows an unrated leader without a source link", () => {

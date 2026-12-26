@@ -1,0 +1,18 @@
+import { render, screen } from "@testing-library/react";
+import { expect, it, vi } from "vitest";
+
+vi.mock("@tanstack/react-router", () => ({
+	getRouteApi: () => ({ useSearch: () => ({ disclaimerModal: true }) }),
+	useNavigate: () => vi.fn(),
+}));
+
+import { DisclaimerModal } from "~/components/DisclaimerModal";
+import { sources } from "~/data/types";
+
+it("links every published source the map uses", () => {
+	render(<DisclaimerModal />);
+	const published = Object.values(sources).filter((s) => s.url);
+	expect(published).toHaveLength(7);
+	for (const { name, url } of published)
+		expect(screen.getByRole("link", { name })).toHaveAttribute("href", url);
+});

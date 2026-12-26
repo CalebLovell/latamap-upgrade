@@ -13,7 +13,7 @@ export const usa: LeaderSeed[] = [
 		party: `None`,
 		leaning: leanings.NONE,
 		leaningSource: `latamap`,
-		leaningSourceUrl: source,
+		leaningSourceUrl: `https://en.wikipedia.org/wiki/Articles_of_Confederation`,
 		tookOffice: `1 March 1781`,
 		leftOffice: `1789-04-30T00:00:00.000Z`,
 	},

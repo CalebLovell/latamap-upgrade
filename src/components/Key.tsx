@@ -29,6 +29,12 @@ export const keyLeanings = [
 
 const swatchClass = `mr-2 h-5 w-3 flex-none transition duration-500 ease-in-out sm:h-8`;
 
+const KeyHeading = ({ children }: { children: ReactNode }) => (
+	<p className="mt-3 text-[10px] font-semibold tracking-wide text-gray-600 uppercase sm:text-xs">
+		{children}
+	</p>
+);
+
 const KeyRow = ({ swatch, label }: { swatch: ReactNode; label: string }) => (
 	<div className="mt-1 flex items-center">
 		{swatch}
@@ -66,6 +72,7 @@ export const Key = () => {
 				ref={nodeRef}
 				className="absolute bottom-4 left-0.5 rounded-lg p-2 md:bottom-16"
 			>
+				<KeyHeading>Leaning</KeyHeading>
 				{keyLeanings.map((leaning) => (
 					<ColorRow
 						key={leaning}
@@ -80,6 +87,7 @@ export const Key = () => {
 					/>
 				) : null}
 				<ColorRow color={noDataColor} label="No Data" />
+				<KeyHeading>Government</KeyHeading>
 				<svg className="absolute h-0 w-0" aria-hidden="true">
 					<RegimePatterns idSuffix="-key" />
 				</svg>

@@ -40,6 +40,12 @@ describe("Key", () => {
 		expect(screen.queryByText(leaningLabels[leanings.FAR_LEFT])).toBeNull();
 	});
 
+	it("separates leaning colors from government patterns", () => {
+		render(<Key />);
+		expect(screen.getByText("Leaning")).toBeInTheDocument();
+		expect(screen.getByText("Government")).toBeInTheDocument();
+	});
+
 	it("lists 'None' only when a leader on the map has it", () => {
 		const { unmount } = render(<Key />);
 		expect(screen.queryByText("None")).toBeNull();

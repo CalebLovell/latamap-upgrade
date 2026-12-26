@@ -1,10 +1,10 @@
 import {
-	AcademicCapIcon,
 	ArrowTopRightOnSquareIcon,
 	BuildingLibraryIcon,
-	ClockIcon,
-	LightBulbIcon,
+	CalendarDaysIcon,
+	ScaleIcon,
 	UserCircleIcon,
+	UserGroupIcon,
 } from "@heroicons/react/24/solid";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { format } from "date-fns";
@@ -16,7 +16,6 @@ import {
 } from "react";
 import Draggable from "react-draggable";
 import {
-	economicOnly,
 	getLeadersByDate,
 	getRegimeByDate,
 	getSource,
@@ -28,7 +27,7 @@ import { toCalendarDate, toDateKey } from "~/utils/date";
 
 const route = getRouteApi("/");
 
-/** Icon link to where a value comes from. Its tooltip and accessible label carry the caveats the panel itself leaves out. */
+/** Icon link to where a value comes from. Renders nothing for values without a source page. */
 const SourceLink = ({
 	source,
 	url,
@@ -36,21 +35,16 @@ const SourceLink = ({
 	source: string;
 	url: string | null;
 }) => {
-	const {
-		shortName,
-		description,
-		url: fallbackUrl,
-		leaningLabel,
-	} = getSource(source);
+	const { shortName, url: fallbackUrl } = getSource(source);
 	const href = url ?? fallbackUrl;
 	if (!href) return null;
-	const label = `Source: ${shortName}${leaningLabel === economicOnly ? ` (${economicOnly})` : ``}`;
+	const label = `Source: ${shortName}`;
 	return (
 		<a
 			href={href}
 			target="_blank"
 			rel="noreferrer"
-			title={`${label}\n${description}`}
+			title={label}
 			aria-label={`${label}, opens in a new tab`}
 			className="relative flex-none text-gray-400 before:absolute before:-inset-x-2 before:-inset-y-1 hover:text-gray-600"
 		>
@@ -163,7 +157,7 @@ export const DataPanel = () => {
 									{name}
 								</Row>
 								<Row
-									icon={ClockIcon}
+									icon={CalendarDaysIcon}
 									label="Time in Office"
 									className="text-gray-500 italic"
 								>
@@ -177,11 +171,11 @@ export const DataPanel = () => {
 										{inOffice}
 									</time>
 								</Row>
-								<Row icon={AcademicCapIcon} label="Political Party">
+								<Row icon={UserGroupIcon} label="Political Party">
 									{party}
 								</Row>
 								<Row
-									icon={LightBulbIcon}
+									icon={ScaleIcon}
 									label="Political Leaning"
 									source={
 										<SourceLink

@@ -7,13 +7,50 @@ import {
 	TransitionChild,
 } from "@headlessui/react";
 import {
+	BookOpenIcon,
 	EnvelopeIcon,
 	ExclamationTriangleIcon,
 	LightBulbIcon,
 } from "@heroicons/react/24/solid";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
+import { leaningStartYear, sources } from "~/data/types";
 
 const route = getRouteApi("/");
+
+const leaningSources = [
+	sources.huberStephens,
+	sources.wiesehomeier,
+	sources.kas,
+	sources.herre,
+	sources.brambor,
+	sources.dpi,
+];
+
+const SourceList = ({
+	title,
+	items,
+}: {
+	title: string;
+	items: readonly { name: string; url: string }[];
+}) => (
+	<div className="mb-2">
+		<h4 className="font-semibold">{title}</h4>
+		<ul className="list-disc pl-5">
+			{items.map(({ name, url }) => (
+				<li key={url}>
+					<a
+						className="font-medium text-red-600 hover:underline"
+						href={url}
+						target="_blank"
+						rel="noreferrer"
+					>
+						{name}
+					</a>
+				</li>
+			))}
+		</ul>
+	</div>
+);
 
 export const DisclaimerModal = () => {
 	const { disclaimerModal } = route.useSearch();
@@ -71,13 +108,6 @@ export const DisclaimerModal = () => {
 								party to a single left-right axis is inherently oversimplistic
 								and highly subjective.
 							</Description>
-							<Description className="mb-2">
-								All the data comes from Wikipedia, relying mostly on its
-								&#34;Ideology&#34; and &#34;Political Position&#34; metrics.
-								When those were not available, I tried my best to approximate
-								the closest position based on their policies, stated ideology,
-								and political affiliations.
-							</Description>
 							<div className="mb-2 flex items-center">
 								<LightBulbIcon className="mr-2 h-5 w-5 text-orange-400" />
 								<DialogTitle as="h3" className="text-xl font-semibold">
@@ -85,18 +115,43 @@ export const DisclaimerModal = () => {
 								</DialogTitle>
 							</div>
 							<Description className="mb-2">
-								To be clear, this gets harder and more absurd the farther back
-								in time you go. The oldest political parties have often switched
-								ideologies and priorities significantly throughout their
-								history, and whatever the left-right spectrum roughly represents
-								today is only vaguely applicable to the political stances of the
-								1800s.
+								Colors show each leader&#39;s political leaning: left, center or
+								right. The ratings come from published sources, not from me.
+								Some rate the leader and others rate the leader&#39;s party. If
+								no source rates a leader, they are marked &#34;Not Rated&#34;
+								and shown in gray.
+							</Description>
+							<Description className="mb-2">
+								Stripes show autocracies. A single set of stripes means
+								opposition parties can compete in elections, and crossed stripes
+								(&#34;Closed Autocracy&#34;) mean there is only one party or no
+								elections at all.
+							</Description>
+							<Description className="mb-2">
+								This gets harder and more absurd the farther back in time you
+								go. The oldest political parties often switched ideologies and
+								priorities, and today&#39;s left-right spectrum is only vaguely
+								applicable to the 1800s, so no leader is rated before{" "}
+								{leaningStartYear}.
 							</Description>
 							<Description className="mb-2">
 								In short, please do not take this map as any sort of
 								authoritative reference, because the whole concept itself is
 								inherently flawed! I made it to be a quick reference and fun
 								visualization, nothing more.
+							</Description>
+							<div className="mb-2 flex items-center">
+								<BookOpenIcon className="mr-2 h-5 w-5 text-green-700" />
+								<DialogTitle as="h3" className="text-xl font-semibold">
+									Sources
+								</DialogTitle>
+							</div>
+							<SourceList title="Political leaning" items={leaningSources} />
+							<SourceList title="Government type" items={[sources.lied]} />
+							<Description className="mb-2">
+								Leaders&#39; names, parties and dates in office come from
+								Wikipedia. The small link icons next to a country&#39;s data
+								open the source for that rating.
 							</Description>
 							<div className="mb-2 flex items-center">
 								<EnvelopeIcon className="mr-2 h-5 w-5 text-blue-600" />
