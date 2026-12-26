@@ -120,9 +120,9 @@ export const DisclaimerModal = () => {
 								right. The ratings come from published sources, not from me.
 								Some rate the leader and others rate the leader&#39;s party.
 								Where no dataset has a rating, I use the political position on
-								the Wikipedia page of the leader&#39;s party. If that gives none
-								either, the leader is marked &#34;Not Rated&#34; and shown in
-								gray.
+								the Wikipedia page of the leader or their party. If that gives
+								none either, the leader is marked &#34;Not Rated&#34; and shown
+								in gray.
 							</Description>
 							<Description className="mb-2">
 								Patterns show the type of government. Democracies have no

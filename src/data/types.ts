@@ -86,7 +86,7 @@ export const sources = {
 		url: `https://www.v-dem.net/data/the-v-dem-dataset/`,
 	},
 	wikipedia: {
-		name: `Wikipedia, political position on the page of the leader's party`,
+		name: `Wikipedia, political position on the page of the leader or their party`,
 		shortName: `Wikipedia`,
 		url: `https://en.wikipedia.org`,
 	},
