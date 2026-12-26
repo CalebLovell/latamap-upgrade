@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { countryNames } from "~/data/map";
-import { type LeaderSeed, leanings, regimes, rulerTypes, sources } from "~/data/types";
+import { getGovernment, governmentTypes, type LeaderSeed, leanings, regimes, rulerTypes, sources } from "~/data/types";
 import { countries, leaders, parseSeedDate } from "../prisma/seed/leaders";
 import { regimePeriods } from "../prisma/seed/regimes";
 
@@ -254,6 +254,40 @@ const first = Math.max(1789, parseSeedDate(l.tookOffice).getUTCFullYear());
 						.map((y) => `${l.name} ${y}`);
 				});
 			expect(gaps).toEqual([]);
+		});
+
+		it("shows every country as a type in the key, on every year of the map", () => {
+			const names = new Map(countries.map((c) => [c.id, c.name]));
+			const periods = regimePeriods.map((p) => ({
+				...p,
+				Country: { name: names.get(p.countryId) ?? "" },
+			}));
+			const problems: string[] = [];
+			for (const l of leaders) {
+				const leader = {
+					...l,
+					rulerType: l.rulerType ?? null,
+					tookOffice: parseSeedDate(l.tookOffice),
+					leftOffice: l.leftOffice ? parseSeedDate(l.leftOffice) : null,
+					Country: { name: names.get(l.countryId) ?? "" },
+				};
+				const first = Math.max(1789, leader.tookOffice.getUTCFullYear());
+				const last = (leader.leftOffice ?? new Date()).getUTCFullYear();
+				for (let year = first; year <= last; year++) {
+					const { type, label } = getGovernment(
+						periods,
+						leader.Country.name,
+						new Date(year, 5, 1),
+						leader,
+					);
+					const matches =
+						type === "foreignRule"
+							? /(Colony|Occupation|Haitian Rule)$/.test(label)
+							: type && label.split(", ")[0] === governmentTypes[type].label;
+					if (!matches) problems.push(`${describeLeader(l)} ${year}: ${type} / ${label}`);
+				}
+			}
+			expect(problems).toEqual([]);
 		});
 
 		it("never overlaps within a country (gaps are years LIED does not code)", () => {

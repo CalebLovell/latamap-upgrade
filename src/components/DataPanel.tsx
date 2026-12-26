@@ -16,9 +16,8 @@ import {
 } from "react";
 import Draggable from "react-draggable";
 import {
-	getGovernmentLabel,
+	getGovernment,
 	getLeadersByDate,
-	getRegimeByDate,
 	getRulerSource,
 	getSource,
 	leaningLabels,
@@ -97,9 +96,12 @@ export const DataPanel = () => {
 	const date = parseDateParam(dateParam);
 	const leadersByDate = getLeadersByDate(leaders, date);
 	const leader = leadersByDate?.find((x) => x.Country.name === selectedCountry);
-	const regime = selectedCountry
-		? getRegimeByDate(regimePeriods, selectedCountry, date)
-		: undefined;
+	const { regime, label: government } = getGovernment(
+		regimePeriods,
+		selectedCountry,
+		date,
+		leader,
+	);
 
 	const rulerSource = getRulerSource(leader);
 
@@ -204,7 +206,7 @@ export const DataPanel = () => {
 										</span>
 									}
 								>
-									{getGovernmentLabel(regime, leader)}
+									{government}
 								</Row>
 							</div>
 

@@ -3,9 +3,10 @@ import { createMockLeader } from "./factories";
 import {
 	getLeadersByDate,
 	getLeaningColors,
-	getGovernmentLabel,
+	getGovernment,
 	getRegimeByDate,
-	regimePatternIds,
+	governmentTypes,
+	regimeTypes,
 	regimes,
 	leaningLabels,
 	leanings,
@@ -145,7 +146,7 @@ describe("constants", () => {
 	});
 });
 
-describe("getGovernmentLabel", () => {
+describe("getGovernment", () => {
 	const period = (regime: number) => ({
 		regime,
 		startYear: 1789,
@@ -154,34 +155,37 @@ describe("getGovernmentLabel", () => {
 		sourceUrl: null,
 		Country: { name: "Cuba" },
 	});
-	const autocracy = period(regimes.NON_ELECTORAL_AUTOCRACY);
-	const spain = createMockLeader({ rulerType: "spanishColony" });
+	const government = (regime: number | undefined, rulerType: string | null) =>
+		getGovernment(
+			regime === undefined ? [] : [period(regime)],
+			"Cuba",
+			new Date(1850, 5, 1),
+			createMockLeader({ rulerType }),
+		);
 
-	it("shows the ruler type alone where LIED has no rating", () => {
-		expect(getGovernmentLabel(undefined, spain)).toBe("Spanish Colony");
+	it("shows a colony or occupation as foreign rule, whatever LIED says", () => {
+		for (const regime of [undefined, regimes.NON_ELECTORAL_AUTOCRACY, regimes.MALE_DEMOCRACY]) {
+			expect(government(regime, "spanishColony")).toMatchObject({
+				type: "foreignRule",
+				label: "Spanish Colony",
+			});
+			expect(government(regime, "usOccupation")).toMatchObject({
+				type: "foreignRule",
+				label: "US Occupation",
+			});
+		}
 	});
 
-	it("shows the ruler type next to the LIED rating", () => {
-		expect(getGovernmentLabel(autocracy, spain)).toBe(
-			"Spanish Colony, Non-Electoral Autocracy",
+	it("uses the key's words, followed by military or monarchy", () => {
+		expect(government(regimes.ONE_PARTY_AUTOCRACY, null).label).toBe("Closed Autocracy");
+		expect(government(regimes.MULTI_PARTY_AUTOCRACY, "military").label).toBe(
+			"Autocracy, Military-Backed",
 		);
-	});
-
-	it("shows the LIED rating alone for other leaders", () => {
-		expect(getGovernmentLabel(autocracy, createMockLeader())).toBe(
-			"Non-Electoral Autocracy",
-		);
-	});
-
-	it("keeps the ruler type in years LIED rates as a democracy", () => {
-		const general = createMockLeader({ rulerType: "military" });
-		expect(getGovernmentLabel(period(regimes.FULL_DEMOCRACY), general)).toBe(
-			"Military-Backed, Full Democracy",
-		);
+		expect(government(regimes.FULL_DEMOCRACY, null).label).toBe("Democracy");
 	});
 
 	it("shows No Data with neither", () => {
-		expect(getGovernmentLabel(undefined, createMockLeader())).toBe("No Data");
+		expect(government(undefined, null)).toMatchObject({ type: undefined, label: "No Data" });
 	});
 });
 
@@ -205,21 +209,50 @@ describe("getRegimeByDate", () => {
 		expect(getRegimeByDate(periods, "Venezuela", new Date(2026, 5, 1))?.regime).toBe(1);
 	});
 
-	it("starts a handover year's type on the day of the handover", () => {
-		const us = [{ ...period(4, 1898, 1964), Country: { name: "Puerto Rico" } }];
-		expect(getRegimeByDate(us, "Puerto Rico", new Date(1898, 9, 17))).toBeUndefined();
-		expect(getRegimeByDate(us, "Puerto Rico", new Date(1898, 9, 18))?.regime).toBe(4);
-		expect(getRegimeByDate(us, "Puerto Rico", new Date(1899, 0, 1))?.regime).toBe(4);
+	describe("in a year the rating changed", () => {
+		const chile = [
+			period(7, 1970, 1972),
+			period(0, 1973, 1988),
+			period(6, 1989, 1989),
+			period(7, 1990, null),
+		];
+		const regimeOf = (year: number, took: number, left: number, rulerType: string | null = null) =>
+			getRegimeByDate(
+				chile,
+				"Venezuela",
+				new Date(year, 1, 1),
+				createMockLeader({
+					rulerType,
+					tookOffice: new Date(Date.UTC(took, 0, 15)),
+					leftOffice: new Date(Date.UTC(left, 5, 15)),
+				}),
+			)?.regime;
+
+		it("keeps the earlier rating for a leader who left that year", () => {
+			expect(regimeOf(1973, 1970, 1973)).toBe(7);
+		});
+
+		it("gives the new rating to the leader in office at the end of the year", () => {
+			expect(regimeOf(1973, 1973, 1980)).toBe(0);
+		});
+
+		it("does not call a military ruler a democrat before the handover", () => {
+			expect(regimeOf(1989, 1973, 1990, "military")).toBe(0);
+			expect(regimeOf(1990, 1973, 1990, "military")).toBe(0);
+		});
+
+		it("does not call an interim leader a democrat before the first elected one", () => {
+			expect(regimeOf(1989, 1989, 1989)).toBe(0);
+		});
 	});
 
-	it("hatches only the autocracy categories", () => {
-		const hatched = Object.values(regimes).filter((r) => regimePatternIds[r]);
-		expect(hatched).toEqual([
-			regimes.NON_ELECTORAL_AUTOCRACY,
-			regimes.ONE_PARTY_AUTOCRACY,
-			regimes.MULTI_PARTY_AUTOCRACY_UNELECTED_EXECUTIVE,
-			regimes.MULTI_PARTY_AUTOCRACY,
-		]);
+	it("leaves only democracies without a pattern", () => {
+		for (const regime of Object.values(regimes)) {
+			const type = regimeTypes[regime];
+			expect(type === "democracy").toBe(regime >= regimes.EXCLUSIVE_DEMOCRACY);
+			expect(governmentTypes[type].pattern === null).toBe(type === "democracy");
+		}
+		expect(governmentTypes.foreignRule.pattern).not.toBeNull();
 	});
 
 	it("returns undefined outside coverage or for other countries", () => {

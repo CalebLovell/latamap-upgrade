@@ -119,34 +119,35 @@ export const regimes = {
 	FULL_DEMOCRACY: 7,
 } as const;
 
-export const regimeLabels = {
-	0: `Non-Electoral Autocracy`,
-	1: `One-Party Autocracy`,
-	2: `Multi-Party Autocracy (Unelected Executive)`,
-	3: `Multi-Party Autocracy`,
-	4: `Exclusive Democracy`,
-	5: `Male-Only Democracy`,
-	6: `Electoral Democracy`,
-	7: `Full Democracy`,
-};
-
-/** Map overlay patterns (see RegimePatterns): cross-hatch where no opposition may compete, single hatch where it may but the regime is still an autocracy. Democracies, and places with no regime data, get no pattern. */
-export const regimePatterns = {
-	closed: `regime-closed-autocracy`,
-	multiParty: `regime-multi-party-autocracy`,
+/** The government types the map, the panel and the key all use. Each has its own look on the map (see RegimePatterns); a democracy is the only one without a pattern. */
+export const governmentTypes = {
+	democracy: { label: `Democracy`, pattern: null },
+	autocracy: { label: `Autocracy`, pattern: `government-autocracy` },
+	closedAutocracy: {
+		label: `Closed Autocracy`,
+		pattern: `government-closed-autocracy`,
+	},
+	foreignRule: { label: `Foreign Rule`, pattern: `government-foreign-rule` },
 } as const;
 
-export const regimePatternIds: Record<number, string | undefined> = {
-	0: regimePatterns.closed,
-	1: regimePatterns.closed,
-	2: regimePatterns.multiParty,
-	3: regimePatterns.multiParty,
+export type GovernmentType = keyof typeof governmentTypes;
+
+/** Which type each LIED category belongs to. "Closed" = one party or no elections. */
+export const regimeTypes: Record<number, GovernmentType> = {
+	0: `closedAutocracy`,
+	1: `closedAutocracy`,
+	2: `autocracy`,
+	3: `autocracy`,
+	4: `democracy`,
+	5: `democracy`,
+	6: `democracy`,
+	7: `democracy`,
 };
 
 /** Fill for countries with no leader data at the selected date, and for unrated leaders. */
 export const noDataColor = `rgb(229,231,235)`;
 
-/** Who held power during a leader's term, coded from V-Dem by research/scripts/easy_gains.py. LIED only measures elections, so this is shown next to it. */
+/** Who held power during a leader's term, coded from V-Dem by research/scripts/easy_gains.py. LIED only measures elections, so military and monarchy are shown next to it; the rest are foreign rule and replace it. */
 export const rulerTypes = {
 	military: `Military-Backed`,
 	monarchy: `Monarchy`,
@@ -160,7 +161,16 @@ export const rulerTypes = {
 
 export type RulerType = keyof typeof rulerTypes;
 
-/** The leader's ruler type, if any. Shown next to every LIED category, democracies included: LIED is coded per year, so both can apply in a military ruler's last year. */
+const foreignRulerTypes = new Set<string>([
+	`spanishColony`,
+	`portugueseColony`,
+	`frenchColony`,
+	`haitianRule`,
+	`usOccupation`,
+	`foreignOccupation`,
+] satisfies RulerType[]);
+
+/** The leader's ruler type, if any. */
 export const getRulerLabel = (leader: LeaderReturn | undefined) =>
 	leader?.rulerType && leader.rulerType in rulerTypes
 		? rulerTypes[leader.rulerType as RulerType]
@@ -199,44 +209,64 @@ export const getRulerSource = (leader: LeaderReturn | undefined) => {
 	return url ? { source: `latamap`, url } : { source: `vdem`, url: null };
 };
 
-/** Government type to show: the ruler type and the LIED category, whichever exist. */
-export const getGovernmentLabel = (
-	regime: RegimePeriodReturn | undefined,
-	leader: LeaderReturn | undefined,
-) =>
-	[
-		getRulerLabel(leader),
-		regime && regimeLabels[regime.regime as keyof typeof regimeLabels],
-	]
-		.filter(Boolean)
-		.join(`, `) || `No Data`;
-
-/** Day a country's first year of a government type really begins, where the earlier part of that year belongs to a colony or empire. */
-const regimeStartDates: Record<string, string> = {
-	"Puerto Rico": `1898-10-18`,
-	Guatemala: `1823-07-01`,
-	"El Salvador": `1823-07-01`,
-	Honduras: `1823-07-01`,
-	Nicaragua: `1823-07-01`,
-	"Costa Rica": `1823-07-01`,
-	Ecuador: `1822-05-24`,
-};
-
+/** LIED row that applies to a leader on a date. LIED rates each year as it stood on 31 December, so a leader who left during the year a rating changed keeps the one before it, as does a military ruler waiting to hand over to an elected successor. */
 export const getRegimeByDate = (
 	periods: RegimePeriodReturn[],
 	country: string,
 	date: Date,
+	leader?: LeaderReturn,
 ) => {
+	const own = periods.filter((p) => p.Country.name === country);
+	const inYear = (year: number) =>
+		own.find(
+			(p) => p.startYear <= year && (p.endYear === null || year <= p.endYear),
+		);
+	const isDemocracy = (p: RegimePeriodReturn) =>
+		regimeTypes[p.regime] === `democracy`;
 	const year = date.getFullYear();
-	const start = regimeStartDates[country];
-	if (start?.startsWith(`${year}-`) && formatDateParam(date) < start)
-		return undefined;
-	return periods.find(
-		(p) =>
-			p.Country.name === country &&
-			p.startYear <= year &&
-			(p.endYear === null || year <= p.endYear),
-	);
+	const current = inYear(year);
+	if (!current || !leader) return current;
+
+	const tookOffice = new Date(leader.tookOffice).getUTCFullYear();
+	const leftOffice = leader.leftOffice
+		? new Date(leader.leftOffice).getUTCFullYear()
+		: Number.POSITIVE_INFINITY;
+
+	if (isDemocracy(current)) {
+		let first = current;
+		let before = inYear(first.startYear - 1);
+		while (before && isDemocracy(before)) {
+			first = before;
+			before = inYear(first.startYear - 1);
+		}
+		const leftBeforeDemocracy = leftOffice === first.startYear;
+		const isHandingOver =
+			leader.rulerType === `military` &&
+			tookOffice < first.startYear &&
+			leftOffice === first.startYear + 1;
+		if (before && (leftBeforeDemocracy || isHandingOver)) return before;
+	}
+	if (current.startYear === year && tookOffice < year && leftOffice === year)
+		return inYear(year - 1) ?? current;
+	return current;
+};
+
+/** Everything the map, panel and key need to know about a country's government on a date. */
+export const getGovernment = (
+	periods: RegimePeriodReturn[],
+	country: string,
+	date: Date,
+	leader: LeaderReturn | undefined,
+) => {
+	const ruler = getRulerLabel(leader);
+	if (ruler && foreignRulerTypes.has(leader?.rulerType ?? ``))
+		return { type: `foreignRule` as const, label: ruler, regime: undefined };
+	const regime = getRegimeByDate(periods, country, date, leader);
+	const type = regime && regimeTypes[regime.regime];
+	const label =
+		[type && governmentTypes[type].label, ruler].filter(Boolean).join(`, `) ||
+		`No Data`;
+	return { type, label, regime };
 };
 
 export const leanings = {

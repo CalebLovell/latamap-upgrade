@@ -11,7 +11,7 @@ import {
 	mapWidth,
 	path,
 } from "~/data/map";
-import { getLeadersByDate, getRegimeByDate } from "~/data/types";
+import { getGovernment, getLeadersByDate } from "~/data/types";
 import { parseDateParam } from "~/routes/index";
 
 const route = getRouteApi("/");
@@ -152,7 +152,9 @@ export const Latamap = () => {
 							feature={feature}
 							centroid={centroid}
 							leader={leader}
-							regime={getRegimeByDate(regimePeriods, name, date)}
+							governmentType={
+								getGovernment(regimePeriods, name, date, leader).type
+							}
 							onSelect={() => panTo(geoCentroid)}
 							onDeselect={unzoom}
 						/>

@@ -1,8 +1,8 @@
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import type { Feature, GeoJsonProperties, Geometry } from "geojson";
 import { path } from "~/data/map";
-import type { LeaderReturn, RegimePeriodReturn } from "~/data/types";
-import { getLeaningColors, noDataColor, regimePatternIds } from "~/data/types";
+import type { GovernmentType, LeaderReturn } from "~/data/types";
+import { getLeaningColors, governmentTypes, noDataColor } from "~/data/types";
 
 const route = getRouteApi("/");
 
@@ -10,7 +10,7 @@ type Props = {
 	feature: Feature<Geometry, GeoJsonProperties>;
 	centroid: [number, number];
 	leader: LeaderReturn | undefined;
-	regime: RegimePeriodReturn | undefined;
+	governmentType: GovernmentType | undefined;
 	onSelect: () => void;
 	onDeselect: () => void;
 };
@@ -19,7 +19,7 @@ export const Country = ({
 	feature,
 	centroid,
 	leader,
-	regime,
+	governmentType,
 	onSelect,
 	onDeselect,
 }: Props) => {
@@ -33,7 +33,7 @@ export const Country = ({
 				leader.leaning as keyof ReturnType<typeof getLeaningColors>
 			]
 		: noDataColor;
-	const regimePattern = regime ? regimePatternIds[regime.regime] : undefined;
+	const pattern = governmentType && governmentTypes[governmentType].pattern;
 	const pathResult = path(feature);
 	const d = pathResult ? String(pathResult) : undefined;
 
@@ -80,12 +80,8 @@ export const Country = ({
 			>
 				<title>{name}</title>
 			</path>
-			{regimePattern ? (
-				<path
-					d={d}
-					fill={`url(#${regimePattern})`}
-					className="pointer-events-none"
-				/>
+			{pattern ? (
+				<path d={d} fill={`url(#${pattern})`} className="pointer-events-none" />
 			) : null}
 			<text
 				x={Math.round(centroid[0] * 100) / 100}

@@ -12,12 +12,12 @@ let mockLeaders: LeaderReturn[] = [];
 vi.mock("@tanstack/react-router", () => ({
 	getRouteApi: () => ({
 		useSearch: () => searchValue,
-		useLoaderData: () => ({ leaders: mockLeaders }),
+		useLoaderData: () => ({ leaders: mockLeaders, regimePeriods: [] }),
 	}),
 }));
 
 import { Key, keyLeanings } from "~/components/Key";
-import { type LeaderReturn, leaningLabels, leanings, regimePatterns } from "~/data/types";
+import { type LeaderReturn, leaningLabels, leanings } from "~/data/types";
 import { createMockLeader } from "./factories";
 
 afterEach(() => {
@@ -46,6 +46,15 @@ describe("Key", () => {
 		expect(screen.getByText("Government")).toBeInTheDocument();
 	});
 
+	it("lists 'Foreign Rule' only when a country on the map is under it", () => {
+		const { unmount } = render(<Key />);
+		expect(screen.queryByText("Foreign Rule")).toBeNull();
+		unmount();
+		mockLeaders = [createMockLeader({ rulerType: "spanishColony" })];
+		render(<Key />);
+		expect(screen.getByText("Foreign Rule")).toBeInTheDocument();
+	});
+
 	it("lists 'None' only when a leader on the map has it", () => {
 		const { unmount } = render(<Key />);
 		expect(screen.queryByText("None")).toBeNull();
@@ -61,9 +70,9 @@ describe("Key", () => {
 			expect(screen.getByText(label)).toBeInTheDocument();
 		expect(screen.getByText("No Data")).toBeInTheDocument();
 		const rects = (id: string) =>
-			screen.getByTestId(`regime-swatch-${id}`).querySelectorAll("rect");
-		expect(rects("none")).toHaveLength(1);
-		expect(rects(regimePatterns.closed)).toHaveLength(2);
+			screen.getByTestId(`government-swatch-${id}`).querySelectorAll("rect");
+		expect(rects("democracy")).toHaveLength(1);
+		expect(rects("closedAutocracy")).toHaveLength(2);
 	});
 
 	it("uses the default color scheme's Left color when scheme is 'default'", () => {
