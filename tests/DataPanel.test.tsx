@@ -68,7 +68,7 @@ describe("DataPanel", () => {
 			}),
 		];
 		render(<DataPanel />);
-		expect(screen.getByText("Military")).toBeInTheDocument();
+		expect(screen.getByText("Military-Backed")).toBeInTheDocument();
 		expect(sourceLink()).toHaveAccessibleName(
 			"Source: V-Dem, opens in a new tab",
 		);

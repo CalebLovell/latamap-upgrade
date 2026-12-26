@@ -143,7 +143,7 @@ export const noDataColor = `rgb(229,231,235)`;
 
 /** Who held power during a leader's term, coded from V-Dem by research/scripts/easy_gains.py. LIED only measures elections, so this is shown next to it. */
 export const rulerTypes = {
-	military: `Military`,
+	military: `Military-Backed`,
 	monarchy: `Monarchy`,
 	spanishColony: `Spanish Colony`,
 	portugueseColony: `Portuguese Colony`,
