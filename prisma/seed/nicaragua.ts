@@ -148,7 +148,6 @@ export const nicaragua: LeaderSeed[] = [
 		leaning: leanings.UNRATED,
 		leaningSource: `none`,
 		leaningSourceUrl: null,
-		rulerType: `military`,
 		tookOffice: `14 February 1835`,
 		leftOffice: `30 April 1838`,
 	},

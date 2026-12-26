@@ -26,7 +26,6 @@ export const ecuador: LeaderSeed[] = [
 		leaning: leanings.UNRATED,
 		leaningSource: `none`,
 		leaningSourceUrl: null,
-		rulerType: `military`,
 		tookOffice: `24 May 1822`,
 		leftOffice: `3 May 1830`,
 	},

@@ -106,7 +106,8 @@ def form(l):
     if any(r.v2expathhs == 5 and r.v2x_ex_military > 0.5 for r in own): return "military", "head of state appointed by the military"
     if not own and (b - a).days < 183 and not re.search("armed forces|military|junta|national guard", (l["party"] + l["name"]).lower()): return None
     scores = [r.v2x_ex_military for r in own or years]
-    if scores and sum(x > 0.5 for x in scores) * 2 >= len(scores):
+    # A leader V-Dem does not list is judged on the whole term, so a few covered years at the end cannot decide it.
+    if scores and sum(x > 0.5 for x in scores) * 2 >= (len(scores) if own else b.year - a.year + 1):
         return "military", f"military index up to {max(scores):.2f}" + ("" if own else " (leader not listed by V-Dem)")
     return None
 forms = {l["id"]: f for l in seed if (f := form(l))}

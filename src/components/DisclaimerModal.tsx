@@ -132,7 +132,9 @@ export const DisclaimerModal = () => {
 								civilians who came to power through a coup or rebellion. Puerto
 								Rico uses the United States&#39; ratings since it came under US
 								rule. Panama uses Colombia&#39;s ratings until it separated in
-								1903.
+								1903. No dataset used here rates the Central American federation
+								(1824 to 1838), so its government type is my own reading of
+								LIED&#39;s criteria.
 							</Description>
 							<Description className="mb-2">
 								This gets harder and more absurd the farther back in time you

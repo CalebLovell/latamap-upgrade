@@ -203,6 +203,14 @@ describe("seed data", () => {
 			expect(runs(9).length).toBeGreaterThan(0);
 		});
 
+		it("credits only LIED, except the Central American federation", () => {
+			const own = regimePeriods.filter((p) => p.source !== "lied");
+			expect(own.map((p) => p.countryId).sort()).toEqual([3, 5, 6, 7, 8]);
+			expect(
+				own.every((p) => p.startYear === 1824 && (p.endYear ?? 9999) <= 1838),
+			).toBe(true);
+		});
+
 		it("never overlaps within a country (gaps are years LIED does not code)", () => {
 			const problems: string[] = [];
 			for (const id of new Set(regimePeriods.map((p) => p.countryId))) {
