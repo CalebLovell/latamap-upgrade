@@ -11,7 +11,10 @@ COUNTRIES = {  # seed countryId -> (OWID entity, ISO3)
     17: ("Bolivia", "BOL"), 18: ("Paraguay", "PRY"), 19: ("Brazil", "BRA"), 20: ("Argentina", "ARG"),
     21: ("Uruguay", "URY"), 22: ("Chile", "CHL"), 24: ("Cuba", "CUB"), 26: ("Haiti", "HTI"),
     27: ("Dominican Republic", "DOM"),
+    23: ("United States", "USA"),  # Puerto Rico: LIED does not code it, so it takes the US rating
 }
+# First year to use. The US took Puerto Rico over on 18 October 1898, so 1899 is its first full year of US rule.
+START = {23: 1899}
 CODE = {"Non-electoral autocracy": "NON_ELECTORAL_AUTOCRACY", "One-party autocracy": "ONE_PARTY_AUTOCRACY",
         "Multi-party autocracy, unelected executive": "MULTI_PARTY_AUTOCRACY_UNELECTED_EXECUTIVE",
         "Multi-party autocracy": "MULTI_PARTY_AUTOCRACY", "Exclusive democracy": "EXCLUSIVE_DEMOCRACY",
@@ -20,7 +23,7 @@ rows = list(csv.DictReader(open(src, encoding="utf-8")))
 last_year = max(int(r["year"]) for r in rows)
 out = []
 for cid, (entity, iso) in COUNTRIES.items():
-    rs = sorted((int(r["year"]), r["regime_lied"]) for r in rows if r["entity"] == entity)
+    rs = sorted((int(r["year"]), r["regime_lied"]) for r in rows if r["entity"] == entity and int(r["year"]) >= START.get(cid, 0))
     runs = []
     for y, v in rs:
         if runs and runs[-1][2] == v and runs[-1][1] == y - 1: runs[-1][1] = y

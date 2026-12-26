@@ -514,4 +514,6 @@ export const regimePeriods: RegimePeriodSeed[] = [
 	{ countryId: 27, regime: regimes.FULL_DEMOCRACY, startYear: 1979, endYear: 1993, source: `lied`, sourceUrl: `https://ourworldindata.org/grapher/political-regime-lexical?country=~DOM` },
 	{ countryId: 27, regime: regimes.MULTI_PARTY_AUTOCRACY, startYear: 1994, endYear: 1995, source: `lied`, sourceUrl: `https://ourworldindata.org/grapher/political-regime-lexical?country=~DOM` },
 	{ countryId: 27, regime: regimes.FULL_DEMOCRACY, startYear: 1996, endYear: null, source: `lied`, sourceUrl: `https://ourworldindata.org/grapher/political-regime-lexical?country=~DOM` },
+	{ countryId: 23, regime: regimes.EXCLUSIVE_DEMOCRACY, startYear: 1899, endYear: 1964, source: `lied`, sourceUrl: `https://ourworldindata.org/grapher/political-regime-lexical?country=~USA` },
+	{ countryId: 23, regime: regimes.FULL_DEMOCRACY, startYear: 1965, endYear: null, source: `lied`, sourceUrl: `https://ourworldindata.org/grapher/political-regime-lexical?country=~USA` },
 ];

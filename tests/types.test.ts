@@ -3,6 +3,7 @@ import { createMockLeader } from "./factories";
 import {
 	getLeadersByDate,
 	getLeaningColors,
+	getGovernmentLabel,
 	getRegimeByDate,
 	regimePatternIds,
 	regimes,
@@ -150,6 +151,31 @@ describe("constants", () => {
 				leaningLabels[value as keyof typeof leaningLabels],
 			).toBeDefined();
 		}
+	});
+});
+
+describe("getGovernmentLabel", () => {
+	const spain = createMockLeader({ party: "Kingdom of Spain" });
+	const rated = {
+		regime: regimes.NON_ELECTORAL_AUTOCRACY,
+		startYear: 1789,
+		endYear: 1898,
+		source: "lied",
+		sourceUrl: null,
+		Country: { name: "Cuba" },
+	};
+
+	it("names Spanish colonies where LIED has no rating", () => {
+		expect(getGovernmentLabel(undefined, spain)).toBe("Spanish Colony");
+	});
+
+	it("prefers the LIED rating, even for a colony", () => {
+		expect(getGovernmentLabel(rated, spain)).toBe("Non-Electoral Autocracy");
+	});
+
+	it("does not call an independent country a colony", () => {
+		const empire = createMockLeader({ party: "First Mexican Empire" });
+		expect(getGovernmentLabel(undefined, empire)).toBe("No Data");
 	});
 });
 

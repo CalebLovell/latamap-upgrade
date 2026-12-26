@@ -164,6 +164,22 @@ describe("seed data", () => {
 			expect(bad).toEqual([]);
 		});
 
+		it("gives Puerto Rico the US government type for every full year of US rule", () => {
+			const runs = (countryId: number) =>
+				regimePeriods
+					.filter((p) => p.countryId === countryId)
+					.map(({ regime, startYear, endYear, sourceUrl }) => ({
+						regime,
+						startYear: Math.max(startYear, 1899),
+						endYear,
+						sourceUrl,
+					}));
+			expect(runs(23)).toEqual(runs(1));
+			expect(
+				regimePeriods.some((p) => p.countryId === 23 && p.startYear < 1899),
+			).toBe(false);
+		});
+
 		it("never overlaps within a country (gaps are years LIED does not code)", () => {
 			const problems: string[] = [];
 			for (const id of new Set(regimePeriods.map((p) => p.countryId))) {

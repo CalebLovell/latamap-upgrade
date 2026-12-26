@@ -16,11 +16,11 @@ import {
 } from "react";
 import Draggable from "react-draggable";
 import {
+	getGovernmentLabel,
 	getLeadersByDate,
 	getRegimeByDate,
 	getSource,
 	leaningLabels,
-	regimeLabels,
 } from "~/data/types";
 import { formatDateParam, parseDateParam } from "~/routes/index";
 import { toCalendarDate, toDateKey } from "~/utils/date";
@@ -198,9 +198,7 @@ export const DataPanel = () => {
 										) : null
 									}
 								>
-									{regime
-										? regimeLabels[regime.regime as keyof typeof regimeLabels]
-										: `No Data`}
+									{getGovernmentLabel(regime, leader)}
 								</Row>
 							</div>
 

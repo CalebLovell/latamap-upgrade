@@ -134,6 +134,14 @@ export const regimePatternIds: Record<number, string | undefined> = {
 /** Fill for countries with no leader data at the selected date, and for unrated leaders. */
 export const noDataColor = `rgb(229,231,235)`;
 
+/** Government type to show: the LIED category if there is one, else "Spanish Colony" under Spanish rule. LIED covers every Portuguese and French colony from 1789, where the map starts. */
+export const getGovernmentLabel = (
+	regime: RegimePeriodReturn | undefined,
+	leader: LeaderReturn | undefined,
+) =>
+	(regime && regimeLabels[regime.regime as keyof typeof regimeLabels]) ??
+	(leader?.party === `Kingdom of Spain` ? `Spanish Colony` : `No Data`);
+
 export const getRegimeByDate = (
 	periods: RegimePeriodReturn[],
 	country: string,
