@@ -24,6 +24,7 @@ const leaningSources = [
 	sources.herre,
 	sources.brambor,
 	sources.dpi,
+	sources.wikipedia,
 ];
 
 const SourceList = ({
@@ -117,9 +118,11 @@ export const DisclaimerModal = () => {
 							<Description className="mb-2">
 								Colors show each leader&#39;s political leaning: left, center or
 								right. The ratings come from published sources, not from me.
-								Some rate the leader and others rate the leader&#39;s party. If
-								no source rates a leader, they are marked &#34;Not Rated&#34;
-								and shown in gray.
+								Some rate the leader and others rate the leader&#39;s party.
+								Where no dataset has a rating, I use the political position on
+								the Wikipedia page of the leader&#39;s party. If that gives none
+								either, the leader is marked &#34;Not Rated&#34; and shown in
+								gray.
 							</Description>
 							<Description className="mb-2">
 								Patterns show the type of government. Democracies have no
