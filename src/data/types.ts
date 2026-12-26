@@ -278,36 +278,15 @@ export const getLeaningColors = (mapColorType: MapKeyColorScheme) => {
 	return mapColorType === `default` ? globalColors : usaColors;
 };
 
-/** First year datasets rate leaders as left, center or right (Brambor et al.). Before it, only ratings from Wikipedia pages about parties of that era are shown. */
+/** First year datasets rate leaders as left, center or right (Brambor et al.). A leader in office by then keeps the rating for the whole term. */
 export const leaningStartYear = 1870;
 
-const leftRightLeanings = new Set<number>([
-	leanings.FAR_LEFT,
-	leanings.LEFT,
-	leanings.CENTER_LEFT,
-	leanings.CENTRIST,
-	leanings.CENTER_RIGHT,
-	leanings.RIGHT,
-	leanings.FAR_RIGHT,
-]);
-
-/** Leaders in office on a date. Before `leaningStartYear`, left-right ratings from datasets are hidden, even for leaders whose term runs past it. */
+/** Leaders in office on a date. */
 export const getLeadersByDate = (leaders: LeaderReturn[], date: Date) => {
 	const day = formatDateParam(date);
-	const current = leaders.filter((x) => {
+	return leaders.filter((x) => {
 		const tookOffice = toDateKey(x.tookOffice);
 		const leftOffice = x.leftOffice ? toDateKey(x.leftOffice) : "9999-12-31";
 		return tookOffice <= day && day <= leftOffice;
 	});
-	if (date.getFullYear() >= leaningStartYear) return current;
-	return current.map((x) =>
-		leftRightLeanings.has(x.leaning) && x.leaningSource !== `wikipedia`
-			? {
-					...x,
-					leaning: leanings.UNRATED,
-					leaningSource: `none`,
-					leaningSourceUrl: null,
-				}
-			: x,
-	);
 };

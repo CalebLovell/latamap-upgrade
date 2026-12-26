@@ -92,35 +92,16 @@ describe("getLeadersByDate", () => {
 	});
 });
 
-describe("getLeadersByDate before left-right ratings start", () => {
-	const term = {
-		tookOffice: new Date("1868-01-01T00:00:00.000Z"),
-		leftOffice: new Date("1872-01-01T00:00:00.000Z"),
-	};
-	const on = (leaning: number, date: Date) =>
-		getLeadersByDate([createMockLeader({ ...term, leaning })], date)[0];
-
-	it("hides a dataset's left-right rating until 1870, then shows it", () => {
-		const before = on(leanings.RIGHT, new Date(1869, 11, 31));
-		expect(before.leaning).toBe(leanings.UNRATED);
-		expect(before.leaningSource).toBe("none");
-		expect(on(leanings.RIGHT, new Date(1870, 0, 1)).leaning).toBe(
-			leanings.RIGHT,
-		);
-	});
-
-	it("shows a rating from a page about a party of that era", () => {
+describe("getLeadersByDate before datasets start", () => {
+	it("shows a rating for the whole term of a leader in office in 1870", () => {
 		const leader = createMockLeader({
-			...term,
-			leaning: leanings.LEFT,
-			leaningSource: "wikipedia",
+			leaning: leanings.RIGHT,
+			leaningSource: "brambor",
+			tookOffice: new Date("1868-01-01T00:00:00.000Z"),
+			leftOffice: new Date("1872-01-01T00:00:00.000Z"),
 		});
-		const [shown] = getLeadersByDate([leader], new Date(1869, 0, 1));
-		expect(shown.leaning).toBe(leanings.LEFT);
-	});
-
-	it("keeps none", () => {
-		expect(on(leanings.NONE, new Date(1869, 0, 1)).leaning).toBe(leanings.NONE);
+		const [before] = getLeadersByDate([leader], new Date(1869, 0, 1));
+		expect(before).toEqual(leader);
 	});
 });
 
