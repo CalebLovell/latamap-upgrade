@@ -1,5 +1,6 @@
 import {
 	AcademicCapIcon,
+	ArrowTopRightOnSquareIcon,
 	BuildingLibraryIcon,
 	ClockIcon,
 	LightBulbIcon,
@@ -7,7 +8,12 @@ import {
 } from "@heroicons/react/24/solid";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { format } from "date-fns";
-import { useRef } from "react";
+import {
+	type ComponentProps,
+	type ComponentType,
+	type ReactNode,
+	useRef,
+} from "react";
 import Draggable from "react-draggable";
 import {
 	economicOnly,
@@ -15,7 +21,6 @@ import {
 	getRegimeByDate,
 	getSource,
 	leaningLabels,
-	leanings,
 	regimeLabels,
 } from "~/data/types";
 import { formatDateParam, parseDateParam } from "~/routes/index";
@@ -23,6 +28,7 @@ import { toCalendarDate, toDateKey } from "~/utils/date";
 
 const route = getRouteApi("/");
 
+/** Icon link to where a value comes from. Its tooltip and accessible label carry the caveats the panel itself leaves out. */
 const SourceLink = ({
 	source,
 	url,
@@ -30,25 +36,56 @@ const SourceLink = ({
 	source: string;
 	url: string | null;
 }) => {
-	const { shortName, description, url: fallbackUrl } = getSource(source);
+	const {
+		shortName,
+		description,
+		url: fallbackUrl,
+		leaningLabel,
+	} = getSource(source);
 	const href = url ?? fallbackUrl;
-	const className = `block text-[10px] text-gray-400 leading-tight md:text-xs`;
-	return href ? (
+	if (!href) return null;
+	const label = `Source: ${shortName}${leaningLabel === economicOnly ? ` (${economicOnly})` : ``}`;
+	return (
 		<a
 			href={href}
 			target="_blank"
 			rel="noreferrer"
-			title={description}
-			className={`${className} underline hover:text-gray-600`}
+			title={`${label}\n${description}`}
+			aria-label={`${label}, opens in a new tab`}
+			className="relative flex-none text-gray-400 before:absolute before:-inset-x-2 before:-inset-y-1 hover:text-gray-600"
 		>
-			Source: {shortName}
+			<ArrowTopRightOnSquareIcon className="h-3.5 w-3.5" aria-hidden="true" />
 		</a>
-	) : (
-		<span title={description} className={className}>
-			Source: {shortName}
-		</span>
 	);
 };
+
+/** One line of the panel: icon, value, and a source link if the value has one. */
+const Row = ({
+	icon: Icon,
+	label,
+	className = `text-gray-800`,
+	source,
+	children,
+}: {
+	icon: ComponentType<ComponentProps<"svg">>;
+	label: string;
+	className?: string;
+	source?: ReactNode;
+	children: ReactNode;
+}) => (
+	<div className="flex w-full flex-none items-center gap-x-1">
+		<dt className="flex-none">
+			<span className="sr-only">{label}</span>
+			<Icon className="h-5 w-4 text-gray-600" aria-hidden="true" />
+		</dt>
+		<dd
+			className={`flex min-w-0 flex-1 items-center justify-between gap-x-1 text-xs leading-tight md:text-sm ${className}`}
+		>
+			<span className="min-w-0">{children}</span>
+			{source}
+		</dd>
+	</div>
+);
 
 const formatDate = (date: Date | undefined) =>
 	date ? format(toCalendarDate(date), `MMM d, yyyy`) : undefined;
@@ -76,9 +113,6 @@ export const DataPanel = () => {
 		leader?.leaning != null
 			? leaningLabels[leader.leaning as keyof typeof leaningLabels]
 			: `-`;
-	const leaningLabel =
-		(leader && getSource(leader.leaningSource).leaningLabel) ??
-		`Political Leaning`;
 	const inOffice = `${leader?.tookOffice ? formatDate(leader?.tookOffice) : ``} - ${
 		leader?.leftOffice
 			? formatDate(leader?.leftOffice)
@@ -121,114 +155,59 @@ export const DataPanel = () => {
 					{leader?.name ? (
 						<>
 							<div className="space-y-0 border-y border-gray-300 p-1 md:space-y-1 md:p-2">
-								<div className="flex w-full flex-none items-center gap-x-1">
-									<dt className="flex-none">
-										<span className="sr-only">Leader</span>
-										<UserCircleIcon
-											className="h-5 w-4 text-gray-600"
-											aria-hidden="true"
+								<Row
+									icon={UserCircleIcon}
+									label="Leader"
+									className="font-medium text-gray-900"
+								>
+									{name}
+								</Row>
+								<Row
+									icon={ClockIcon}
+									label="Time in Office"
+									className="text-gray-500 italic"
+								>
+									<time
+										dateTime={
+											leader.tookOffice
+												? toDateKey(leader.tookOffice)
+												: undefined
+										}
+									>
+										{inOffice}
+									</time>
+								</Row>
+								<Row icon={AcademicCapIcon} label="Political Party">
+									{party}
+								</Row>
+								<Row
+									icon={LightBulbIcon}
+									label="Political Leaning"
+									source={
+										<SourceLink
+											source={leader.leaningSource}
+											url={leader.leaningSourceUrl}
 										/>
-									</dt>
-									<dd className="text-xs leading-tight font-medium text-gray-900 md:text-sm">
-										{name}
-									</dd>
-								</div>
-								<div className="flex w-full flex-none items-center gap-x-1">
-									<dt className="flex-none">
-										<span className="sr-only">Time in Office</span>
-										<ClockIcon
-											className="h-5 w-4 text-gray-600"
-											aria-hidden="true"
-										/>
-									</dt>
-									<dd className="text-xs leading-tight text-gray-500 italic md:text-sm">
-										<time
-											dateTime={
-												leader?.tookOffice
-													? toDateKey(leader.tookOffice)
-													: undefined
-											}
-										>
-											{inOffice}
-										</time>
-									</dd>
-								</div>
-								<div className="flex w-full flex-none items-center gap-x-1">
-									<dt className="flex-none">
-										<span className="sr-only">Political Party</span>
-										<AcademicCapIcon
-											className="h-5 w-4 text-gray-600"
-											aria-hidden="true"
-										/>
-									</dt>
-									<dd className="text-xs leading-tight text-gray-800 md:text-sm">
-										{party}
-									</dd>
-								</div>
-								<div className="flex w-full flex-none items-center gap-x-1">
-									<dt className="flex-none">
-										<span className="sr-only">
-											Political Leaning
-											{leaningLabel === economicOnly
-												? ` (${economicOnly})`
-												: ``}
-										</span>
-										<LightBulbIcon
-											className="h-5 w-4 text-gray-600"
-											aria-hidden="true"
-										/>
-									</dt>
-									<dd className="text-xs leading-tight text-gray-800 md:text-sm">
-										{leaning}
-										{leaningLabel === economicOnly ? (
-											<span
-												aria-hidden="true"
-												className="block text-[10px] leading-tight text-gray-500 md:text-xs"
-											>
-												{leaningLabel}
-											</span>
-										) : null}
-										{leader.leaning === leanings.UNRATED ? (
-											<span
-												title={getSource(leader.leaningSource).description}
-												className="block text-[10px] leading-tight text-gray-400 md:text-xs"
-											>
-												{getSource(leader.leaningSource).shortName}
-											</span>
-										) : (
+									}
+								>
+									{leaning}
+								</Row>
+								<Row
+									icon={BuildingLibraryIcon}
+									label="Regime Type"
+									source={
+										regime ? (
 											<SourceLink
-												source={leader.leaningSource}
-												url={leader.leaningSourceUrl}
+												source={regime.source}
+												url={regime.sourceUrl}
 											/>
-										)}
-									</dd>
-								</div>
-								<div className="flex w-full flex-none items-center gap-x-1">
-									<dt className="flex-none">
-										<span className="sr-only">Regime Type</span>
-										<BuildingLibraryIcon
-											className="h-5 w-4 text-gray-600"
-											aria-hidden="true"
-										/>
-									</dt>
-									<dd className="text-xs leading-tight text-gray-800 md:text-sm">
-										{regime ? (
-											<>
-												{
-													regimeLabels[
-														regime.regime as keyof typeof regimeLabels
-													]
-												}
-												<SourceLink
-													source={regime.source}
-													url={regime.sourceUrl}
-												/>
-											</>
-										) : (
-											`No regime data`
-										)}
-									</dd>
-								</div>
+										) : null
+									}
+								>
+									{regime
+										? regimeLabels[regime.regime as keyof typeof regimeLabels]
+										: `No Data`}
+								</Row>
 							</div>
 
 							<div className="relative flex-auto p-1 md:p-2">

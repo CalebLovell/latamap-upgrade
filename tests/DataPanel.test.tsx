@@ -22,20 +22,36 @@ import { DataPanel } from "~/components/DataPanel";
 
 afterEach(cleanup);
 
-describe("DataPanel leaning label", () => {
-	it("marks Herre ratings as economic, since that is all the dataset measures", () => {
-		mockLeaders = [createMockLeader({ leaningSource: "herre" })];
+const sourceLink = () => screen.queryByRole("link", { name: /^Source:/ });
+
+describe("DataPanel", () => {
+	it("shows the source as an icon link that opens in a new tab", () => {
+		mockLeaders = [
+			createMockLeader({ leaningSourceUrl: "https://example.com/source" }),
+		];
 		render(<DataPanel />);
-		expect(screen.getAllByText("Economic policy only").length).toBeGreaterThan(0);
-		expect(screen.queryByText("Political Leaning")).not.toBeInTheDocument();
-		expect(screen.getByText(/Herre 2023/)).toBeInTheDocument();
+		expect(sourceLink()).toHaveAttribute("href", "https://example.com/source");
+		expect(sourceLink()).toHaveAttribute("target", "_blank");
+		expect(sourceLink()).toHaveTextContent("");
+		expect(screen.queryByText(/Source/)).not.toBeInTheDocument();
 	});
 
-	it("keeps the political label for Latamap's own ratings", () => {
-		mockLeaders = [createMockLeader({ leaningSource: "latamap" })];
+	it("marks economic-only ratings on the source link, not in the panel", () => {
+		mockLeaders = [createMockLeader({ leaningSource: "herre" })];
 		render(<DataPanel />);
-		expect(screen.getByText("Political Leaning")).toBeInTheDocument();
-		expect(screen.queryByText("Economic policy only")).not.toBeInTheDocument();
+		expect(screen.queryByText(/Economic policy only/)).not.toBeInTheDocument();
+		expect(sourceLink()).toHaveAccessibleName(
+			"Source: Herre 2023 (Economic policy only), opens in a new tab",
+		);
+		expect(sourceLink()?.title).toContain("Economic policy only");
+	});
+
+	it("does not mark broad ratings as economic", () => {
+		mockLeaders = [createMockLeader({ leaningSource: "huberStephens" })];
+		render(<DataPanel />);
+		expect(sourceLink()).toHaveAccessibleName(
+			"Source: Huber & Stephens 2012, opens in a new tab",
+		);
 	});
 
 	it("shows an unrated leader without a source link", () => {
@@ -48,6 +64,7 @@ describe("DataPanel leaning label", () => {
 		];
 		render(<DataPanel />);
 		expect(screen.getByText("Not Rated")).toBeInTheDocument();
-		expect(screen.getByText("No published rating")).toBeInTheDocument();
+		expect(screen.queryByText("No published rating")).not.toBeInTheDocument();
+		expect(sourceLink()).toBeNull();
 	});
 });

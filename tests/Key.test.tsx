@@ -1,45 +1,59 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-let searchValue: { key: boolean; scheme: "default" | "inverted" } = {
-	key: true,
-	scheme: "default",
-};
+const date = "2002-01-01";
+let searchValue: {
+	key: boolean;
+	scheme: "default" | "inverted";
+	date: string;
+} = { key: true, scheme: "default", date };
+let mockLeaders: LeaderReturn[] = [];
 
 vi.mock("@tanstack/react-router", () => ({
 	getRouteApi: () => ({
 		useSearch: () => searchValue,
+		useLoaderData: () => ({ leaders: mockLeaders }),
 	}),
 }));
 
 import { Key, keyLeanings, keyRegimes } from "~/components/Key";
-import { leaningLabels, leanings } from "~/data/types";
+import { type LeaderReturn, leaningLabels, leanings } from "~/data/types";
+import { createMockLeader } from "./factories";
 
 afterEach(() => {
 	cleanup();
-	searchValue = { key: true, scheme: "default" };
+	mockLeaders = [];
+	searchValue = { key: true, scheme: "default", date };
 });
 
 describe("Key", () => {
 	it("renders nothing when the key search param is false", () => {
-		searchValue = { key: false, scheme: "default" };
+		searchValue = { key: false, scheme: "default", date };
 		const { container } = render(<Key />);
 		expect(container).toBeEmptyDOMElement();
 	});
 
-	it("renders the three-category leanings, with 'None' last", () => {
+	it("renders left, center and right", () => {
 		render(<Key />);
 		const labels = keyLeanings.map((l) => screen.getByText(leaningLabels[l]));
-		expect(labels).toHaveLength(4);
-		expect(keyLeanings[keyLeanings.length - 1]).toBe(leanings.NONE);
+		expect(labels).toHaveLength(3);
 		expect(screen.queryByText(leaningLabels[leanings.FAR_LEFT])).toBeNull();
+	});
+
+	it("lists 'None' only when a leader on the map has it", () => {
+		const { unmount } = render(<Key />);
+		expect(screen.queryByText("None")).toBeNull();
+		unmount();
+		mockLeaders = [createMockLeader({ leaning: leanings.NONE })];
+		render(<Key />);
+		expect(screen.getByText("None")).toBeInTheDocument();
 	});
 
 	it("renders the autocracy patterns and a no-data entry", () => {
 		render(<Key />);
 		for (const { label } of keyRegimes)
 			expect(screen.getByText(label)).toBeInTheDocument();
-		expect(screen.getByText("Not Rated / No Data")).toBeInTheDocument();
+		expect(screen.getByText("No Data")).toBeInTheDocument();
 	});
 
 	it("uses the default color scheme's Left color when scheme is 'default'", () => {
@@ -50,7 +64,7 @@ describe("Key", () => {
 	});
 
 	it("uses the inverted color scheme's Left color when scheme is 'inverted'", () => {
-		searchValue = { key: true, scheme: "inverted" };
+		searchValue = { key: true, scheme: "inverted", date };
 		render(<Key />);
 		const left = screen.getByText(leaningLabels[leanings.LEFT]);
 		const swatch = left.previousElementSibling as HTMLElement;
