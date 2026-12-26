@@ -103,8 +103,7 @@ export const DataPanel = () => {
 
 	// V-Dem does not cover Puerto Rico.
 	const showRulerSource =
-		selectedCountry !== `Puerto Rico` &&
-		getRulerLabel(regime, leader) !== undefined;
+		selectedCountry !== `Puerto Rico` && getRulerLabel(leader) !== undefined;
 
 	const country = selectedCountry ? selectedCountry : `Select a Country`;
 	const name = leader?.name ? leader?.name : `-`;

@@ -539,6 +539,7 @@ export const guatemala: LeaderSeed[] = [
 		leaning: leanings.RIGHT,
 		leaningSource: `herre`,
 		leaningSourceUrl: `https://github.com/bastianherre/global-leader-ideologies/blob/main/Country%20profiles/pdf/Guatemala.pdf`,
+		rulerType: `military`,
 		tookOffice: `1 July 1966`,
 		leftOffice: `1 July 1970`,
 	},

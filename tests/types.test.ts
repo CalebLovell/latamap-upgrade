@@ -182,10 +182,10 @@ describe("getGovernmentLabel", () => {
 		);
 	});
 
-	it("drops the ruler type in years LIED rates as a democracy", () => {
+	it("keeps the ruler type in years LIED rates as a democracy", () => {
 		const general = createMockLeader({ rulerType: "military" });
 		expect(getGovernmentLabel(period(regimes.FULL_DEMOCRACY), general)).toBe(
-			"Full Democracy",
+			"Military-Backed, Full Democracy",
 		);
 	});
 

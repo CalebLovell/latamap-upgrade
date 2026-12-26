@@ -155,15 +155,11 @@ export const rulerTypes = {
 
 export type RulerType = keyof typeof rulerTypes;
 
-/** The leader's ruler type, if any. LIED is coded per year, so a military ruler's last year can already count as a democracy: the ruler type is dropped then. */
-export const getRulerLabel = (
-	regime: RegimePeriodReturn | undefined,
-	leader: LeaderReturn | undefined,
-) => {
-	if (!leader?.rulerType || !(leader.rulerType in rulerTypes)) return undefined;
-	if (regime && regime.regime >= regimes.EXCLUSIVE_DEMOCRACY) return undefined;
-	return rulerTypes[leader.rulerType as RulerType];
-};
+/** The leader's ruler type, if any. Shown next to every LIED category, democracies included: LIED is coded per year, so both can apply in a military ruler's last year. */
+export const getRulerLabel = (leader: LeaderReturn | undefined) =>
+	leader?.rulerType && leader.rulerType in rulerTypes
+		? rulerTypes[leader.rulerType as RulerType]
+		: undefined;
 
 /** Government type to show: the ruler type and the LIED category, whichever exist. */
 export const getGovernmentLabel = (
@@ -171,7 +167,7 @@ export const getGovernmentLabel = (
 	leader: LeaderReturn | undefined,
 ) =>
 	[
-		getRulerLabel(regime, leader),
+		getRulerLabel(leader),
 		regime && regimeLabels[regime.regime as keyof typeof regimeLabels],
 	]
 		.filter(Boolean)

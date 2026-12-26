@@ -23,16 +23,16 @@ HS_RATING = {1: "LEFT", 2: "LEFT", 6: "LEFT", 7: "LEFT", 3: "CENTRIST", 8: "CENT
 hs = pd.read_excel(hsp)
 hs["country"] = hs.country.replace(HS_COUNTRY)
 execpart = {(r.country, int(r.year)): int(r.execpart) for r in hs.itertuples() if pd.notna(r.execpart)}
-# The year's code describes another leader's party: soldiers, independents and leaders who left early in the year.
-HS_SKIP = {("Argentina", "Juan Carlos Onganía"), ("Peru", "Francisco Morales Bermúdez"), ("Brazil", "João Café Filho"), ("Bolivia", "Carlos Diego Mesa Gisbert"),
-    ("Bolivia", "Eduardo Rodríguez Veltzé"), ("Ecuador", "Gustavo Noboa"), ("Ecuador", "Carlos Julio Arosemena Tola"), ("Uruguay", "National Council of Government")}
+# The dataset rates the executive's party, so it says nothing about soldiers, councils and independents: its code for the year is the elected
+# president's party. They go to the next source.
+NO_PARTY = r"^independent|armed forces|national council"
 # Codes 2 (center-left) in the yearly data, but the codebook lists the party (PUSC) as center-right.
 HS_FIX = {("Costa Rica", "Abel Pacheco de La Espriella"): "RIGHT"}
 # The survey scored this president in person and lands on the opposite side of the party code.
 SURVEY_FIRST = {("Guatemala", "Otto Pérez Molina")}
 def huber(l):
     key = (l["country"], l["name"])
-    if key in HS_SKIP or key in SURVEY_FIRST or l["took"] < "1940": return None
+    if re.search(NO_PARTY, l["party"], re.I) or key in SURVEY_FIRST or l["took"] < "1940": return None
     if key in HS_FIX: return HS_FIX[key]
     took, left = pd.Timestamp(l["took"][:10]), pd.Timestamp((l["left"] or "2026-12-31")[:10])
     codes = [execpart[l["country"], y] for y in range(max(took.year, 1945), min(left.year, 2012) + 1)

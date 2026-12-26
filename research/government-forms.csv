@@ -8,6 +8,9 @@ Mexico,18009,Anastasio Bustamante,Conservative Party,1830-01-01,1832-08-14,milit
 Mexico,18027,Antonio López de Santa Anna,Conservative Party,1841-10-10,1842-10-26,military,military index up to 1.00
 Mexico,18035,Mariano Paredes,Conservative Party,1845-12-31,1846-07-28,military,military index up to 1.00 (leader not listed by V-Dem)
 Mexico,18037,José Mariano Salas,Conservative Party,1846-08-05,1846-12-23,military,military index up to 1.00
+Mexico,18042,Manuel de la Peña y Peña,Liberal Party,1847-09-16,1847-11-13,usOccupation,United States occupation
+Mexico,18043,Pedro María de Anaya,Liberal Party,1847-11-13,1848-01-08,usOccupation,United States occupation
+Mexico,18044,Manuel de la Peña y Peña,Liberal Party,1848-01-08,1848-06-03,usOccupation,United States occupation
 Mexico,18052,Juan Álvarez,Liberal Party,1855-10-04,1855-12-11,military,military index up to 1.00
 Mexico,18065,Victoriano Huerta,Independent,1913-02-19,1914-07-15,military,military index up to 0.88
 Mexico,18067,Venustiano Carranza,Liberal Constitutionalist Party,1914-08-13,1920-05-21,military,military index up to 0.88
@@ -18,6 +21,7 @@ Guatemala,13039,Carlos Enrique Díaz de León,Armed Forces of Guatemala,1954-06-
 Guatemala,13040,Elfego Hernán Monzón Aguirre,Armed Forces of Guatemala,1954-06-29,1954-07-08,military,military index up to 0.80 (leader not listed by V-Dem)
 Guatemala,13041,Carlos Castillo Armas,National Liberation Movement,1954-07-08,1957-07-27,military,head of state appointed by the military
 Guatemala,13046,Enrique Peralta Azurdia,Institutional Democratic Party,1963-03-31,1966-07-01,military,military index up to 0.80
+Guatemala,13047,Julio César Méndez Montenegro,Revolutionary Party,1966-07-01,1970-07-01,military,Civilian and military hybrid government
 Guatemala,13048,Carlos Arana Osorio,Armed Forces of Guatemala / Institutional Democratic Party,1970-07-01,1974-07-01,military,Military rule reinstated
 Guatemala,13049,Kjell Eugenio Laugerud García,National Liberation Movement / Institutional Democratic Party,1974-07-01,1978-07-01,military,Military rule reinstated
 Guatemala,13050,Fernando Romeo Lucas Garcia,Institutional Democratic Party / Revolutionary Party,1978-07-01,1982-03-23,military,Military rule reinstated
@@ -49,6 +53,7 @@ Honduras,16075,Juan Alberto Melgar,Armed Forces of Honduras,1975-04-22,1978-08-0
 Honduras,16076,Policarpo Paz García,Armed Forces of Honduras,1978-08-07,1982-01-27,military,Paz Garcia Military Junta
 Nicaragua,19000,Captaincy General of Guatemala,Kingdom of Spain,1609-01-01,1821-09-15,spanishColony,
 Nicaragua,19002,Agustín de Iturbide,First Mexican Empire,1822-01-05,1823-07-01,monarchy,title: Emperor or regent
+Nicaragua,19012,Francisco Morazán - Federal Republic of Central America,Liberal,1835-02-14,1838-04-30,military,military index up to 1.00 (leader not listed by V-Dem)
 Nicaragua,19013,José Núñez,Legitimist Party,1838-04-30,1839-01-01,military,military index up to 1.00
 Nicaragua,19037,Fruto Chamorro,Legitimist Party,1853-04-01,1854-04-30,military,military index up to 1.00
 Nicaragua,19038,Fruto Chamorro,Conservative Party,1854-04-30,1855-03-12,military,military index up to 1.00
@@ -64,6 +69,7 @@ Nicaragua,19065,Jose Maria Moncada Tapia,Liberal Party,1929-01-01,1933-01-01,usO
 Nicaragua,19080,Junta of National Reconstruction,Sandinista National Liberation Front,1979-07-18,1985-01-10,military,military index up to 0.70 (leader not listed by V-Dem)
 Costa Rica,8000,Captaincy General of Guatemala,Kingdom of Spain,1609-01-01,1821-09-15,spanishColony,
 Costa Rica,8002,Agustín de Iturbide,First Mexican Empire,1822-01-05,1823-07-01,monarchy,title: Emperor or regent
+Costa Rica,8012,Francisco Morazán - Federal Republic of Central America,Liberal,1835-02-14,1838-05-28,military,military index up to 1.00 (leader not listed by V-Dem)
 Costa Rica,8013,Braulio Carrillo Colina,Liberal Party,1838-05-28,1842-04-01,military,military index up to 1.00
 Costa Rica,8019,José María Alfaro Zamora,Liberal Party,1846-01-01,1847-01-01,military,military index up to 1.00
 Costa Rica,8020,José Castro Madriz,Liberal Party,1847-01-01,1848-08-31,military,military index up to 1.00
@@ -113,6 +119,7 @@ Venezuela,27054,Germán Suárez Flamerich,Independent,1950-11-27,1952-12-02,mili
 Venezuela,27055,Marcos Pérez Jiménez,Armed Forces of Venezuela,1952-12-02,1958-01-23,military,head of state appointed by the military
 Venezuela,27056,Wolfgang Larrazábal,Independent,1958-01-23,1958-11-14,military,military index up to 0.93
 Ecuador,11000,Viceroyalty of New Granada,Kingdom of Spain,1717-05-27,1822-05-24,spanishColony,
+Ecuador,11001,Simón Bolívar - Gran Colombia,Military,1822-05-24,1830-05-03,military,military index up to 0.75 (leader not listed by V-Dem)
 Ecuador,11002,Juan José Flores,Military,1830-05-03,1834-09-10,military,military index up to 0.75
 Ecuador,11023,Ignacio de Veintemilla,Military,1876-09-08,1883-01-14,military,head of state appointed by the military
 Ecuador,11030,Eloy Alfaro,Ecuadorian Radical Liberal Party,1895-06-05,1901-09-01,military,military index up to 0.88

@@ -148,6 +148,7 @@ export const costaRica: LeaderSeed[] = [
 		leaning: leanings.UNRATED,
 		leaningSource: `none`,
 		leaningSourceUrl: null,
+		rulerType: `military`,
 		tookOffice: `14 February 1835`,
 		leftOffice: `May 28, 1838`,
 	},

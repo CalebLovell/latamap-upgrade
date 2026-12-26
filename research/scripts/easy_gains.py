@@ -26,14 +26,11 @@ def words(s):
 def day(s, default="2026-12-31"): return datetime.date.fromisoformat((s or default)[:10])
 
 # --- Leaning ---
-# Brambor codes these Peronists right, but Herre codes Peron's own 1973 term and his party left, so they are left unrated.
-# Alarcon: Huber & Stephens rate his later term right.
-BRAMBOR_SKIP = {"Héctor José Cámpora", "Raúl Alberto Lastiri", "Fabián Alarcón"}
 hog = pd.read_excel(hogp)
 hog = hog[hog.hogideo.isin(list("LCR"))]
 hog["start"], hog["end"] = pd.to_datetime(hog.hogindate, errors="coerce"), pd.to_datetime(hog.hogoutdate, errors="coerce")
 def brambor(l):
-    if l["took"] < "1945" or l["name"] in BRAMBOR_SKIP: return None
+    if l["took"] < "1945": return None
     took, left = pd.Timestamp(l["took"][:10]), pd.Timestamp((l["left"] or "2026-12-31")[:10])
     best = [(len(words(r.hogname) & words(l["name"])), (min(left, r.end) - max(took, r.start)).days, r.hogideo, r.hogname)
         for r in hog[hog.cname == l["country"]].itertuples() if pd.notna(r.start) and pd.notna(r.end)]
@@ -44,7 +41,7 @@ SAME_PERSON = {16063: 16067, 20060: None, 20074: None, 20065: None, 11084: None,
     1081: 1082, 25048: None, 9012: None, 15060: None, 15064: None}
 byid = {l["id"]: l for l in seed}
 # Same party name, but not the same politics or not really a member.
-PARTY_SKIP = {"Daniel Fignolé", "Rosalía Arteaga", "Adolfo de la Huerta", "Héctor José Cámpora", "Raúl Alberto Lastiri"}
+PARTY_SKIP = {"Daniel Fignolé", "Rosalía Arteaga", "Adolfo de la Huerta"}
 def rated(l): return l["leaning"] in (2, 4, 6)
 def distance(a, b): return max((day(a["took"]) - day(b["left"])).days, (day(b["took"]) - day(a["left"])).days, 0)
 def same_person(l):
@@ -96,18 +93,19 @@ def form(l):
     if l["id"] in FRENCH: return "frenchColony", "; ".join(names)
     if l["party"] == "Republic of Haiti" and l["country"] == "Dominican Republic": return "haitianRule", "Commanders of Haitian Forces"
     if l["party"] in MONARCHS or l["party"].startswith("Royal House of Agust"): return "monarchy", "title: Emperor or regent"
-    # Juarez ruled alongside the French-backed empire; Sam fell the day before US troops landed (V-Dem dates the occupation from January).
-    if l["country"] != "Mexico" and l["id"] != 15037:
-        if us := [n for n in names if re.match(r"US (\(and OAS\) )?occupation", n, re.I)]: return "usOccupation", us[0]
-        if other := [n for n in names if re.search(r"^occupied|occupation", n, re.I)]: return "foreignOccupation", other[0]
-    if mil := [n for n in names if "milit" in n.lower() and "hybrid" not in n.lower()]: return "military", mil[0]
+    # An occupation label needs at least half of the term, so not Juarez, who V-Dem also lists as governing on his own.
+    # Sam fell the day before US troops landed on 28 July 1915, but V-Dem dates that occupation from January.
+    if l["id"] != 15037:
+        names_half = {n for n, s, e in regimes[country] if (min(b, day(e)) - max(a, day(s))).days * 2 >= (b - a).days}
+        if us := [n for n in names if n in names_half and re.match(r"(US|United States) (\(and OAS\) )?occupation", n, re.I)]: return "usOccupation", us[0]
+        if other := [n for n in names if n in names_half and re.search(r"^occupied|occupation", n, re.I)]: return "foreignOccupation", other[0]
+    if mil := [n for n in names if "milit" in n.lower()]: return "military", mil[0]
     years = [r for y in range(a.year, b.year + 1) if (r := rows.get((country, y))) and r.v2x_ex_military == r.v2x_ex_military]
     own = [r for r in years if len(words(r.v2exnamhos) & words(l["name"])) >= 2]
     if any(r.v2expathhs == 5 and r.v2x_ex_military > 0.5 for r in own): return "military", "head of state appointed by the military"
     if not own and (b - a).days < 183 and not re.search("armed forces|military|junta|national guard", (l["party"] + l["name"]).lower()): return None
     scores = [r.v2x_ex_military for r in own or years]
-    # A leader V-Dem does not list is judged on the whole term, so a few covered years at the end cannot decide it.
-    if scores and sum(x > 0.5 for x in scores) * 2 >= (len(scores) if own else b.year - a.year + 1):
+    if scores and sum(x > 0.5 for x in scores) * 2 >= len(scores):
         return "military", f"military index up to {max(scores):.2f}" + ("" if own else " (leader not listed by V-Dem)")
     return None
 forms = {l["id"]: f for l in seed if (f := form(l))}
