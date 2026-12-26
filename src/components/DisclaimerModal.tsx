@@ -131,7 +131,8 @@ export const DisclaimerModal = () => {
 								the leader&#39;s power rested on armed force, which includes
 								civilians who came to power through a coup or rebellion. Puerto
 								Rico uses the United States&#39; ratings since it came under US
-								rule.
+								rule. Panama uses Colombia&#39;s ratings until it separated in
+								1903.
 							</Description>
 							<Description className="mb-2">
 								This gets harder and more absurd the farther back in time you

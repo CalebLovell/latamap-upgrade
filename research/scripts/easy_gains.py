@@ -3,6 +3,7 @@ Usage: python -I easy_gains.py <seed.json from dump.ts> <HoG_dataset_leader_year
 V-Dem v16: https://github.com/vdeminstitute/vdemdata/blob/master/data/vdem.RData (needs `rdata`)
 
 Leaning, only for unrated leaders from 1870 on, in this order:
+  0. Panama before November 1903 was part of Colombia: its entries copy the same president's Colombian entry.
   1. Brambor et al. rate the leader directly (from 1945; earlier years are already applied by brambor.py).
   2. The same person is rated in another term (SAME_PERSON, checked by hand).
   3. Every rated leader of the same party within 10 years has the same rating. The nearest one's source is cited.
@@ -57,11 +58,17 @@ def same_party(l):
     if l["name"] in PARTY_SKIP or re.search("independ|armed|milit|junta|government|non-part|national council|council", (l["party"] + l["name"]).lower()): return None
     near = [o for o in seed if rated(o) and o["countryId"] == l["countryId"] and o["party"] == l["party"] and distance(l, o) <= 3653]
     return min(near, key=lambda o: distance(l, o)) if near and len({o["leaning"] for o in near}) == 1 else None
+def colombian(l):
+    if l["country"] != "Panama" or l["took"] >= "1903-11-03": return None
+    o = max((o for o in seed if o["country"] == "Colombia"), key=lambda o: min(day(l["left"]), day(o["left"])) - max(day(l["took"]), day(o["took"])))
+    assert words(o["name"]) & words(l["name"]), (l["name"], o["name"])
+    return o if rated(o) else None
 new, log = {}, []
 for l in seed:
     if l["leaning"] == 0 and re.search("armed forces|junta|directory", l["party"].lower()):
         out = ("UNRATED", "none", None, "junta, no ideology recorded")
     elif l["leaning"] != 10 or l["took"] < "1870": continue
+    elif o := colombian(l): out = (NAMES[o["leaning"]], o["leaningSource"], o["leaningSourceUrl"], "part of Colombia, same president")
     elif r := brambor(l): out = ({"L": "LEFT", "C": "CENTRIST", "R": "RIGHT"}[r[0]], "brambor", "https://heads-of-government.github.io", f"rated directly as {r[1]}")
     elif o := same_person(l): out = (NAMES[o["leaning"]], o["leaningSource"], o["leaningSourceUrl"], f"same person, term from {o['took'][:10]}")
     elif o := same_party(l): out = (NAMES[o["leaning"]], o["leaningSource"], o["leaningSourceUrl"], f"same party, {o['name']} from {o['took'][:10]}")

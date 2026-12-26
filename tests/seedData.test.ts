@@ -189,6 +189,20 @@ describe("seed data", () => {
 			).toBe(false);
 		});
 
+		it("gives Panama Colombia's government type while it was part of Colombia", () => {
+			const runs = (countryId: number) =>
+				regimePeriods
+					.filter((p) => p.countryId === countryId && p.startYear <= 1902)
+					.map(({ regime, startYear, endYear, sourceUrl }) => ({
+						regime,
+						startYear,
+						endYear: Math.min(endYear ?? 1902, 1902),
+						sourceUrl,
+					}));
+			expect(runs(9)).toEqual(runs(10));
+			expect(runs(9).length).toBeGreaterThan(0);
+		});
+
 		it("never overlaps within a country (gaps are years LIED does not code)", () => {
 			const problems: string[] = [];
 			for (const id of new Set(regimePeriods.map((p) => p.countryId))) {

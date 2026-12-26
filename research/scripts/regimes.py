@@ -15,6 +15,8 @@ COUNTRIES = {  # seed countryId -> (OWID entity, ISO3)
 }
 # First year to use. The US took Puerto Rico over on 18 October 1898, so 1899 is its first full year of US rule.
 START = {23: 1899}
+# Panama was part of Colombia until November 1903, so it takes Colombia's rating up to 1902; LIED codes it from 1903.
+BEFORE = {9: (("Colombia", "COL"), 1902)}
 CODE = {"Non-electoral autocracy": "NON_ELECTORAL_AUTOCRACY", "One-party autocracy": "ONE_PARTY_AUTOCRACY",
         "Multi-party autocracy, unelected executive": "MULTI_PARTY_AUTOCRACY_UNELECTED_EXECUTIVE",
         "Multi-party autocracy": "MULTI_PARTY_AUTOCRACY", "Exclusive democracy": "EXCLUSIVE_DEMOCRACY",
@@ -28,7 +30,15 @@ for cid, (entity, iso) in COUNTRIES.items():
     for y, v in rs:
         if runs and runs[-1][2] == v and runs[-1][1] == y - 1: runs[-1][1] = y
         else: runs.append([y, y, v])
-    for a, b, v in runs:
+    runs = [(*r, iso) for r in runs]
+    if cid in BEFORE:
+        (parent, parent_iso), last = BEFORE[cid]
+        old = []
+        for y, v in sorted((int(r["year"]), r["regime_lied"]) for r in rows if r["entity"] == parent and int(r["year"]) <= last):
+            if old and old[-1][2] == v and old[-1][1] == y - 1: old[-1][1] = y
+            else: old.append([y, y, v])
+        runs = [(*r, parent_iso) for r in old] + runs
+    for a, b, v, iso in runs:
         end = "null" if b == last_year else str(b)
         out.append(f"\t{{ countryId: {cid}, regime: regimes.{CODE[v]}, startYear: {a}, endYear: {end}, source: `lied`, sourceUrl: `https://ourworldindata.org/grapher/political-regime-lexical?country=~{iso}` }},")
 open(f"{repo}/prisma/seed/regimes.ts", "w", encoding="utf-8", newline="\n").write(
