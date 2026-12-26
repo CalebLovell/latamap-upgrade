@@ -173,19 +173,19 @@ describe("seed data", () => {
 			expect(bad).toEqual([]);
 		});
 
-		it("gives Puerto Rico the US government type for every full year of US rule", () => {
+		it("gives Puerto Rico the US government type from the year the US took over", () => {
 			const runs = (countryId: number) =>
 				regimePeriods
 					.filter((p) => p.countryId === countryId)
 					.map(({ regime, startYear, endYear, sourceUrl }) => ({
 						regime,
-						startYear: Math.max(startYear, 1899),
+						startYear: Math.max(startYear, 1898),
 						endYear,
 						sourceUrl,
 					}));
 			expect(runs(23)).toEqual(runs(1));
 			expect(
-				regimePeriods.some((p) => p.countryId === 23 && p.startYear < 1899),
+				regimePeriods.some((p) => p.countryId === 23 && p.startYear < 1898),
 			).toBe(false);
 		});
 
@@ -216,18 +216,44 @@ describe("seed data", () => {
 			for (const id of [5, 6, 7, 8]) {
 				expect(type(id, 1821)).toEqual(type(3, 1821));
 				expect(type(id, 1822)).toEqual(type(3, 1822));
-				expect(type(id, 1823)).toEqual([]);
 			}
 			expect(type(21, 1814)).toEqual(type(20, 1814));
-			expect(type(21, 1815)).toEqual([]);
 		});
 
-		it("credits only LIED, except the Central American federation", () => {
+		it("links our own readings to a page, and credits everything else to LIED", () => {
 			const own = regimePeriods.filter((p) => p.source !== "lied");
-			expect(own.map((p) => p.countryId).sort()).toEqual([3, 5, 6, 7, 8]);
-			expect(
-				own.every((p) => p.startYear === 1824 && (p.endYear ?? 9999) <= 1838),
-			).toBe(true);
+			expect([...new Set(own.map((p) => p.countryId))].sort((a, b) => a - b)).toEqual(
+				[3, 5, 6, 7, 8, 9, 10, 11, 12, 21],
+			);
+			for (const p of own) {
+				expect(p.source).toBe("latamap");
+				expect(p.sourceUrl).toMatch(/^https:\/\/(en|es)\.wikipedia\.org\/wiki\//);
+				expect(p.endYear).toBeLessThan(1840);
+			}
+		});
+
+		it("gives every leader a government type for the whole term, unless a colony, monarchy or military label covers it", () => {
+			const gaps = leaders
+				.filter((l) => !l.rulerType)
+				.flatMap((l) => {
+					// The map starts in 1789.
+const first = Math.max(1789, parseSeedDate(l.tookOffice).getUTCFullYear());
+					const last = l.leftOffice
+						? parseSeedDate(l.leftOffice).getUTCFullYear()
+						: first;
+					return Array.from({ length: last - first + 1 }, (_, i) => first + i)
+						.filter(
+							(y) =>
+								!regimePeriods.some(
+									(p) =>
+										p.countryId === l.countryId &&
+										p.startYear <= y &&
+										(p.endYear === null || y <= p.endYear),
+								),
+						)
+						.map((y) => `${l.name} ${y}`);
+				});
+			expect(gaps).toEqual([]);
 		});
 
 		it("never overlaps within a country (gaps are years LIED does not code)", () => {

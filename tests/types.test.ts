@@ -205,6 +205,13 @@ describe("getRegimeByDate", () => {
 		expect(getRegimeByDate(periods, "Venezuela", new Date(2026, 5, 1))?.regime).toBe(1);
 	});
 
+	it("starts a handover year's type on the day of the handover", () => {
+		const us = [{ ...period(4, 1898, 1964), Country: { name: "Puerto Rico" } }];
+		expect(getRegimeByDate(us, "Puerto Rico", new Date(1898, 9, 17))).toBeUndefined();
+		expect(getRegimeByDate(us, "Puerto Rico", new Date(1898, 9, 18))?.regime).toBe(4);
+		expect(getRegimeByDate(us, "Puerto Rico", new Date(1899, 0, 1))?.regime).toBe(4);
+	});
+
 	it("hatches only the autocracy categories", () => {
 		const hatched = Object.values(regimes).filter((r) => regimePatternIds[r]);
 		expect(hatched).toEqual([

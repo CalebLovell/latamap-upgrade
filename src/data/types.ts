@@ -211,12 +211,26 @@ export const getGovernmentLabel = (
 		.filter(Boolean)
 		.join(`, `) || `No Data`;
 
+/** Day a country's first year of a government type really begins, where the earlier part of that year belongs to a colony or empire. */
+const regimeStartDates: Record<string, string> = {
+	"Puerto Rico": `1898-10-18`,
+	Guatemala: `1823-07-01`,
+	"El Salvador": `1823-07-01`,
+	Honduras: `1823-07-01`,
+	Nicaragua: `1823-07-01`,
+	"Costa Rica": `1823-07-01`,
+	Ecuador: `1822-05-24`,
+};
+
 export const getRegimeByDate = (
 	periods: RegimePeriodReturn[],
 	country: string,
 	date: Date,
 ) => {
 	const year = date.getFullYear();
+	const start = regimeStartDates[country];
+	if (start?.startsWith(`${year}-`) && formatDateParam(date) < start)
+		return undefined;
 	return periods.find(
 		(p) =>
 			p.Country.name === country &&
