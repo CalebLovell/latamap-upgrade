@@ -157,9 +157,9 @@ export const DisclaimerModal = () => {
 								priorities, and today&#39;s left-right spectrum is only vaguely
 								applicable to the 1800s. The datasets used here start in{" "}
 								{leaningStartYear}. For earlier leaders I mostly use Wikipedia
-								pages about parties of that era, and most are gray. In the
-								1800s, liberals who fought the Conservatives or the Church count
-								as left.
+								pages about the leaders and parties of that era, and some are
+								gray. In the 1800s, liberals who fought the Conservatives or the
+								Church count as left.
 							</Description>
 							<Description className="mb-2">
 								In short, please do not take this map as any sort of
