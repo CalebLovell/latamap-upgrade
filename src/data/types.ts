@@ -278,7 +278,7 @@ export const getLeaningColors = (mapColorType: MapKeyColorScheme) => {
 	return mapColorType === `default` ? globalColors : usaColors;
 };
 
-/** First year shown as left, center or right: the first year Brambor et al. rate. */
+/** First year datasets rate leaders as left, center or right (Brambor et al.). Before it, only ratings from Wikipedia pages about parties of that era are shown. */
 export const leaningStartYear = 1870;
 
 const leftRightLeanings = new Set<number>([
@@ -291,7 +291,7 @@ const leftRightLeanings = new Set<number>([
 	leanings.FAR_RIGHT,
 ]);
 
-/** Leaders in office on a date. Left-right ratings are hidden before `leaningStartYear`, even for leaders whose term runs past it. */
+/** Leaders in office on a date. Before `leaningStartYear`, left-right ratings from datasets are hidden, even for leaders whose term runs past it. */
 export const getLeadersByDate = (leaders: LeaderReturn[], date: Date) => {
 	const day = formatDateParam(date);
 	const current = leaders.filter((x) => {
@@ -301,7 +301,7 @@ export const getLeadersByDate = (leaders: LeaderReturn[], date: Date) => {
 	});
 	if (date.getFullYear() >= leaningStartYear) return current;
 	return current.map((x) =>
-		leftRightLeanings.has(x.leaning)
+		leftRightLeanings.has(x.leaning) && x.leaningSource !== `wikipedia`
 			? {
 					...x,
 					leaning: leanings.UNRATED,

@@ -100,13 +100,23 @@ describe("getLeadersByDate before left-right ratings start", () => {
 	const on = (leaning: number, date: Date) =>
 		getLeadersByDate([createMockLeader({ ...term, leaning })], date)[0];
 
-	it("hides a left-right rating until 1870, then shows it", () => {
+	it("hides a dataset's left-right rating until 1870, then shows it", () => {
 		const before = on(leanings.RIGHT, new Date(1869, 11, 31));
 		expect(before.leaning).toBe(leanings.UNRATED);
 		expect(before.leaningSource).toBe("none");
 		expect(on(leanings.RIGHT, new Date(1870, 0, 1)).leaning).toBe(
 			leanings.RIGHT,
 		);
+	});
+
+	it("shows a rating from a page about a party of that era", () => {
+		const leader = createMockLeader({
+			...term,
+			leaning: leanings.LEFT,
+			leaningSource: "wikipedia",
+		});
+		const [shown] = getLeadersByDate([leader], new Date(1869, 0, 1));
+		expect(shown.leaning).toBe(leanings.LEFT);
 	});
 
 	it("keeps none", () => {

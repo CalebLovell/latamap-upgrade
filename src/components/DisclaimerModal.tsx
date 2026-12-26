@@ -143,8 +143,9 @@ export const DisclaimerModal = () => {
 								This gets harder and more absurd the farther back in time you
 								go. The oldest political parties often switched ideologies and
 								priorities, and today&#39;s left-right spectrum is only vaguely
-								applicable to the 1800s, so no leader is rated before{" "}
-								{leaningStartYear}.
+								applicable to the 1800s. No dataset used here rates leaders
+								before {leaningStartYear}, so before then I only use Wikipedia
+								pages about parties of that era, and most leaders are gray.
 							</Description>
 							<Description className="mb-2">
 								In short, please do not take this map as any sort of
