@@ -16,8 +16,8 @@ vi.mock("@tanstack/react-router", () => ({
 	}),
 }));
 
-import { Key, keyLeanings, keyRegimes } from "~/components/Key";
-import { type LeaderReturn, leaningLabels, leanings } from "~/data/types";
+import { Key, keyLeanings } from "~/components/Key";
+import { type LeaderReturn, leaningLabels, leanings, regimePatterns } from "~/data/types";
 import { createMockLeader } from "./factories";
 
 afterEach(() => {
@@ -55,11 +55,16 @@ describe("Key", () => {
 		expect(screen.getByText("None")).toBeInTheDocument();
 	});
 
-	it("renders the autocracy patterns and a no-data entry", () => {
+	it("renders every government type, with democracies unpatterned", () => {
 		render(<Key />);
-		for (const { label } of keyRegimes)
+		for (const label of ["Democracy", "Autocracy", "Closed Autocracy"])
 			expect(screen.getByText(label)).toBeInTheDocument();
-		expect(screen.getByText("No Data")).toBeInTheDocument();
+		// One under Leaning, one under Government
+		expect(screen.getAllByText("No Data")).toHaveLength(2);
+		const rects = (id: string) =>
+			screen.getByTestId(`regime-swatch-${id}`).querySelectorAll("rect");
+		expect(rects("none")).toHaveLength(1);
+		expect(rects(regimePatterns.noData)).toHaveLength(2);
 	});
 
 	it("uses the default color scheme's Left color when scheme is 'default'", () => {

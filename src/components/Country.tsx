@@ -2,7 +2,7 @@ import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import type { Feature, GeoJsonProperties, Geometry } from "geojson";
 import { path } from "~/data/map";
 import type { LeaderReturn, RegimePeriodReturn } from "~/data/types";
-import { getLeaningColors, noDataColor, regimePatternIds } from "~/data/types";
+import { getLeaningColors, getRegimePattern, noDataColor } from "~/data/types";
 
 const route = getRouteApi("/");
 
@@ -33,8 +33,7 @@ export const Country = ({
 				leader.leaning as keyof ReturnType<typeof getLeaningColors>
 			]
 		: noDataColor;
-	const regimePattern =
-		leader && regime ? regimePatternIds[regime.regime] : undefined;
+	const regimePattern = getRegimePattern(regime);
 	const pathResult = path(feature);
 	const d = pathResult ? String(pathResult) : undefined;
 

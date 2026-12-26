@@ -14,10 +14,12 @@ import { parseDateParam } from "~/utils/date";
 
 const route = getRouteApi("/");
 
-/** Legend rows for the autocracy hatching; see regimePatternIds for which LIED categories get which. */
+/** Legend rows for government types; see regimePatternIds for which LIED categories get which pattern. */
 export const keyRegimes = [
+	{ pattern: null, label: `Democracy` },
 	{ pattern: regimePatterns.multiParty, label: `Autocracy` },
 	{ pattern: regimePatterns.closed, label: `Closed Autocracy` },
+	{ pattern: regimePatterns.noData, label: `No Data` },
 ] as const;
 
 /** Leanings always in the legend. "None" covers a handful of leaders, so it is listed only on dates when the map shows it. */
@@ -93,20 +95,22 @@ export const Key = () => {
 				</svg>
 				{keyRegimes.map(({ pattern, label }) => (
 					<KeyRow
-						key={pattern}
+						key={label}
 						label={label}
 						swatch={
 							<svg
 								className={swatchClass}
 								aria-hidden="true"
-								data-testid={`regime-swatch-${pattern}`}
+								data-testid={`regime-swatch-${pattern ?? "none"}`}
 							>
 								<rect width="100%" height="100%" fill="rgb(160,160,160)" />
-								<rect
-									width="100%"
-									height="100%"
-									fill={`url(#${pattern}-key)`}
-								/>
+								{pattern ? (
+									<rect
+										width="100%"
+										height="100%"
+										fill={`url(#${pattern}-key)`}
+									/>
+								) : null}
 							</svg>
 						}
 					/>

@@ -122,10 +122,11 @@ export const DisclaimerModal = () => {
 								and shown in gray.
 							</Description>
 							<Description className="mb-2">
-								Stripes show autocracies. A single set of stripes means
+								Patterns show the type of government. Democracies have no
+								pattern. A single set of stripes means an autocracy where
 								opposition parties can compete in elections, and crossed stripes
 								(&#34;Closed Autocracy&#34;) mean there is only one party or no
-								elections at all.
+								elections at all. Dots mean there is no data on the government.
 							</Description>
 							<Description className="mb-2">
 								This gets harder and more absurd the farther back in time you
