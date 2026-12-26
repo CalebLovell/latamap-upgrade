@@ -95,8 +95,18 @@ export const sources = {
 		shortName: `CIDOB`,
 		url: `https://www.cidob.org/biografias_lideres_politicos`,
 	},
+	encyclopedia: {
+		name: `Encyclopedia.com, biographies from reference works`,
+		shortName: `Encyclopedia.com`,
+		url: `https://www.encyclopedia.com`,
+	},
+	newWorld: {
+		name: `New World Encyclopedia`,
+		shortName: `New World Encyclopedia`,
+		url: `https://www.newworldencyclopedia.org`,
+	},
 	wikipedia: {
-		name: `Wikipedia, political position on the page of the leader or their party`,
+		name: `Wikipedia, political position on the page of the leader, their party or their period`,
 		shortName: `Wikipedia`,
 		url: `https://en.wikipedia.org`,
 	},
