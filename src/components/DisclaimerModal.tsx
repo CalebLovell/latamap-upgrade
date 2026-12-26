@@ -121,12 +121,13 @@ export const DisclaimerModal = () => {
 							</div>
 							<Description className="mb-2">
 								Colors show each leader&#39;s political leaning: left, center or
-								right. The ratings come from published sources, not from me.
-								Some rate the leader and others rate the leader&#39;s party.
-								Where no dataset has a rating, I use the political position on
-								the Wikipedia page of the leader or their party, or a published
-								report or biography. If those give none either, the leader is
-								marked &#34;Not Rated&#34; and shown in gray.
+								right. Most ratings come straight from published sources, and
+								some are my own reading of the linked page. Some rate the leader
+								and others rate the leader&#39;s party. Where no dataset has a
+								rating, I use the political position on the Wikipedia page of
+								the leader or their party, or a published report or biography.
+								If those give none either, the leader is marked &#34;Not
+								Rated&#34; and shown in gray.
 							</Description>
 							<Description className="mb-2">
 								Patterns show the type of government. Democracies have no
@@ -160,6 +161,20 @@ export const DisclaimerModal = () => {
 								pages about the leaders and parties of that era, and some are
 								gray. In the 1800s, liberals who fought the Conservatives or the
 								Church count as left.
+							</Description>
+							<Description className="mb-2">
+								Where a page describes what a leader did but doesn&#39;t name a
+								side, I ask one question: did they mostly protect the values and
+								powers of their own time, such as the Church, the crown, big
+								landowners or slavery, or mostly bring in new ones? Protecting
+								them counts as right, changing them counts as left, and a mix of
+								both counts as center. A few groups follow a rule instead.
+								Colonial and royal governments count as right, because the word
+								first meant supporters of the king. US officials who ran an
+								occupied country follow the president who sent them. Interim
+								leaders and juntas follow the government they served or were
+								tied to. Neutral caretakers count as center. These are my own
+								inferences, and the link shows the page each one rests on.
 							</Description>
 							<Description className="mb-2">
 								In short, please do not take this map as any sort of
