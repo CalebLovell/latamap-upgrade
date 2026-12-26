@@ -4,15 +4,12 @@ import type { LeaderReturn } from "~/data/types";
 import { createMockLeader } from "./factories";
 
 let mockLeaders: LeaderReturn[] = [];
+const search = { panel: true, date: "2002-01-01", country: "Test Country" };
 
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
 	...(await importOriginal<typeof import("@tanstack/react-router")>()),
 	getRouteApi: () => ({
-		useSearch: () => ({
-			panel: true,
-			date: "2002-01-01",
-			country: "Test Country",
-		}),
+		useSearch: () => search,
 		useLoaderData: () => ({ leaders: mockLeaders, regimePeriods: [] }),
 	}),
 	useNavigate: () => vi.fn(),
@@ -20,7 +17,10 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
 
 import { DataPanel } from "~/components/DataPanel";
 
-afterEach(cleanup);
+afterEach(() => {
+	cleanup();
+	search.country = "Test Country";
+});
 
 const sourceLink = () => screen.queryByRole("link", { name: /^Source:/ });
 
@@ -71,6 +71,23 @@ describe("DataPanel", () => {
 		expect(screen.getByText("Military-Backed")).toBeInTheDocument();
 		expect(sourceLink()).toHaveAccessibleName(
 			"Source: V-Dem, opens in a new tab",
+		);
+	});
+
+	it("links Wikipedia for a colony V-Dem does not cover", () => {
+		mockLeaders = [
+			createMockLeader({
+				leaning: 10,
+				leaningSource: "none",
+				rulerType: "spanishColony",
+				Country: { name: "Puerto Rico" },
+			}),
+		];
+		search.country = "Puerto Rico";
+		render(<DataPanel />);
+		expect(sourceLink()).toHaveAttribute(
+			"href",
+			"https://en.wikipedia.org/wiki/Captaincy_General_of_Puerto_Rico",
 		);
 	});
 });

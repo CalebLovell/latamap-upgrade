@@ -166,6 +166,39 @@ export const getRulerLabel = (leader: LeaderReturn | undefined) =>
 		? rulerTypes[leader.rulerType as RulerType]
 		: undefined;
 
+const guatemalaColony = `https://en.wikipedia.org/wiki/Captaincy_General_of_Guatemala`;
+const mexicanRule = `https://en.wikipedia.org/wiki/Central_America_under_Mexican_rule`;
+const rioDeLaPlata = `https://en.wikipedia.org/wiki/Viceroyalty_of_the_R%C3%ADo_de_la_Plata`;
+
+/** Wikipedia pages behind ruler types V-Dem does not back: it does not cover these countries at the time, only the larger territory they belonged to. */
+export const rulerSourcePages: Record<
+	string,
+	Partial<Record<RulerType, string>>
+> = {
+	Bolivia: { spanishColony: rioDeLaPlata },
+	"Costa Rica": { spanishColony: guatemalaColony, monarchy: mexicanRule },
+	Ecuador: {
+		spanishColony: `https://en.wikipedia.org/wiki/Viceroyalty_of_New_Granada`,
+	},
+	"El Salvador": { spanishColony: guatemalaColony, monarchy: mexicanRule },
+	Guatemala: { monarchy: mexicanRule },
+	Honduras: { spanishColony: guatemalaColony, monarchy: mexicanRule },
+	Nicaragua: { spanishColony: guatemalaColony, monarchy: mexicanRule },
+	Paraguay: { spanishColony: rioDeLaPlata },
+	"Puerto Rico": {
+		spanishColony: `https://en.wikipedia.org/wiki/Captaincy_General_of_Puerto_Rico`,
+	},
+	Uruguay: { spanishColony: rioDeLaPlata },
+};
+
+/** Where the leader's ruler type comes from: V-Dem, unless a page is listed above. */
+export const getRulerSource = (leader: LeaderReturn | undefined) => {
+	if (!leader || !getRulerLabel(leader)) return undefined;
+	const url =
+		rulerSourcePages[leader.Country.name]?.[leader.rulerType as RulerType];
+	return url ? { source: `latamap`, url } : { source: `vdem`, url: null };
+};
+
 /** Government type to show: the ruler type and the LIED category, whichever exist. */
 export const getGovernmentLabel = (
 	regime: RegimePeriodReturn | undefined,

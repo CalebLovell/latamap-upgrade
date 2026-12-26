@@ -166,7 +166,9 @@ export const DisclaimerModal = () => {
 							<Description className="mb-2">
 								Leaders&#39; names, parties and dates in office come from
 								Wikipedia. The small link icons next to a country&#39;s data
-								open the source for that rating.
+								open the source for that rating. For a few early colonial and
+								Mexican Empire years that V-Dem does not cover, that is a
+								Wikipedia page.
 							</Description>
 							<div className="mb-2 flex items-center">
 								<EnvelopeIcon className="mr-2 h-5 w-5 text-blue-600" />

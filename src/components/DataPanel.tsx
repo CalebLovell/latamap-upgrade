@@ -19,7 +19,7 @@ import {
 	getGovernmentLabel,
 	getLeadersByDate,
 	getRegimeByDate,
-	getRulerLabel,
+	getRulerSource,
 	getSource,
 	leaningLabels,
 } from "~/data/types";
@@ -101,9 +101,7 @@ export const DataPanel = () => {
 		? getRegimeByDate(regimePeriods, selectedCountry, date)
 		: undefined;
 
-	// V-Dem does not cover Puerto Rico.
-	const showRulerSource =
-		selectedCountry !== `Puerto Rico` && getRulerLabel(leader) !== undefined;
+	const rulerSource = getRulerSource(leader);
 
 	const country = selectedCountry ? selectedCountry : `Select a Country`;
 	const name = leader?.name ? leader?.name : `-`;
@@ -196,9 +194,7 @@ export const DataPanel = () => {
 									label="Regime Type"
 									source={
 										<span className="flex flex-none gap-x-1">
-											{showRulerSource ? (
-												<SourceLink source="vdem" url={null} />
-											) : null}
+											{rulerSource ? <SourceLink {...rulerSource} /> : null}
 											{regime ? (
 												<SourceLink
 													source={regime.source}
