@@ -1,0 +1,20 @@
+country,leader,current,proposed,step,basis,source
+United States,Donald Trump,Right,Right,1 same person,"Herre, first term",https://doi.org/10.1017/S0007123422000217
+Puerto Rico,Donald Trump,Right,Right,1 same person,"Herre, first term",https://doi.org/10.1017/S0007123422000217
+Brazil,Luiz Inácio Lula da Silva,Left,Left,1 same person,"Herre, 2003-2010 term",https://doi.org/10.1017/S0007123422000217
+Nicaragua,Daniel Ortega & Rosario Murillo,Left,Left,1 same person,"Herre, Ortega's earlier terms",https://doi.org/10.1017/S0007123422000217
+Mexico,Claudia Sheinbaum,Left,Left,2 party,Morena: Herre and DPI,https://data.iadb.org/dataset/the-database-of-political-institutions-dpi-2023
+Honduras,Nasry Asfura,Right,Right,2 party,"National Party: Herre, DPI and V-Party",https://data.iadb.org/dataset/the-database-of-political-institutions-dpi-2023
+Venezuela,Delcy Rodríguez,Left,Left,2 party,United Socialist Party: Herre and DPI,https://data.iadb.org/dataset/the-database-of-political-institutions-dpi-2023
+Paraguay,Pedro Alliana,Right,Right,2 party,"Colorado Party: Herre, DPI and V-Party",https://data.iadb.org/dataset/the-database-of-political-institutions-dpi-2023
+Uruguay,Yamandú Orsi,Left,Left,2 party,"Broad Front: Herre, DPI and V-Party",https://data.iadb.org/dataset/the-database-of-political-institutions-dpi-2023
+Guatemala,Bernardo Arévalo,Left,Left,2 party,Semilla: V-Party 2019,https://github.com/vdeminstitute/vdemdata
+Peru,Keiko Fujimori,Right,Right,2 party,Popular Force: V-Party 2016,https://github.com/vdeminstitute/vdemdata
+Argentina,Javier Milei,Right,Right,3 five questions,"4 right, 0 left, 1 mixed",
+Chile,José Antonio Kast,Right,Right,3 five questions,"3 right, 0 left, 1 mixed, 1 unanswered",
+Bolivia,Rodrigo Paz,Right,Right,3 five questions,"3 right, 1 left, 1 mixed",
+Costa Rica,Laura Fernández,Right,Right,3 five questions,"3 right, 1 left, 1 mixed",
+Ecuador,Daniel Noboa,Right,Right,3 five questions,"3 right, 1 left, 1 mixed",
+Colombia,Abelardo de la Espriella,Right,Center,3 five questions,"1 right, 1 left, 3 mixed",
+Panama,José Raúl Mulino,Right,Center,3 five questions,"1 right, 0 left, 4 mixed",
+Haiti,Alix Didier Fils-Aimé,Center,Not Rated,3 five questions,only 2 answered,
