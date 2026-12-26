@@ -14,6 +14,7 @@ import {
 	getRegimeByDate,
 	getSource,
 	leaningLabels,
+	leanings,
 	regimeLabels,
 } from "~/data/types";
 import { formatDateParam, parseDateParam } from "~/routes/index";
@@ -173,7 +174,7 @@ export const DataPanel = () => {
 									</dt>
 									<dd className="text-xs leading-tight text-gray-800 md:text-sm">
 										{leaning}
-										{leader.leaningSource === `herre` ? (
+										{leaningLabel === `Economic Leaning` ? (
 											<span
 												aria-hidden="true"
 												className="block text-[10px] leading-tight text-gray-500 md:text-xs"
@@ -181,10 +182,19 @@ export const DataPanel = () => {
 												{leaningLabel}
 											</span>
 										) : null}
-										<SourceLink
-											source={leader.leaningSource}
-											url={leader.leaningSourceUrl}
-										/>
+										{leader.leaning === leanings.UNRATED ? (
+											<span
+												title={getSource(leader.leaningSource).description}
+												className="block text-[10px] leading-tight text-gray-400 md:text-xs"
+											>
+												{getSource(leader.leaningSource).shortName}
+											</span>
+										) : (
+											<SourceLink
+												source={leader.leaningSource}
+												url={leader.leaningSourceUrl}
+											/>
+										)}
 									</dd>
 								</div>
 								<div className="flex w-full flex-none items-center gap-x-1">

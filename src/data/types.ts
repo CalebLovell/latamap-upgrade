@@ -18,7 +18,7 @@ export type LeaderSeed = {
 	party: string;
 	leaning: number;
 	leaningSource: SourceKey;
-	leaningSourceUrl: string;
+	leaningSourceUrl: string | null;
 	tookOffice: string;
 	leftOffice: string | null;
 };
@@ -50,6 +50,13 @@ export const sources = {
 		url: `https://doi.org/10.1017/S0007123422000217`,
 		leaningLabel: `Economic Leaning`,
 	},
+	brambor: {
+		name: `Brambor, Lindvall & Stjernquist (2017), Ideology of Heads of Government`,
+		shortName: `Brambor et al. 2017`,
+		description: `Academic dataset coding heads of government as left, center or right on economic policy, 1870–2012.`,
+		url: `https://heads-of-government.github.io`,
+		leaningLabel: `Economic Leaning`,
+	},
 	lied: {
 		name: `Lexical Index of Electoral Democracy (LIED)`,
 		shortName: `LIED`,
@@ -61,6 +68,13 @@ export const sources = {
 		name: `Latamap`,
 		shortName: `Latamap (Wikipedia)`,
 		description: `Coded by Latamap from Wikipedia party descriptions. Not yet checked against an academic source.`,
+		url: null,
+		leaningLabel: `Political Leaning`,
+	},
+	none: {
+		name: `No academic rating`,
+		shortName: `No academic rating`,
+		description: `No dataset we know of rates this leader as left, center or right.`,
 		url: null,
 		leaningLabel: `Political Leaning`,
 	},
@@ -107,7 +121,7 @@ export const regimePatternIds: Record<number, string | undefined> = {
 	3: regimePatterns.multiParty,
 };
 
-/** Fill for countries with no leader data at the selected date. */
+/** Fill for countries with no leader data at the selected date, and for unrated leaders. */
 export const noDataColor = `rgb(229,231,235)`;
 
 export const getRegimeByDate = (
@@ -135,6 +149,8 @@ export const leanings = {
 	FAR_RIGHT: 7,
 	MILITARY: 8,
 	MONARCHY: 9,
+	/** No dataset rates this leader as left, center or right. */
+	UNRATED: 10,
 } as const;
 
 export const leaningLabels = {
@@ -148,6 +164,7 @@ export const leaningLabels = {
 	7: `Far Right`,
 	8: `Military`,
 	9: `Monarchy`,
+	10: `Not Rated`,
 };
 
 export type MapKeyColorScheme = `default` | `inverted`;
@@ -164,6 +181,7 @@ export const getLeaningColors = (mapColorType: MapKeyColorScheme) => {
 		7: `rgb(0,96,147)`,
 		8: `rgb(61,129,22)`,
 		9: `gold`,
+		10: noDataColor,
 	};
 	const usaColors = {
 		0: `rgb(100,100,100)`,
@@ -176,15 +194,41 @@ export const getLeaningColors = (mapColorType: MapKeyColorScheme) => {
 		1: `rgb(0,96,147)`,
 		8: `rgb(61,129,22)`,
 		9: `gold`,
+		10: noDataColor,
 	};
 	return mapColorType === `default` ? globalColors : usaColors;
 };
 
+/** First year shown as left, center or right: the first year Brambor et al. rate. */
+export const leaningStartYear = 1870;
+
+const leftRightLeanings = new Set<number>([
+	leanings.FAR_LEFT,
+	leanings.LEFT,
+	leanings.CENTER_LEFT,
+	leanings.CENTRIST,
+	leanings.CENTER_RIGHT,
+	leanings.RIGHT,
+	leanings.FAR_RIGHT,
+]);
+
+/** Leaders in office on a date. Left-right ratings are hidden before `leaningStartYear`, even for leaders whose term runs past it. */
 export const getLeadersByDate = (leaders: LeaderReturn[], date: Date) => {
 	const day = formatDateParam(date);
-	return leaders.filter((x) => {
+	const current = leaders.filter((x) => {
 		const tookOffice = toDateKey(x.tookOffice);
 		const leftOffice = x.leftOffice ? toDateKey(x.leftOffice) : "9999-12-31";
 		return tookOffice <= day && day <= leftOffice;
 	});
+	if (date.getFullYear() >= leaningStartYear) return current;
+	return current.map((x) =>
+		leftRightLeanings.has(x.leaning)
+			? {
+					...x,
+					leaning: leanings.UNRATED,
+					leaningSource: `none`,
+					leaningSourceUrl: null,
+				}
+			: x,
+	);
 };

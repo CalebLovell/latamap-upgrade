@@ -37,4 +37,17 @@ describe("DataPanel leaning label", () => {
 		expect(screen.getByText("Political Leaning")).toBeInTheDocument();
 		expect(screen.queryByText("Economic Leaning")).not.toBeInTheDocument();
 	});
+
+	it("shows an unrated leader without a source link", () => {
+		mockLeaders = [
+			createMockLeader({
+				leaning: 10,
+				leaningSource: "none",
+				leaningSourceUrl: null,
+			}),
+		];
+		render(<DataPanel />);
+		expect(screen.getByText("Not Rated")).toBeInTheDocument();
+		expect(screen.getByText("No academic rating")).toBeInTheDocument();
+	});
 });

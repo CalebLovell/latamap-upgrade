@@ -50,15 +50,43 @@ describe("seed data", () => {
 			leanings.RIGHT,
 			leanings.MILITARY,
 			leanings.MONARCHY,
+			leanings.UNRATED,
 		]);
 		const bad = leaders.filter((l) => !allowed.has(l.leaning));
 		expect(bad.map(describeLeader)).toEqual([]);
 	});
 
-	it("names a known source with a link for every leaning", () => {
+	it("names a known source with a link for every rated leaning", () => {
 		const bad = leaders.filter(
 			(l) =>
-				!(l.leaningSource in sources) || !l.leaningSourceUrl.startsWith("https://"),
+				l.leaning !== leanings.UNRATED &&
+				(!(l.leaningSource in sources) ||
+					l.leaningSource === "none" ||
+					!l.leaningSourceUrl?.startsWith("https://")),
+		);
+		expect(bad.map(describeLeader)).toEqual([]);
+	});
+
+	it("gives unrated leaders no source", () => {
+		const bad = leaders.filter(
+			(l) =>
+				l.leaning === leanings.UNRATED &&
+				(l.leaningSource !== "none" || l.leaningSourceUrl !== null),
+		);
+		expect(bad.map(describeLeader)).toEqual([]);
+	});
+
+	it("only rates leaders before 1945 as left, center or right from a dataset", () => {
+		const leftRight = new Set<number>([
+			leanings.LEFT,
+			leanings.CENTRIST,
+			leanings.RIGHT,
+		]);
+		const bad = leaders.filter(
+			(l) =>
+				leftRight.has(l.leaning) &&
+				l.leaningSource === "latamap" &&
+				parseSeedDate(l.tookOffice).getUTCFullYear() < 1945,
 		);
 		expect(bad.map(describeLeader)).toEqual([]);
 	});

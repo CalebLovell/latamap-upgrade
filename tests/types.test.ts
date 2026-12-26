@@ -91,6 +91,33 @@ describe("getLeadersByDate", () => {
 	});
 });
 
+describe("getLeadersByDate before left-right ratings start", () => {
+	const term = {
+		tookOffice: new Date("1868-01-01T00:00:00.000Z"),
+		leftOffice: new Date("1872-01-01T00:00:00.000Z"),
+	};
+	const on = (leaning: number, date: Date) =>
+		getLeadersByDate([createMockLeader({ ...term, leaning })], date)[0];
+
+	it("hides a left-right rating until 1870, then shows it", () => {
+		const before = on(leanings.RIGHT, new Date(1869, 11, 31));
+		expect(before.leaning).toBe(leanings.UNRATED);
+		expect(before.leaningSource).toBe("none");
+		expect(on(leanings.RIGHT, new Date(1870, 0, 1)).leaning).toBe(
+			leanings.RIGHT,
+		);
+	});
+
+	it("keeps military, monarchy and none", () => {
+		for (const leaning of [
+			leanings.MILITARY,
+			leanings.MONARCHY,
+			leanings.NONE,
+		])
+			expect(on(leaning, new Date(1869, 0, 1)).leaning).toBe(leaning);
+	});
+});
+
 describe("getLeaningColors", () => {
 	it("returns global colors for default scheme", () => {
 		const colors = getLeaningColors("default");
@@ -104,10 +131,10 @@ describe("getLeaningColors", () => {
 		expect(colors[1]).toBe("rgb(0,96,147)"); // FAR_LEFT gets far-right color
 	});
 
-	it("both schemes have entries for all 10 leanings", () => {
+	it("both schemes have entries for every leaning", () => {
 		const defaultColors = getLeaningColors("default");
 		const invertedColors = getLeaningColors("inverted");
-		for (let i = 0; i <= 9; i++) {
+		for (let i = 0; i <= 10; i++) {
 			expect(defaultColors[i as keyof typeof defaultColors]).toBeDefined();
 			expect(invertedColors[i as keyof typeof invertedColors]).toBeDefined();
 		}

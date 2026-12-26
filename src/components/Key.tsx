@@ -87,7 +87,7 @@ export const Key = () => {
 							className={swatchClass}
 							style={{ backgroundColor: noDataColor }}
 						/>
-						<p className={labelClass}>No Data</p>
+						<p className={labelClass}>Not Rated / No Data</p>
 					</div>
 				</div>
 			</div>

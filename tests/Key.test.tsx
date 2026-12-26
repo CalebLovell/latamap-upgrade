@@ -39,7 +39,7 @@ describe("Key", () => {
 		render(<Key />);
 		for (const { label } of keyRegimes)
 			expect(screen.getByText(label)).toBeInTheDocument();
-		expect(screen.getByText("No Data")).toBeInTheDocument();
+		expect(screen.getByText("Not Rated / No Data")).toBeInTheDocument();
 	});
 
 	it("uses the default color scheme's Left color when scheme is 'default'", () => {
