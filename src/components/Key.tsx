@@ -19,7 +19,6 @@ export const keyRegimes = [
 	{ pattern: null, label: `Democracy` },
 	{ pattern: regimePatterns.multiParty, label: `Autocracy` },
 	{ pattern: regimePatterns.closed, label: `Closed Autocracy` },
-	{ pattern: regimePatterns.noData, label: `No Data` },
 ] as const;
 
 /** Leanings always in the legend. "None" covers a handful of leaders, so it is listed only on dates when the map shows it. */

@@ -4,9 +4,7 @@ import {
 	getLeadersByDate,
 	getLeaningColors,
 	getRegimeByDate,
-	getRegimePattern,
 	regimePatternIds,
-	regimePatterns,
 	regimes,
 	leaningLabels,
 	leanings,
@@ -183,16 +181,6 @@ describe("getRegimeByDate", () => {
 			regimes.MULTI_PARTY_AUTOCRACY_UNELECTED_EXECUTIVE,
 			regimes.MULTI_PARTY_AUTOCRACY,
 		]);
-	});
-
-	it("marks missing regime data instead of leaving it looking like a democracy", () => {
-		expect(getRegimePattern(undefined)).toBe(regimePatterns.noData);
-		const democracy = getRegimeByDate(
-			[{ ...periods[0], regime: regimes.FULL_DEMOCRACY }],
-			periods[0].Country.name,
-			new Date(periods[0].startYear, 5, 1),
-		);
-		expect(getRegimePattern(democracy)).toBeUndefined();
 	});
 
 	it("returns undefined outside coverage or for other countries", () => {

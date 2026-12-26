@@ -59,12 +59,11 @@ describe("Key", () => {
 		render(<Key />);
 		for (const label of ["Democracy", "Autocracy", "Closed Autocracy"])
 			expect(screen.getByText(label)).toBeInTheDocument();
-		// One under Leaning, one under Government
-		expect(screen.getAllByText("No Data")).toHaveLength(2);
+		expect(screen.getByText("No Data")).toBeInTheDocument();
 		const rects = (id: string) =>
 			screen.getByTestId(`regime-swatch-${id}`).querySelectorAll("rect");
 		expect(rects("none")).toHaveLength(1);
-		expect(rects(regimePatterns.noData)).toHaveLength(2);
+		expect(rects(regimePatterns.closed)).toHaveLength(2);
 	});
 
 	it("uses the default color scheme's Left color when scheme is 'default'", () => {

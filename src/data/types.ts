@@ -118,11 +118,10 @@ export const regimeLabels = {
 	7: `Full Democracy`,
 };
 
-/** Map overlay patterns (see RegimePatterns): cross-hatch where no opposition may compete, single hatch where it may but the regime is still an autocracy, dots where there is no regime data. Democracies get no pattern. */
+/** Map overlay patterns (see RegimePatterns): cross-hatch where no opposition may compete, single hatch where it may but the regime is still an autocracy. Democracies, and places with no regime data, get no pattern. */
 export const regimePatterns = {
 	closed: `regime-closed-autocracy`,
 	multiParty: `regime-multi-party-autocracy`,
-	noData: `regime-no-data`,
 } as const;
 
 export const regimePatternIds: Record<number, string | undefined> = {
@@ -131,9 +130,6 @@ export const regimePatternIds: Record<number, string | undefined> = {
 	2: regimePatterns.multiParty,
 	3: regimePatterns.multiParty,
 };
-
-export const getRegimePattern = (regime: RegimePeriodReturn | undefined) =>
-	regime ? regimePatternIds[regime.regime] : regimePatterns.noData;
 
 /** Fill for countries with no leader data at the selected date, and for unrated leaders. */
 export const noDataColor = `rgb(229,231,235)`;
