@@ -38,16 +38,33 @@ const KeyHeading = ({ children }: { children: ReactNode }) => (
 	</p>
 );
 
-const KeyRow = ({ swatch, label }: { swatch: ReactNode; label: string }) => (
-	<div className="mt-1 flex items-center">
+const KeyRow = ({
+	swatch,
+	label,
+	gapAbove = false,
+}: {
+	swatch: ReactNode;
+	label: string;
+	gapAbove?: boolean;
+}) => (
+	<div className={clsx(`flex items-center`, gapAbove ? `mt-3` : `mt-1`)}>
 		{swatch}
 		<p className="text-xs font-semibold text-black sm:text-sm">{label}</p>
 	</div>
 );
 
-const ColorRow = ({ color, label }: { color: string; label: string }) => (
+const ColorRow = ({
+	color,
+	label,
+	gapAbove,
+}: {
+	color: string;
+	label: string;
+	gapAbove: boolean;
+}) => (
 	<KeyRow
 		label={label}
+		gapAbove={gapAbove}
 		swatch={
 			<div
 				className={clsx(
@@ -86,9 +103,11 @@ export const Key = () => {
 						key={leaning}
 						color={colors[leaning]}
 						label={leaningLabels[leaning]}
+						// Colonial and No Data aren't leanings, so they stand apart.
+						gapAbove={leaning === leanings.COLONIAL}
 					/>
 				))}
-				<KeyHeading>Government</KeyHeading>
+				<KeyHeading>Government Type</KeyHeading>
 				<svg className="absolute h-0 w-0" aria-hidden="true">
 					<RegimePatterns idSuffix="-key" />
 				</svg>
