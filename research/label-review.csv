@@ -13,6 +13,11 @@ id,name,changed,reason
 15006,Henry I,rulerType: monarchy,"King of Haiti, 1811-1820. V-Dem follows the southern republic, so this links to Wikipedia"
 15041,Sténio Vincent,rulerType: usOccupation; leftOffice: 15 August 1934,V-Dem: US occupation of Haiti until 15 August 1934
 15082,Sténio Vincent,added,"The rest of his term, after the occupation"
+4000,Colonial Brazil,leftOffice: 16 December 1815,Brazil stopped being a colony when it became a kingdom on 16 December 1815
+4045,João VI,added,"The owner's decision. V-Dem: Kingdom of Brazil, 1815-1822. Rule: kings are right; his page notes ""his attachment to absolutism"""
+18054,Benito Juárez,leftOffice: 10 April 1864,The owner's decision: show whoever had more power. See Maximilian
+18090,Maximilian I,added,"V-Dem: head of state in 1864-1866. French troops held the capital and the major cities. Mix: installed by Conservatives and France, but ""sought to implement liberal policies, losing him his domestic conservative backers"""
+18091,Benito Juárez,added,"The rest of his presidency, after the empire fell. Same rating"
 1000,Viceroyalty of the Río de la Plata,name: Viceroyalty of the Río de la Plata,The United Provinces only began in 1810
 15002,French Saint-Domingue,name: French Saint-Domingue; party: French Empire,"The label said 'Vacant Presidency', but Haiti was a French colony with no presidency"
 26047,Captaincy General of Puerto Rico,name: Captaincy General of Puerto Rico,"Names the colony, like the other entries, not the office"

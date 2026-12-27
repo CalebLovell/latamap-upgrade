@@ -16,6 +16,18 @@ export const brazil: LeaderSeed[] = [
 		leaningSourceUrl: null,
 		rulerType: `portugueseColony`,
 		tookOffice: `1 April 1500`,
+		leftOffice: `16 December 1815`,
+	},
+	{
+		id: 4045,
+		countryId,
+		name: `João VI`,
+		party: `Kingdom of Brazil`,
+		leaning: leanings.RIGHT,
+		leaningSource: `wikipedia`,
+		leaningSourceUrl: `https://en.wikipedia.org/wiki/John_VI_of_Portugal`,
+		rulerType: `monarchy`,
+		tookOffice: `16 December 1815`,
 		leftOffice: `12 October 1822`,
 	},
 	{

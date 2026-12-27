@@ -85,7 +85,7 @@ describe("the data is all there", () => {
 	it.each([
 		["Argentina", 101],
 		["Bolivia", 100],
-		["Brazil", 45],
+		["Brazil", 46],
 		["Chile", 97],
 		["Colombia", 71],
 		["Costa Rica", 74],
@@ -96,7 +96,7 @@ describe("the data is all there", () => {
 		["Guatemala", 66],
 		["Haiti", 83],
 		["Honduras", 89],
-		["Mexico", 90],
+		["Mexico", 92],
 		["Nicaragua", 87],
 		["Panama", 84],
 		["Paraguay", 68],
@@ -165,6 +165,13 @@ describe("who governed", () => {
 		// Monarchies
 		["Mexico", "1822-08-01", "Right", `${closed}, Monarchy`],
 		["Guatemala", "1822-08-01", "Right", `${closed}, Monarchy`],
+		["Brazil", "1815-12-15", "Colonial", "Portuguese Colony"],
+		["Brazil", "1815-12-17", "Right", `${closed}, Monarchy`],
+		["Brazil", "1822-10-11", "Right", `${closed}, Monarchy`],
+		["Mexico", "1864-04-09", "Center", closed],
+		["Mexico", "1864-04-11", "Center", `${closed}, Monarchy`],
+		["Mexico", "1867-06-18", "Center", `${closed}, Monarchy`],
+		["Mexico", "1867-06-20", "Center", "Autocracy"],
 		["Brazil", "1825-01-01", "Center", "Autocracy, Monarchy"],
 		["Brazil", "1860-01-01", "Center", "Autocracy, Monarchy"],
 		["Haiti", "1805-01-01", "Left", `${closed}, Monarchy`],
@@ -196,9 +203,17 @@ describe("who governed", () => {
 		expect(current?.leaning).toBe(leanings.UNRATED);
 	});
 
+	it.each([
+		["1864-01-01", "Benito Juárez"],
+		["1866-01-01", "Maximilian I"],
+		["1868-01-01", "Benito Juárez"],
+	])("Mexico on %s is led by %s", (date, name) => {
+		expect(shownOn("Mexico", date).leader?.name).toBe(name);
+	});
+
 	it("marks every king and emperor as a monarchy, and nobody else", () => {
 		const isMonarchy = (l: (typeof leaders)[number]) =>
-			/^((First|Second) (Mexican Empire|Empire of Haiti)|Empire of Brazil|Kingdom of Haiti)$/.test(l.party);
+			/^((First|Second) (Mexican Empire|Empire of Haiti)|Empire of Brazil|Kingdom of (Brazil|Haiti))$/.test(l.party);
 		const bad = leaders.filter((l) => isMonarchy(l) !== (l.rulerType === "monarchy"));
 		expect(bad.map(describeLeader)).toEqual([]);
 	});

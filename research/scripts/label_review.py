@@ -45,6 +45,18 @@ CHANGES = {
     15041: ({"rulerType": "usOccupation", "leftOffice": "15 August 1934"}, "V-Dem: US occupation of Haiti until 15 August 1934"),
     15082: ({"name": "Sténio Vincent", "party": "Independent", **rating("RIGHT", EN + "St%C3%A9nio_Vincent"),
              "tookOffice": "15 August 1934", "leftOffice": "15 May 1941"}, "The rest of his term, after the occupation"),
+    4000: ({"leftOffice": "16 December 1815"}, "Brazil stopped being a colony when it became a kingdom on 16 December 1815"),
+    4045: ({"name": "João VI", "party": "Kingdom of Brazil", **rating("RIGHT", EN + "John_VI_of_Portugal"), "rulerType": "monarchy",
+            "tookOffice": "16 December 1815", "leftOffice": "12 October 1822"},
+           "The owner's decision. V-Dem: Kingdom of Brazil, 1815-1822. Rule: kings are right; his page notes \"his attachment to absolutism\""),
+    18054: ({"leftOffice": "10 April 1864"}, "The owner's decision: show whoever had more power. See Maximilian"),
+    18090: ({"name": "Maximilian I", "party": "Second Mexican Empire", **rating("CENTRIST", EN + "Maximilian_I_of_Mexico"), "rulerType": "monarchy",
+             "tookOffice": "10 April 1864", "leftOffice": "19 June 1867"},
+            "V-Dem: head of state in 1864-1866. French troops held the capital and the major cities. "
+            "Mix: installed by Conservatives and France, but \"sought to implement liberal policies, losing him his domestic conservative backers\""),
+    18091: ({"name": "Benito Juárez", "party": "Liberal Party", "leaning": "CENTRIST", "leaningSource": "brambor",
+             "leaningSourceUrl": "https://heads-of-government.github.io", "tookOffice": "19 June 1867", "leftOffice": "18 July 1872"},
+            "The rest of his presidency, after the empire fell. Same rating"),
     # Names and parties
     1000: ({"name": "Viceroyalty of the Río de la Plata"}, "The United Provinces only began in 1810"),
     15002: ({"name": "French Saint-Domingue", "party": "French Empire"}, "The label said 'Vacant Presidency', but Haiti was a French colony with no presidency"),
@@ -71,7 +83,7 @@ CHANGES = {
     27021: ({"party": CONSERVATIVE, **rating("RIGHT", ES + "Manuel_Felipe_de_Tovar")}, "His own page: member of the Conservative Party"),
 }
 # new id: the entry it follows
-ADDED = {27074: 27003, 27075: 27074, 15082: 15041}
+ADDED = {27074: 27003, 27075: 27074, 15082: 15041, 4045: 4000, 18090: 18054, 18091: 18090}
 # Not separate governments of Panama. prisma/seed.ts deletes them from the database.
 REMOVED = {20001: "Panama was not part of this republic", 20002: "Merged into the colonial entry, which now runs to 1821"}
 
