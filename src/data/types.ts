@@ -165,7 +165,7 @@ export const regimeTypes: Record<number, GovernmentType> = {
 };
 
 /** Fill for countries with no leader data at the selected date, and for unrated leaders. */
-export const noDataColor = `rgb(229,231,235)`;
+export const noDataColor = `rgb(209,213,219)`;
 
 /** Fill for colonies. Picked to stay apart from every leaning color and gray, also for color-blind people. */
 export const colonialColor = `rgb(188,122,92)`;

@@ -154,7 +154,7 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 									>
 										<p className="mr-2 font-semibold">Close</p>
 										<XMarkIcon
-											className="h-6 w-6 text-red-600"
+											className="h-6 w-6 text-blue-900"
 											aria-hidden="true"
 										/>
 									</button>

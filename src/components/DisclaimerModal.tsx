@@ -41,7 +41,7 @@ const SourceLinks = ({
 		<Fragment key={url}>
 			{i > 0 ? ", " : null}
 			<a
-				className="font-medium text-red-600 hover:underline"
+				className="font-medium text-blue-900 underline hover:text-blue-700"
 				href={url}
 				title={name}
 				target="_blank"
@@ -158,7 +158,7 @@ export const DisclaimerModal = () => {
 								have a comment, I would love to hear from you! You can contact
 								me{` `}
 								<a
-									className="font-medium text-red-600 hover:underline"
+									className="font-medium text-blue-900 underline hover:text-blue-700"
 									href="https://www.caleblovell.com/contact"
 									target="_blank"
 									rel="noreferrer"
@@ -177,7 +177,7 @@ export const DisclaimerModal = () => {
 										search: (prev) => ({ ...prev, disclaimerModal: false }),
 									})
 								}
-								className="flex items-center rounded bg-gray-800 px-6 py-2.5 text-xs leading-tight font-medium text-white uppercase transition duration-150 ease-in-out hover:scale-105 hover:bg-gray-900 focus:border-gray-800 focus:ring-2 focus:ring-gray-800 focus:ring-offset-2 focus:outline-none active:bg-gray-800"
+								className="flex items-center rounded bg-blue-900 px-6 py-2.5 text-xs leading-tight font-medium text-white uppercase transition duration-150 ease-in-out hover:scale-105 hover:bg-blue-800 focus:border-blue-900 focus:ring-2 focus:ring-blue-900 focus:ring-offset-2 focus:outline-none active:bg-blue-950"
 							>
 								Close
 							</button>

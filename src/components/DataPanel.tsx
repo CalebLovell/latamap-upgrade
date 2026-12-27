@@ -46,7 +46,7 @@ const SourceLink = ({
 			rel="noreferrer"
 			title={label}
 			aria-label={`${label}, opens in a new tab`}
-			className="relative flex h-4 flex-none items-center text-gray-400 before:absolute before:-inset-x-2 before:-inset-y-1 hover:text-gray-600 md:h-5"
+			className="relative flex h-4 flex-none items-center text-gray-600 before:absolute before:-inset-x-2 before:-inset-y-1 hover:text-blue-900 md:h-5"
 		>
 			<ArrowTopRightOnSquareIcon className="h-3.5 w-3.5" aria-hidden="true" />
 		</a>

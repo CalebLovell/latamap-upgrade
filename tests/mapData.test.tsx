@@ -348,7 +348,7 @@ describe("the map, the panel and the key agree", () => {
 		render(<Latamap />);
 		for (const country of ignored.filter((name) => countryNames.has(name))) {
 			const shape = screen.getByLabelText(`Select ${country}`);
-			expect(rgb(shape.getAttribute("fill"))).toBe("rgb(229,231,235)");
+			expect(rgb(shape.getAttribute("fill"))).toBe("rgb(209,213,219)");
 			expect(shape.nextElementSibling?.tagName).not.toBe("path");
 		}
 	});
