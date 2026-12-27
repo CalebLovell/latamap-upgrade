@@ -7,13 +7,13 @@ import {
 	TransitionChild,
 } from "@headlessui/react";
 import {
-	BookOpenIcon,
 	EnvelopeIcon,
 	ExclamationTriangleIcon,
 	LightBulbIcon,
 } from "@heroicons/react/24/solid";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
-import { leaningStartYear, sources } from "~/data/types";
+import { Fragment } from "react";
+import { sources } from "~/data/types";
 
 const route = getRouteApi("/");
 
@@ -30,32 +30,27 @@ const leaningSources = [
 	sources.newWorld,
 	sources.wikipedia,
 ];
+const governmentSources = [sources.lied, sources.vdem];
 
-const SourceList = ({
-	title,
+const SourceLinks = ({
 	items,
 }: {
-	title: string;
-	items: readonly { name: string; url: string }[];
-}) => (
-	<div className="mb-2">
-		<h4 className="font-semibold">{title}</h4>
-		<ul className="list-disc pl-5">
-			{items.map(({ name, url }) => (
-				<li key={url}>
-					<a
-						className="font-medium text-red-600 hover:underline"
-						href={url}
-						target="_blank"
-						rel="noreferrer"
-					>
-						{name}
-					</a>
-				</li>
-			))}
-		</ul>
-	</div>
-);
+	items: readonly { name: string; shortName: string; url: string }[];
+}) =>
+	items.map(({ name, shortName, url }, i) => (
+		<Fragment key={url}>
+			{i > 0 ? ", " : null}
+			<a
+				className="font-medium text-red-600 hover:underline"
+				href={url}
+				title={name}
+				target="_blank"
+				rel="noreferrer"
+			>
+				{shortName}
+			</a>
+		</Fragment>
+	));
 
 export const DisclaimerModal = () => {
 	const { disclaimerModal } = route.useSearch();
@@ -113,6 +108,20 @@ export const DisclaimerModal = () => {
 								party to a single left-right axis is inherently oversimplistic
 								and highly subjective.
 							</Description>
+							<Description className="mb-2">
+								Leaders&#39; names, parties and dates come mostly from
+								Wikipedia. Their political leanings come from published datasets
+								where possible, and otherwise from Wikipedia and other reference
+								pages. Government types come mostly from the LIED and V-Dem
+								datasets. When no source gave a clear answer, I tried my best to
+								approximate the closest position based on their policies, stated
+								ideology, and political affiliations. The link icons in the data
+								panel open the source behind each rating.
+							</Description>
+							<Description className="mb-2">
+								Political leaning: <SourceLinks items={leaningSources} />.
+								Government type: <SourceLinks items={governmentSources} />.
+							</Description>
 							<div className="mb-2 flex items-center">
 								<LightBulbIcon className="mr-2 h-5 w-5 text-orange-400" />
 								<DialogTitle as="h3" className="text-xl font-semibold">
@@ -120,89 +129,23 @@ export const DisclaimerModal = () => {
 								</DialogTitle>
 							</div>
 							<Description className="mb-2">
-								Colors show each leader&#39;s political leaning: left, center or
-								right. Colonies have their own color, unless they had a named
-								leader with a rating. Most ratings come straight from published
-								sources, and some are my own reading of the linked page. Some
-								rate the leader and others rate the leader&#39;s party. Where no
-								dataset has a rating, I use the political position on the
-								Wikipedia page of the leader or their party, or a published
-								report or biography. If those give none either, the leader is
-								marked &#34;No Data&#34; and shown in gray.
+								&#34;Colonial&#34; means the country was a colony with no leader
+								of its own to rate. &#34;No Data&#34; means I found nothing
+								reliable enough to base a rating on.
 							</Description>
 							<Description className="mb-2">
-								Patterns show the type of government. Democracies have no
-								pattern. A single set of stripes means an autocracy where
-								opposition parties can compete in elections, and crossed stripes
-								(&#34;Closed Autocracy&#34;) mean there is only one party or no
-								elections at all. Dots mean foreign rule: a colony or an
-								occupied country. LIED rates each year as it stood on December
-								31, so leaders who left during a year keep the rating from the
-								year before. A military ruler keeps it until an elected
-								successor takes over. Puerto Rico uses the United States&#39;
-								ratings since it came under US rule. Mexico shows Emperor
-								Maximilian from 1864 to 1867, because he held the capital and
-								the major cities, although Benito Juárez never gave up the
-								presidency. Uruguay shows Manuel Oribe from 1843 to 1851,
-								because he held nearly the whole country except Montevideo.
-								Haiti was split in two from 1807 to 1820, and the map follows
-								V-Dem in showing the presidents of the southern republic. Panama
-								uses Colombia&#39;s ratings until it separated in 1903. In 1821
-								and 1822 El Salvador, Honduras, Nicaragua and Costa Rica use
-								Guatemala&#39;s government type, and Uruguay uses
-								Argentina&#39;s in 1814, because they were governed from there.
-								LIED skips a few early years, so there the government type is my
-								own reading of its criteria, and the link shows the page it
-								rests on: the Central American federation (1823 to 1839), Gran
-								Colombia (1821 to 1829) and Uruguay (1815 to 1824).
-							</Description>
-							<Description className="mb-2">
-								This gets harder and more absurd the farther back in time you
-								go. The oldest political parties often switched ideologies and
-								priorities, and today&#39;s left-right spectrum is only vaguely
-								applicable to the 1800s. The datasets used here start in{" "}
-								{leaningStartYear}. For earlier leaders I mostly use Wikipedia
-								pages about the leaders and parties of that era, and some are
-								gray. In the 1800s, liberals who fought the Conservatives or the
-								Church count as left.
-							</Description>
-							<Description className="mb-2">
-								Where a page describes what a leader did but doesn&#39;t name a
-								side, I ask one question: did they mostly protect the values and
-								powers of their own time, such as the Church, the crown, big
-								landowners or slavery, or mostly bring in new ones? Protecting
-								them counts as right, changing them counts as left, and a mix of
-								both counts as center. A few groups follow a rule instead. Royal
-								governors count as right, because the word first meant
-								supporters of the king. US officials who ran an occupied country
-								follow the president who sent them. Interim leaders and juntas
-								follow the government they served or were tied to. Neutral
-								caretakers count as center. These are my own inferences, and the
-								link shows the page each one rests on.
+								To be clear, this gets harder and more absurd the farther back
+								in time you go. The oldest political parties have often switched
+								ideologies and priorities significantly throughout their
+								history, and whatever the left-right spectrum roughly represents
+								today is only vaguely applicable to the political stances of the
+								1800s.
 							</Description>
 							<Description className="mb-2">
 								In short, please do not take this map as any sort of
 								authoritative reference, because the whole concept itself is
 								inherently flawed! I made it to be a quick reference and fun
 								visualization, nothing more.
-							</Description>
-							<div className="mb-2 flex items-center">
-								<BookOpenIcon className="mr-2 h-5 w-5 text-green-700" />
-								<DialogTitle as="h3" className="text-xl font-semibold">
-									Sources
-								</DialogTitle>
-							</div>
-							<SourceList title="Political leaning" items={leaningSources} />
-							<SourceList
-								title="Government type"
-								items={[sources.lied, sources.vdem]}
-							/>
-							<Description className="mb-2">
-								Leaders&#39; names, parties and dates in office come from
-								Wikipedia. The small link icons next to a country&#39;s data
-								open the source for that rating. Foreign rule links to V-Dem, or
-								to a Wikipedia page where V-Dem does not cover the country at
-								the time.
 							</Description>
 							<div className="mb-2 flex items-center">
 								<EnvelopeIcon className="mr-2 h-5 w-5 text-blue-600" />

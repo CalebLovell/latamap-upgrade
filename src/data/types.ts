@@ -353,9 +353,6 @@ export const getLeaningColors = (mapColorType: MapKeyColorScheme) => {
 	return mapColorType === `default` ? globalColors : usaColors;
 };
 
-/** First year datasets rate leaders as left, center or right (Brambor et al.). A leader in office by then keeps the rating for the whole term. */
-export const leaningStartYear = 1870;
-
 /** Leaders in office on a date. */
 export const getLeadersByDate = (leaders: LeaderReturn[], date: Date) => {
 	const day = formatDateParam(date);
