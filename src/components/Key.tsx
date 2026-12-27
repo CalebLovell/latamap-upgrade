@@ -3,7 +3,6 @@ import { type ReactNode, useRef } from "react";
 import Draggable from "react-draggable";
 import { RegimePatterns } from "~/components/RegimePatterns";
 import {
-	colonialColor,
 	type GovernmentType,
 	getGovernment,
 	getLeadersByDate,
@@ -17,16 +16,14 @@ import { parseDateParam } from "~/utils/date";
 
 const route = getRouteApi("/");
 
-/** Government types always in the legend. The rest are listed only on dates when the map shows them. */
+/** Government types always in the legend. "Foreign Rule" is listed only on dates when the map shows it. */
 export const keyGovernments: GovernmentType[] = [
 	`democracy`,
 	`autocracy`,
 	`closedAutocracy`,
 ];
 
-const occasionalGovernments: GovernmentType[] = [`colonial`, `foreignRule`];
-
-/** Leanings always in the legend. "None" covers a handful of leaders, so it is listed only on dates when the map shows it. */
+/** Leanings always in the legend. "Colonial" and "None" are listed only on dates when the map shows them. */
 export const keyLeanings = [
 	leanings.LEFT,
 	leanings.CENTRIST,
@@ -66,15 +63,15 @@ export const Key = () => {
 	const day = parseDateParam(date);
 	const inOffice = getLeadersByDate(leaders, day);
 	const showNone = inOffice.some((x) => x.leaning === leanings.NONE);
-	const onMap = new Set(
-		inOffice.map(
-			(x) => getGovernment(regimePeriods, x.Country.name, day, x).type,
-		),
+	const showColonial = inOffice.some((x) => x.leaning === leanings.COLONIAL);
+	const showForeignRule = inOffice.some(
+		(x) =>
+			getGovernment(regimePeriods, x.Country.name, day, x).type ===
+			`foreignRule`,
 	);
-	const governments = [
-		...keyGovernments,
-		...occasionalGovernments.filter((type) => onMap.has(type)),
-	];
+	const governments = showForeignRule
+		? [...keyGovernments, `foreignRule` as const]
+		: keyGovernments;
 
 	return (
 		<Draggable
@@ -95,6 +92,12 @@ export const Key = () => {
 						label={leaningLabels[leaning]}
 					/>
 				))}
+				{showColonial ? (
+					<ColorRow
+						color={colors[leanings.COLONIAL]}
+						label={leaningLabels[leanings.COLONIAL]}
+					/>
+				) : null}
 				{showNone ? (
 					<ColorRow
 						color={colors[leanings.NONE]}
@@ -118,13 +121,7 @@ export const Key = () => {
 									aria-hidden="true"
 									data-testid={`government-swatch-${type}`}
 								>
-									<rect
-										width="100%"
-										height="100%"
-										fill={
-											type === `colonial` ? colonialColor : `rgb(160,160,160)`
-										}
-									/>
+									<rect width="100%" height="100%" fill="rgb(160,160,160)" />
 									{pattern ? (
 										<rect
 											width="100%"

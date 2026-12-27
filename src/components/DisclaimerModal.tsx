@@ -121,32 +121,32 @@ export const DisclaimerModal = () => {
 							</div>
 							<Description className="mb-2">
 								Colors show each leader&#39;s political leaning: left, center or
-								right. Most ratings come straight from published sources, and
-								some are my own reading of the linked page. Some rate the leader
-								and others rate the leader&#39;s party. Where no dataset has a
-								rating, I use the political position on the Wikipedia page of
-								the leader or their party, or a published report or biography.
-								If those give none either, the leader is marked &#34;Not
-								Rated&#34; and shown in gray.
+								right. Colonies have their own color, unless they had a named
+								leader with a rating. Most ratings come straight from published
+								sources, and some are my own reading of the linked page. Some
+								rate the leader and others rate the leader&#39;s party. Where no
+								dataset has a rating, I use the political position on the
+								Wikipedia page of the leader or their party, or a published
+								report or biography. If those give none either, the leader is
+								marked &#34;Not Rated&#34; and shown in gray.
 							</Description>
 							<Description className="mb-2">
 								Patterns show the type of government. Democracies have no
 								pattern. A single set of stripes means an autocracy where
 								opposition parties can compete in elections, and crossed stripes
 								(&#34;Closed Autocracy&#34;) mean there is only one party or no
-								elections at all. Brown means a colony, which has no political
-								leaning. Dots mean foreign rule: an occupied country, or a
-								colony whose leader has a leaning. The data panel also says when
-								a government was a monarchy or &#34;Military-Backed&#34;, which
-								means the leader&#39;s power rested on armed force and includes
-								civilians who came to power through a coup or rebellion. LIED
-								rates each year as it stood on December 31, so leaders who left
-								during a year keep the rating from the year before. A military
-								ruler keeps it until an elected successor takes over. Puerto
-								Rico uses the United States&#39; ratings since it came under US
-								rule. Panama uses Colombia&#39;s ratings until it separated in
-								1903. In 1821 and 1822 El Salvador, Honduras, Nicaragua and
-								Costa Rica use Guatemala&#39;s government type, and Uruguay uses
+								elections at all. Dots mean foreign rule: a colony or an
+								occupied country. The data panel also says when a government was
+								a monarchy or &#34;Military-Backed&#34;, which means the
+								leader&#39;s power rested on armed force and includes civilians
+								who came to power through a coup or rebellion. LIED rates each
+								year as it stood on December 31, so leaders who left during a
+								year keep the rating from the year before. A military ruler
+								keeps it until an elected successor takes over. Puerto Rico uses
+								the United States&#39; ratings since it came under US rule.
+								Panama uses Colombia&#39;s ratings until it separated in 1903.
+								In 1821 and 1822 El Salvador, Honduras, Nicaragua and Costa Rica
+								use Guatemala&#39;s government type, and Uruguay uses
 								Argentina&#39;s in 1814, because they were governed from there.
 								LIED skips a few early years, so there the government type is my
 								own reading of its criteria, and the link shows the page it

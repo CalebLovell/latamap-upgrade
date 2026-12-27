@@ -105,6 +105,14 @@ export const DataPanel = () => {
 	);
 
 	const rulerSource = getRulerSource(leader);
+	// A colony's leaning is that it was a colony, so both lines share a source.
+	const leaningSource =
+		leader?.leaning === leanings.COLONIAL && rulerSource
+			? rulerSource
+			: {
+					source: leader?.leaningSource ?? `none`,
+					url: leader?.leaningSourceUrl ?? null,
+				};
 
 	const country = selectedCountry ? selectedCountry : `Select a Country`;
 	const name = leader?.name ? leader?.name : `-`;
@@ -180,20 +188,13 @@ export const DataPanel = () => {
 								<Row icon={UserGroupIcon} label="Political Party">
 									{party}
 								</Row>
-								{leader.leaning === leanings.COLONIAL ? null : (
-									<Row
-										icon={ScaleIcon}
-										label="Political Leaning"
-										source={
-											<SourceLink
-												source={leader.leaningSource}
-												url={leader.leaningSourceUrl}
-											/>
-										}
-									>
-										{leaning}
-									</Row>
-								)}
+								<Row
+									icon={ScaleIcon}
+									label="Political Leaning"
+									source={<SourceLink {...leaningSource} />}
+								>
+									{leaning}
+								</Row>
 								<Row
 									icon={BuildingLibraryIcon}
 									label="Regime Type"

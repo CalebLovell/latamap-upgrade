@@ -59,17 +59,21 @@ describe("DataPanel", () => {
 		expect(sourceLink()).toBeNull();
 	});
 
-	it("leaves out the leaning of a colony", () => {
+	it("shows a colony's leaning as colonial, with a source on both lines", () => {
 		mockLeaders = [
 			createMockLeader({
 				leaning: 8,
 				leaningSource: "none",
+				leaningSourceUrl: null,
 				rulerType: "spanishColony",
 			}),
 		];
 		render(<DataPanel />);
-		expect(screen.queryByText("Political Leaning")).toBeNull();
+		expect(screen.getByText("Colonial")).toBeInTheDocument();
 		expect(screen.getByText("Spanish Colony")).toBeInTheDocument();
+		expect(
+			screen.getAllByRole("link", { name: /^Source: V-Dem/ }),
+		).toHaveLength(2);
 	});
 
 	it("links V-Dem for a military ruler", () => {

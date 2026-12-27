@@ -299,9 +299,7 @@ const first = Math.max(1789, parseSeedDate(l.tookOffice).getUTCFullYear());
 						leader,
 					);
 					const matches =
-						type === "colonial"
-							? /Colony$/.test(label) && l.leaning === leanings.COLONIAL
-							: type === "foreignRule"
+						type === "foreignRule"
 							? /(Colony|Occupation|Haitian Rule)$/.test(label)
 							: type && label.split(", ")[0] === governmentTypes[type].label;
 					if (!matches) problems.push(`${describeLeader(l)} ${year}: ${type} / ${label}`);

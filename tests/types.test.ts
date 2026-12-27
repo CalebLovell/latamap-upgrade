@@ -176,13 +176,13 @@ describe("getGovernment", () => {
 		}
 	});
 
-	it("shows a colony without a leaning as colonial", () => {
+	it("shows a colony without a named ruler as foreign rule too", () => {
 		const leader = createMockLeader({
 			rulerType: "spanishColony",
 			leaning: leanings.COLONIAL,
 		});
 		expect(getGovernment([], "Cuba", new Date(1850, 5, 1), leader)).toMatchObject({
-			type: "colonial",
+			type: "foreignRule",
 			label: "Spanish Colony",
 		});
 	});

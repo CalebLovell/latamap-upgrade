@@ -66,8 +66,16 @@ describe("Key", () => {
 			}),
 		];
 		render(<Key />);
-		expect(screen.getByText("Colonial")).toBeInTheDocument();
-		expect(screen.queryByText("Foreign Rule")).toBeNull();
+		const colonial = screen.getByText("Colonial");
+		const following = Node.DOCUMENT_POSITION_FOLLOWING;
+		expect(
+			screen.getByText("Leaning").compareDocumentPosition(colonial) & following,
+		).toBeTruthy();
+		expect(
+			colonial.compareDocumentPosition(screen.getByText("Government")) &
+				following,
+		).toBeTruthy();
+		expect(screen.getByText("Foreign Rule")).toBeInTheDocument();
 	});
 
 	it("lists 'None' only when a leader on the map has it", () => {

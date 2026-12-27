@@ -1,4 +1,4 @@
-"""Mark whole colonial governments as COLONIAL instead of giving them a leaning.
+"""Mark whole colonial governments as COLONIAL instead of left, center or right.
 
 Run last, from the repo root: python3 research/scripts/colonies.py
 
