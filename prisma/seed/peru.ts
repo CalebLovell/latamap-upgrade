@@ -33,7 +33,7 @@ export const peru: LeaderSeed[] = [
 		id: 22002,
 		countryId,
 		name: `Supreme Governing Junta - José de La Mar, Felipe Antonio Alvarado, Manuel Salazar y Baquíjano`,
-		party: `Constituent Congress`,
+		party: `Independent`,
 		leaning: leanings.LEFT,
 		leaningSource: `wikipedia`,
 		leaningSourceUrl: `https://es.wikipedia.org/wiki/Jos%C3%A9_de_la_Mar`,

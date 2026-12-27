@@ -4,7 +4,7 @@ id,name,changed,reason
 20003,Simón Bolívar - Gran Colombia,tookOffice: 28 November 1821,Panama joined Gran Colombia on 28 November 1821
 27000,Captaincy General of Venezuela,name: Captaincy General of Venezuela; tookOffice: 8 September 1777,V-Dem: Captaincy-General of Venezuela. Separated from New Granada on 8 September 1777
 27003,Captaincy General of Venezuela,name: Captaincy General of Venezuela; party: Kingdom of Spain; leaning: COLONIAL; leaningSource: none; leaningSourceUrl: None; rulerType: spanishColony; leftOffice: 7 August 1813,"V-Dem: Spanish reconquest, 1812-1813. Colombia's reconquest was already colonial"
-27074,Second Republic of Venezuela - Simón Bolívar,added,"V-Dem: Second Venezuelan republic, 1813-1814. Rated like Bolívar's other terms"
+27074,Second Republic of Venezuela - Simón Bolívar,added,"V-Dem: Second Venezuelan republic, 1813-1814. Rated like Bolívar's other terms. The party line held a government or an event, not a party. Worded like other leaders without one"
 27075,Captaincy General of Venezuela,added,"V-Dem: Spanish reconquest, 1814-1819"
 6000,Captaincy General of Chile,name: Captaincy General of Chile,V-Dem: Captaincy General of Chile
 6018,Mariano Osorio,rulerType: spanishColony,"V-Dem: The Reconquista, 1814-1817. Spain governed Chile again"
@@ -93,6 +93,20 @@ id,name,changed,reason
 21008,Mariano Roque Alonso,party: Independent,"The party line held the office, not a party. Worded like other leaders without one"
 21009,Carlos Antonio López & Mariano Roque Alonso,party: Independent,"The party line held the office, not a party. Worded like other leaders without one"
 22038,Antonio Arenas,party: Independent,"The party line held the office, not a party. Worded like other leaders without one"
+18004,Provisional Government of Mexico,party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+12094,Revolutionary Council of Government,party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+12097,Junta of Government,party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+12098,Civic-Military Directory,party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+16045,Council of Ministers,party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+27001,Cristóbal Mendoza,party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+27002,Francisco Espejo,party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+11043,First Provisional Government,party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+11044,Second Provisional Government,party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+22002,"Supreme Governing Junta - José de La Mar, Felipe Antonio Alvarado, Manuel Salazar y Baquíjano",party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+3033,Government Junta,party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+4016,"Augusto Tasso Fragoso, Isaías de Noronha, João de Deus Mena Barreto",party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+4032,"Augusto Hamann Rademaker Grünewald, Aurélio de Lira Tavares, Márcio Melo",party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
+25063,National Council of Government,party: Independent,"The party line held a government or an event, not a party. Worded like other leaders without one"
 20001,,removed,Panama was not part of this republic
 20002,,removed,"Merged into the colonial entry, which now runs to 1821"
 15006,,removed,"Henry I, king of the north only. The owner's decision: follow V-Dem, which lists the southern republic's presidents"

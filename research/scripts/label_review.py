@@ -98,6 +98,13 @@ OFFICE_AS_PARTY = [*range(1001, 1024), *range(6001, 6018), *range(6020, 6023), *
 for leader in OFFICE_AS_PARTY:
     assert leader not in CHANGES, leader
     CHANGES[leader] = ({"party": "Independent"}, "The party line held the office, not a party. Worded like other leaders without one")
+# The same, but with the name of the government or an event. "First Republic of New Granada" (7001) stays: the entry is
+# the republic itself, so "Independent" would read as a comment on its independence.
+GOVERNMENT_AS_PARTY = [18004, 12094, 12097, 12098, 16045, 27001, 27002, 27074, 11043, 11044, 22002, 3033, 4016, 4032, 25063]
+for leader in GOVERNMENT_AS_PARTY:
+    fields, reason = CHANGES.get(leader, ({}, ""))
+    note = "The party line held a government or an event, not a party. Worded like other leaders without one"
+    CHANGES[leader] = ({**fields, "party": "Independent"}, f"{reason}. {note}" if reason else note)
 # new id: the entry it follows
 ADDED = {27074: 27003, 27075: 27074, 15082: 15041, 4045: 4000, 18090: 18054, 18091: 18090, 15083: 15005, 25080: 25019}
 # prisma/seed.ts deletes these from the database.

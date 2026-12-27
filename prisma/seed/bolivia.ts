@@ -380,7 +380,7 @@ export const bolivia: LeaderSeed[] = [
 		id: 3033,
 		countryId,
 		name: `Government Junta`,
-		party: `Bolivian Civil War`,
+		party: `Independent`,
 		leaning: leanings.LEFT,
 		leaningSource: `wikipedia`,
 		leaningSourceUrl: `https://en.wikipedia.org/wiki/Liberal_Party_(Bolivia)`,

@@ -723,7 +723,7 @@ export const uruguay: LeaderSeed[] = [
 		id: 25063,
 		countryId,
 		name: `National Council of Government`,
-		party: `National Council of Government`,
+		party: `Independent`,
 		leaning: leanings.CENTRIST,
 		leaningSource: `wikipedia`,
 		leaningSourceUrl: `https://en.wikipedia.org/wiki/National_Council_of_Government_(Uruguay)`,

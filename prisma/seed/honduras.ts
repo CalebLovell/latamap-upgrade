@@ -510,7 +510,7 @@ export const honduras: LeaderSeed[] = [
 		id: 16045,
 		countryId,
 		name: `Council of Ministers`,
-		party: `Council of Ministers`,
+		party: `Independent`,
 		leaning: leanings.RIGHT,
 		leaningSource: `wikipedia`,
 		leaningSourceUrl: `https://es.wikipedia.org/wiki/Luis_Bogr%C3%A1n`,

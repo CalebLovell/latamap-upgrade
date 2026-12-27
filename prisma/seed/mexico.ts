@@ -58,7 +58,7 @@ export const mexico: LeaderSeed[] = [
 		id: 18004,
 		countryId,
 		name: `Provisional Government of Mexico`,
-		party: `Provisional Government of Mexico`,
+		party: `Independent`,
 		leaning: leanings.LEFT,
 		leaningSource: `wikipedia`,
 		leaningSourceUrl: `https://en.wikipedia.org/wiki/Provisional_Government_of_Mexico`,
