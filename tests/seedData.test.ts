@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { countryNames } from "~/data/map";
-import { getGovernment, governmentTypes, type LeaderSeed, leanings, regimes, rulerTypes, sources } from "~/data/types";
+import { getGovernment, getSource, governmentTypes, type LeaderSeed, leanings, regimes, rulerTypes, sources } from "~/data/types";
 import { countries, leaders, parseSeedDate, removedLeaderIds } from "../prisma/seed/leaders";
 import { regimePeriods } from "../prisma/seed/regimes";
 
@@ -114,7 +114,7 @@ describe("seed data", () => {
 	it("only uses known ruler types, and one for every Spanish colony", () => {
 		const bad = leaders.filter(
 			(l) =>
-				(l.rulerType !== undefined && !(l.rulerType in rulerTypes)) ||
+				(l.rulerType !== undefined && !rulerTypes.includes(l.rulerType)) ||
 				(l.party === "Kingdom of Spain" && l.rulerType !== "spanishColony"),
 		);
 		expect(bad.map(describeLeader)).toEqual([]);
@@ -128,6 +128,12 @@ describe("seed data", () => {
 				l.name !== l.name.trim() ||
 				l.party !== l.party.trim(),
 		);
+		expect(bad.map(describeLeader)).toEqual([]);
+	});
+
+	it("never gives an office as a leader's party", () => {
+		const office = /^(interim |junta )?(president|consul|governor|supreme|general commander|triumvirate|(first|second) triumvirate)/i;
+		const bad = leaders.filter((l) => office.test(l.party));
 		expect(bad.map(describeLeader)).toEqual([]);
 	});
 
@@ -279,7 +285,7 @@ const first = Math.max(1789, parseSeedDate(l.tookOffice).getUTCFullYear());
 			expect(gaps).toEqual([]);
 		});
 
-		it("shows every country as a type in the key, on every year of the map", () => {
+		it("shows every country as exactly one type in the key, with a link, on every year of the map", () => {
 			const names = new Map(countries.map((c) => [c.id, c.name]));
 			const periods = regimePeriods.map((p) => ({
 				...p,
@@ -297,16 +303,15 @@ const first = Math.max(1789, parseSeedDate(l.tookOffice).getUTCFullYear());
 				const first = Math.max(1789, leader.tookOffice.getUTCFullYear());
 				const last = (leader.leftOffice ?? new Date()).getUTCFullYear();
 				for (let year = first; year <= last; year++) {
-					const { type, label } = getGovernment(
+					const { type, label, source } = getGovernment(
 						periods,
 						leader.Country.name,
 						new Date(year, 5, 1),
 						leader,
 					);
+					const link = source && (source.url ?? getSource(source.source).url);
 					const matches =
-						type === "foreignRule"
-							? /(Colony|Occupation|Haitian Rule)$/.test(label)
-							: type && label.split(", ")[0] === governmentTypes[type].label;
+						type && label === governmentTypes[type].label && link?.startsWith("https://");
 					if (!matches) problems.push(`${describeLeader(l)} ${year}: ${type} / ${label}`);
 				}
 			}

@@ -167,11 +167,11 @@ describe("getGovernment", () => {
 		for (const regime of [undefined, regimes.NON_ELECTORAL_AUTOCRACY, regimes.MALE_DEMOCRACY]) {
 			expect(government(regime, "spanishColony")).toMatchObject({
 				type: "foreignRule",
-				label: "Spanish Colony",
+				label: "Foreign Rule",
 			});
 			expect(government(regime, "usOccupation")).toMatchObject({
 				type: "foreignRule",
-				label: "US Occupation",
+				label: "Foreign Rule",
 			});
 		}
 	});
@@ -183,15 +183,16 @@ describe("getGovernment", () => {
 		});
 		expect(getGovernment([], "Cuba", new Date(1850, 5, 1), leader)).toMatchObject({
 			type: "foreignRule",
-			label: "Spanish Colony",
+			label: "Foreign Rule",
 		});
 	});
 
-	it("uses the key's words, followed by military or monarchy", () => {
+	it("uses the key's words, also for military rulers and kings", () => {
 		expect(government(regimes.ONE_PARTY_AUTOCRACY, null).label).toBe("Closed Autocracy");
 		expect(government(regimes.MULTI_PARTY_AUTOCRACY, "military").label).toBe(
-			"Autocracy, Military-Backed",
+			"Autocracy",
 		);
+		expect(government(regimes.NON_ELECTORAL_AUTOCRACY, "monarchy").label).toBe("Closed Autocracy");
 		expect(government(regimes.FULL_DEMOCRACY, null).label).toBe("Democracy");
 	});
 

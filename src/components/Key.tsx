@@ -82,7 +82,7 @@ export const Key = () => {
 		>
 			<div
 				ref={nodeRef}
-				className="absolute bottom-4 left-0.5 rounded-lg p-2 md:bottom-16"
+				className="absolute bottom-8 left-0.5 rounded-lg p-2 md:bottom-16"
 			>
 				<KeyHeading>Leaning</KeyHeading>
 				{keyLeanings.map((leaning) => (

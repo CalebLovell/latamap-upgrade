@@ -443,7 +443,7 @@ export const peru: LeaderSeed[] = [
 		id: 22038,
 		countryId,
 		name: `Antonio Arenas`,
-		party: `President of the Government Junta of Peru`,
+		party: `Independent`,
 		leaning: leanings.CENTRIST,
 		leaningSource: `wikipedia`,
 		leaningSourceUrl: `https://es.wikipedia.org/wiki/Antonio_Arenas`,

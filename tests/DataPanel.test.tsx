@@ -1,16 +1,17 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { LeaderReturn } from "~/data/types";
+import { type LeaderReturn, type RegimePeriodReturn, regimes } from "~/data/types";
 import { createMockLeader } from "./factories";
 
 let mockLeaders: LeaderReturn[] = [];
+let mockPeriods: RegimePeriodReturn[] = [];
 const search = { panel: true, date: "2002-01-01", country: "Test Country" };
 
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
 	...(await importOriginal<typeof import("@tanstack/react-router")>()),
 	getRouteApi: () => ({
 		useSearch: () => search,
-		useLoaderData: () => ({ leaders: mockLeaders, regimePeriods: [] }),
+		useLoaderData: () => ({ leaders: mockLeaders, regimePeriods: mockPeriods }),
 	}),
 	useNavigate: () => vi.fn(),
 }));
@@ -19,6 +20,7 @@ import { DataPanel } from "~/components/DataPanel";
 
 afterEach(() => {
 	cleanup();
+	mockPeriods = [];
 	search.country = "Test Country";
 });
 
@@ -71,24 +73,37 @@ describe("DataPanel", () => {
 		];
 		render(<DataPanel />);
 		expect(screen.getByText("Colonial")).toBeInTheDocument();
-		expect(screen.getByText("Spanish Colony")).toBeInTheDocument();
+		expect(screen.getByText("Foreign Rule")).toBeInTheDocument();
 		expect(
 			screen.getAllByRole("link", { name: /^Source: V-Dem/ }),
 		).toHaveLength(2);
 	});
 
-	it("links V-Dem for a military ruler", () => {
+	it("shows one government type with one link for a military ruler", () => {
 		mockLeaders = [
 			createMockLeader({
 				leaning: 10,
 				leaningSource: "none",
+				leaningSourceUrl: null,
 				rulerType: "military",
 			}),
 		];
+		mockPeriods = [
+			{
+				regime: regimes.NON_ELECTORAL_AUTOCRACY,
+				startYear: 1789,
+				endYear: null,
+				source: "lied",
+				sourceUrl: null,
+				Country: { name: mockLeaders[0].Country.name },
+			},
+		];
 		render(<DataPanel />);
-		expect(screen.getByText("Military-Backed")).toBeInTheDocument();
+		expect(screen.getByText("Closed Autocracy")).toBeInTheDocument();
+		expect(screen.queryByText(/Military/)).toBeNull();
+		expect(screen.getAllByRole("link")).toHaveLength(1);
 		expect(sourceLink()).toHaveAccessibleName(
-			"Source: V-Dem, opens in a new tab",
+			"Source: LIED, opens in a new tab",
 		);
 	});
 

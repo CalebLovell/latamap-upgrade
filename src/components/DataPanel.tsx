@@ -18,7 +18,6 @@ import Draggable from "react-draggable";
 import {
 	getGovernment,
 	getLeadersByDate,
-	getRulerSource,
 	getSource,
 	leaningLabels,
 	leanings,
@@ -47,7 +46,7 @@ const SourceLink = ({
 			rel="noreferrer"
 			title={label}
 			aria-label={`${label}, opens in a new tab`}
-			className="relative flex-none text-gray-400 before:absolute before:-inset-x-2 before:-inset-y-1 hover:text-gray-600"
+			className="relative flex h-4 flex-none items-center text-gray-400 before:absolute before:-inset-x-2 before:-inset-y-1 hover:text-gray-600 md:h-5"
 		>
 			<ArrowTopRightOnSquareIcon className="h-3.5 w-3.5" aria-hidden="true" />
 		</a>
@@ -65,24 +64,24 @@ const Row = ({
 	icon: ComponentType<ComponentProps<"svg">>;
 	label: string;
 	className?: string;
-	source?: ReactNode;
+	source?: ComponentProps<typeof SourceLink>;
 	children: ReactNode;
 }) => (
-	<div className="flex w-full flex-none items-center gap-x-1">
-		<dt className="flex-none">
+	<div className="flex w-full flex-none items-start gap-x-1.5">
+		<dt className="flex h-4 flex-none items-center md:h-5">
 			<span className="sr-only">{label}</span>
-			<Icon className="h-5 w-4 text-gray-600" aria-hidden="true" />
+			<Icon className="h-4 w-4 text-gray-600" aria-hidden="true" />
 		</dt>
 		<dd
-			className={`flex min-w-0 flex-1 items-center justify-between gap-x-1 text-xs leading-tight md:text-sm ${className}`}
+			className={`flex min-w-0 flex-1 items-start justify-between gap-x-1 text-xs leading-4 md:text-sm md:leading-5 ${className}`}
 		>
-			<span className="min-w-0">{children}</span>
-			{source}
+			<span className="min-w-0 break-words">{children}</span>
+			{source ? <SourceLink {...source} /> : null}
 		</dd>
 	</div>
 );
 
-const formatDate = (date: Date | undefined) =>
+const formatDate = (date: Date | null | undefined) =>
 	date ? format(toCalendarDate(date), `MMM d, yyyy`) : undefined;
 
 export const DataPanel = () => {
@@ -97,21 +96,20 @@ export const DataPanel = () => {
 	const date = parseDateParam(dateParam);
 	const leadersByDate = getLeadersByDate(leaders, date);
 	const leader = leadersByDate?.find((x) => x.Country.name === selectedCountry);
-	const { regime, label: government } = getGovernment(
+	const government = getGovernment(
 		regimePeriods,
 		selectedCountry,
 		date,
 		leader,
 	);
 
-	const rulerSource = getRulerSource(leader);
 	// A colony's leaning is that it was a colony, so both lines share a source.
 	const leaningSource =
-		leader?.leaning === leanings.COLONIAL && rulerSource
-			? rulerSource
-			: {
-					source: leader?.leaningSource ?? `none`,
-					url: leader?.leaningSourceUrl ?? null,
+		leader?.leaning === leanings.COLONIAL
+			? government.source
+			: leader && {
+					source: leader.leaningSource,
+					url: leader.leaningSourceUrl,
 				};
 
 	const country = selectedCountry ? selectedCountry : `Select a Country`;
@@ -121,13 +119,8 @@ export const DataPanel = () => {
 		leader?.leaning != null
 			? leaningLabels[leader.leaning as keyof typeof leaningLabels]
 			: `-`;
-	const inOffice = `${leader?.tookOffice ? formatDate(leader?.tookOffice) : ``} - ${
-		leader?.leftOffice
-			? formatDate(leader?.leftOffice)
-			: leader?.leftOffice === null
-				? `Current`
-				: ``
-	}`;
+	const endOfTerm =
+		leader?.leftOffice === null ? `Current` : formatDate(leader?.leftOffice);
 
 	const clearData = () => {
 		navigate({
@@ -155,14 +148,14 @@ export const DataPanel = () => {
 			>
 				<dl className="flex flex-col">
 					<div className="relative flex-auto p-1 md:p-2">
-						<dt className="truncate text-center text-xs leading-tight font-semibold text-gray-900 md:text-base md:whitespace-normal">
+						<dt className="text-center text-xs leading-tight font-semibold text-gray-900 md:text-base">
 							{country}
 						</dt>
 					</div>
 
 					{leader?.name ? (
 						<>
-							<div className="space-y-0 border-y border-gray-300 p-1 md:space-y-1 md:p-2">
+							<div className="space-y-1.5 border-y border-gray-300 p-1.5 md:p-2">
 								<Row
 									icon={UserCircleIcon}
 									label="Leader"
@@ -182,7 +175,11 @@ export const DataPanel = () => {
 												: undefined
 										}
 									>
-										{inOffice}
+										{/* Breaks between the two dates, never inside one. */}
+										<span className="whitespace-nowrap">
+											{formatDate(leader.tookOffice)} -
+										</span>{" "}
+										<span className="whitespace-nowrap">{endOfTerm}</span>
 									</time>
 								</Row>
 								<Row icon={UserGroupIcon} label="Political Party">
@@ -191,26 +188,16 @@ export const DataPanel = () => {
 								<Row
 									icon={ScaleIcon}
 									label="Political Leaning"
-									source={<SourceLink {...leaningSource} />}
+									source={leaningSource}
 								>
 									{leaning}
 								</Row>
 								<Row
 									icon={BuildingLibraryIcon}
 									label="Regime Type"
-									source={
-										<span className="flex flex-none gap-x-1">
-											{rulerSource ? <SourceLink {...rulerSource} /> : null}
-											{regime ? (
-												<SourceLink
-													source={regime.source}
-													url={regime.sourceUrl}
-												/>
-											) : null}
-										</span>
-									}
+									source={government.source}
 								>
-									{government}
+									{government.label}
 								</Row>
 							</div>
 

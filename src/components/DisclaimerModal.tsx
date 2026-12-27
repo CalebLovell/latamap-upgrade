@@ -136,23 +136,20 @@ export const DisclaimerModal = () => {
 								opposition parties can compete in elections, and crossed stripes
 								(&#34;Closed Autocracy&#34;) mean there is only one party or no
 								elections at all. Dots mean foreign rule: a colony or an
-								occupied country. The data panel also says when a government was
-								a monarchy or &#34;Military-Backed&#34;, which means the
-								leader&#39;s power rested on armed force and includes civilians
-								who came to power through a coup or rebellion. LIED rates each
-								year as it stood on December 31, so leaders who left during a
-								year keep the rating from the year before. A military ruler
-								keeps it until an elected successor takes over. Puerto Rico uses
-								the United States&#39; ratings since it came under US rule.
-								Mexico shows Emperor Maximilian from 1864 to 1867, because he
-								held the capital and the major cities, although Benito Juárez
-								never gave up the presidency. Uruguay shows Manuel Oribe from
-								1843 to 1851, because he held nearly the whole country except
-								Montevideo. Haiti was split in two from 1807 to 1820, and the
-								map follows V-Dem in showing the presidents of the southern
-								republic. Panama uses Colombia&#39;s ratings until it separated
-								in 1903. In 1821 and 1822 El Salvador, Honduras, Nicaragua and
-								Costa Rica use Guatemala&#39;s government type, and Uruguay uses
+								occupied country. LIED rates each year as it stood on December
+								31, so leaders who left during a year keep the rating from the
+								year before. A military ruler keeps it until an elected
+								successor takes over. Puerto Rico uses the United States&#39;
+								ratings since it came under US rule. Mexico shows Emperor
+								Maximilian from 1864 to 1867, because he held the capital and
+								the major cities, although Benito Juárez never gave up the
+								presidency. Uruguay shows Manuel Oribe from 1843 to 1851,
+								because he held nearly the whole country except Montevideo.
+								Haiti was split in two from 1807 to 1820, and the map follows
+								V-Dem in showing the presidents of the southern republic. Panama
+								uses Colombia&#39;s ratings until it separated in 1903. In 1821
+								and 1822 El Salvador, Honduras, Nicaragua and Costa Rica use
+								Guatemala&#39;s government type, and Uruguay uses
 								Argentina&#39;s in 1814, because they were governed from there.
 								LIED skips a few early years, so there the government type is my
 								own reading of its criteria, and the link shows the page it
@@ -203,9 +200,9 @@ export const DisclaimerModal = () => {
 							<Description className="mb-2">
 								Leaders&#39; names, parties and dates in office come from
 								Wikipedia. The small link icons next to a country&#39;s data
-								open the source for that rating. For a few early colonial and
-								Mexican Empire years that V-Dem does not cover, that is a
-								Wikipedia page.
+								open the source for that rating. Foreign rule links to V-Dem, or
+								to a Wikipedia page where V-Dem does not cover the country at
+								the time.
 							</Description>
 							<div className="mb-2 flex items-center">
 								<EnvelopeIcon className="mr-2 h-5 w-5 text-blue-600" />

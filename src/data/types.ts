@@ -170,53 +170,41 @@ export const noDataColor = `rgb(229,231,235)`;
 /** Fill for colonies. Picked to stay apart from every leaning color and gray, also for color-blind people. */
 export const colonialColor = `rgb(188,122,92)`;
 
-/** Who held power during a leader's term, coded from V-Dem by research/scripts/easy_gains.py. LIED only measures elections, so military and monarchy are shown next to it; the rest are foreign rule and replace it. */
-export const rulerTypes = {
-	military: `Military-Backed`,
-	monarchy: `Monarchy`,
-	spanishColony: `Spanish Colony`,
-	portugueseColony: `Portuguese Colony`,
-	frenchColony: `French Colony`,
-	haitianRule: `Haitian Rule`,
-	usOccupation: `US Occupation`,
-	foreignOccupation: `Foreign Occupation`,
-} as const;
-
-export type RulerType = keyof typeof rulerTypes;
-
-const foreignRulerTypes = new Set<string>([
+/** Ruler types that mean another country was in charge. */
+export const foreignRulerTypes = [
 	`spanishColony`,
 	`portugueseColony`,
 	`frenchColony`,
 	`haitianRule`,
 	`usOccupation`,
 	`foreignOccupation`,
-] satisfies RulerType[]);
+] as const;
 
-/** The leader's ruler type, if any. */
-export const getRulerLabel = (leader: LeaderReturn | undefined) =>
-	leader?.rulerType && leader.rulerType in rulerTypes
-		? rulerTypes[leader.rulerType as RulerType]
-		: undefined;
+/** Who held power during a leader's term, coded from V-Dem by research/scripts/easy_gains.py. The site only shows whether it was foreign rule. */
+export const rulerTypes = [
+	`military`,
+	`monarchy`,
+	...foreignRulerTypes,
+] as const;
+
+export type RulerType = (typeof rulerTypes)[number];
 
 const guatemalaColony = `https://en.wikipedia.org/wiki/Captaincy_General_of_Guatemala`;
-const mexicanRule = `https://en.wikipedia.org/wiki/Central_America_under_Mexican_rule`;
 const rioDeLaPlata = `https://en.wikipedia.org/wiki/Viceroyalty_of_the_R%C3%ADo_de_la_Plata`;
 
-/** Wikipedia pages behind ruler types V-Dem does not back: it does not cover these countries at the time, or only the larger territory they belonged to. */
-export const rulerSourcePages: Record<
+/** Wikipedia pages behind foreign rule that V-Dem does not back: it does not cover these countries at the time, or only the larger territory they belonged to. */
+export const foreignRulePages: Record<
 	string,
 	Partial<Record<RulerType, string>>
 > = {
 	Bolivia: { spanishColony: rioDeLaPlata },
-	"Costa Rica": { spanishColony: guatemalaColony, monarchy: mexicanRule },
+	"Costa Rica": { spanishColony: guatemalaColony },
 	Ecuador: {
 		spanishColony: `https://en.wikipedia.org/wiki/Viceroyalty_of_New_Granada`,
 	},
-	"El Salvador": { spanishColony: guatemalaColony, monarchy: mexicanRule },
-	Guatemala: { monarchy: mexicanRule },
-	Honduras: { spanishColony: guatemalaColony, monarchy: mexicanRule },
-	Nicaragua: { spanishColony: guatemalaColony, monarchy: mexicanRule },
+	"El Salvador": { spanishColony: guatemalaColony },
+	Honduras: { spanishColony: guatemalaColony },
+	Nicaragua: { spanishColony: guatemalaColony },
 	Panama: {
 		spanishColony: `https://en.wikipedia.org/wiki/Independence_of_Panama_from_Spain`,
 	},
@@ -230,11 +218,11 @@ export const rulerSourcePages: Record<
 	},
 };
 
-/** Where the leader's ruler type comes from: V-Dem, unless a page is listed above. */
-export const getRulerSource = (leader: LeaderReturn | undefined) => {
-	if (!leader || !getRulerLabel(leader)) return undefined;
-	const url =
-		rulerSourcePages[leader.Country.name]?.[leader.rulerType as RulerType];
+/** What backs foreign rule under a leader: V-Dem, unless a page is listed above. Undefined if the country governed itself. */
+export const getForeignRuleSource = (leader: LeaderReturn | undefined) => {
+	const type = foreignRulerTypes.find((x) => x === leader?.rulerType);
+	if (!leader || !type) return undefined;
+	const url = foreignRulePages[leader.Country.name]?.[type];
 	return url ? { source: `latamap`, url } : { source: `vdem`, url: null };
 };
 
@@ -280,22 +268,31 @@ export const getRegimeByDate = (
 	return current;
 };
 
-/** Everything the map, panel and key need to know about a country's government on a date. */
+/** The one government type of a country on a date, in the key's words, and the one source that decided it. */
 export const getGovernment = (
 	periods: RegimePeriodReturn[],
 	country: string,
 	date: Date,
 	leader: LeaderReturn | undefined,
-) => {
-	const ruler = getRulerLabel(leader);
-	if (ruler && foreignRulerTypes.has(leader?.rulerType ?? ``))
-		return { type: `foreignRule` as const, label: ruler, regime: undefined };
-	const regime = getRegimeByDate(periods, country, date, leader);
-	const type = regime && regimeTypes[regime.regime];
-	const label =
-		[type && governmentTypes[type].label, ruler].filter(Boolean).join(`, `) ||
-		`No Data`;
-	return { type, label, regime };
+): {
+	type: GovernmentType | undefined;
+	label: string;
+	source: { source: string; url: string | null } | undefined;
+} => {
+	const foreignRuleSource = getForeignRuleSource(leader);
+	const regime = foreignRuleSource
+		? undefined
+		: getRegimeByDate(periods, country, date, leader);
+	const type = foreignRuleSource
+		? `foreignRule`
+		: regime && regimeTypes[regime.regime];
+	return {
+		type,
+		label: type ? governmentTypes[type].label : `No Data`,
+		source:
+			foreignRuleSource ??
+			(regime && { source: regime.source, url: regime.sourceUrl }),
+	};
 };
 
 export const leanings = {

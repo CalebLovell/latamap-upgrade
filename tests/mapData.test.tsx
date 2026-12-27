@@ -41,7 +41,7 @@ import { countryNames } from "~/data/map";
 import {
 	getGovernment,
 	getLeadersByDate,
-	getRulerSource,
+	getForeignRuleSource,
 	governmentTypes,
 	leaningLabels,
 	leanings,
@@ -126,7 +126,7 @@ describe("the data is all there", () => {
 	it("gives every leader without a leaning no source, and every other one a working kind of link", () => {
 		const bad = leaders.filter((l) => {
 			if (l.leaning === leanings.UNRATED) return l.leaningSourceUrl !== null;
-			if (l.leaning === leanings.COLONIAL) return !getRulerSource(l);
+			if (l.leaning === leanings.COLONIAL) return !getForeignRuleSource(l);
 			return !URL.canParse(l.leaningSourceUrl ?? "");
 		});
 		expect(bad.map(describeLeader)).toEqual([]);
@@ -137,55 +137,55 @@ describe("who governed", () => {
 	const closed = "Closed Autocracy";
 	it.each([
 		// Colonies, up to the day they ended
-		["Mexico", "1800-01-01", "Colonial", "Spanish Colony"],
-		["Panama", "1812-01-01", "Colonial", "Spanish Colony"],
-		["Panama", "1821-11-27", "Colonial", "Spanish Colony"],
+		["Mexico", "1800-01-01", "Colonial", "Foreign Rule"],
+		["Panama", "1812-01-01", "Colonial", "Foreign Rule"],
+		["Panama", "1821-11-27", "Colonial", "Foreign Rule"],
 		["Panama", "1821-11-29", "Center", "Autocracy"],
-		["Colombia", "1812-01-01", "Left", `${closed}, Military-Backed`],
-		["Colombia", "1817-01-01", "Colonial", "Spanish Colony"],
-		["Venezuela", "1800-01-01", "Colonial", "Spanish Colony"],
-		["Venezuela", "1813-01-01", "Colonial", "Spanish Colony"],
-		["Venezuela", "1814-01-01", "Center", `${closed}, Military-Backed`],
-		["Venezuela", "1816-01-01", "Colonial", "Spanish Colony"],
-		["Chile", "1800-01-01", "Colonial", "Spanish Colony"],
-		["Brazil", "1800-01-01", "Colonial", "Portuguese Colony"],
-		["Cuba", "1898-12-31", "Colonial", "Spanish Colony"],
-		["Puerto Rico", "1898-10-17", "Colonial", "Spanish Colony"],
-		["Haiti", "1790-01-01", "Colonial", "French Colony"],
-		["Haiti", "1803-01-01", "Colonial", "French Colony"],
-		["Dominican Republic", "1790-01-01", "Colonial", "Spanish Colony"],
-		["Dominican Republic", "1805-01-01", "Colonial", "French Colony"],
-		["Dominican Republic", "1815-01-01", "Colonial", "Spanish Colony"],
+		["Colombia", "1812-01-01", "Left", closed],
+		["Colombia", "1817-01-01", "Colonial", "Foreign Rule"],
+		["Venezuela", "1800-01-01", "Colonial", "Foreign Rule"],
+		["Venezuela", "1813-01-01", "Colonial", "Foreign Rule"],
+		["Venezuela", "1814-01-01", "Center", closed],
+		["Venezuela", "1816-01-01", "Colonial", "Foreign Rule"],
+		["Chile", "1800-01-01", "Colonial", "Foreign Rule"],
+		["Brazil", "1800-01-01", "Colonial", "Foreign Rule"],
+		["Cuba", "1898-12-31", "Colonial", "Foreign Rule"],
+		["Puerto Rico", "1898-10-17", "Colonial", "Foreign Rule"],
+		["Haiti", "1790-01-01", "Colonial", "Foreign Rule"],
+		["Haiti", "1803-01-01", "Colonial", "Foreign Rule"],
+		["Dominican Republic", "1790-01-01", "Colonial", "Foreign Rule"],
+		["Dominican Republic", "1805-01-01", "Colonial", "Foreign Rule"],
+		["Dominican Republic", "1815-01-01", "Colonial", "Foreign Rule"],
 		// Colonies with a named governor keep his leaning
-		["Chile", "1815-06-01", "Right", "Spanish Colony"],
-		["Chile", "1816-06-01", "Right", "Spanish Colony"],
-		["Dominican Republic", "1861-06-01", "Right", "Spanish Colony"],
-		["Dominican Republic", "1863-01-01", "Right", "Spanish Colony"],
-		["Haiti", "1800-01-01", "Center", "French Colony"],
+		["Chile", "1815-06-01", "Right", "Foreign Rule"],
+		["Chile", "1816-06-01", "Right", "Foreign Rule"],
+		["Dominican Republic", "1861-06-01", "Right", "Foreign Rule"],
+		["Dominican Republic", "1863-01-01", "Right", "Foreign Rule"],
+		["Haiti", "1800-01-01", "Center", "Foreign Rule"],
 		// Monarchies
-		["Mexico", "1822-08-01", "Right", `${closed}, Monarchy`],
-		["Guatemala", "1822-08-01", "Right", `${closed}, Monarchy`],
-		["Brazil", "1815-12-15", "Colonial", "Portuguese Colony"],
-		["Brazil", "1815-12-17", "Right", `${closed}, Monarchy`],
-		["Brazil", "1822-10-11", "Right", `${closed}, Monarchy`],
+		["Mexico", "1822-08-01", "Right", closed],
+		["Guatemala", "1822-08-01", "Right", closed],
+		["Brazil", "1815-12-15", "Colonial", "Foreign Rule"],
+		["Brazil", "1815-12-17", "Right", closed],
+		["Brazil", "1822-10-11", "Right", closed],
 		["Mexico", "1864-04-09", "Center", closed],
-		["Mexico", "1864-04-11", "Center", `${closed}, Monarchy`],
-		["Mexico", "1867-06-18", "Center", `${closed}, Monarchy`],
+		["Mexico", "1864-04-11", "Center", closed],
+		["Mexico", "1867-06-18", "Center", closed],
 		["Mexico", "1867-06-20", "Center", "Autocracy"],
-		["Brazil", "1825-01-01", "Center", "Autocracy, Monarchy"],
-		["Brazil", "1860-01-01", "Center", "Autocracy, Monarchy"],
-		["Haiti", "1805-01-01", "Left", `${closed}, Monarchy`],
-		["Haiti", "1855-01-01", "Right", `${closed}, Monarchy`],
+		["Brazil", "1825-01-01", "Center", "Autocracy"],
+		["Brazil", "1860-01-01", "Center", "Autocracy"],
+		["Haiti", "1805-01-01", "Left", closed],
+		["Haiti", "1855-01-01", "Right", closed],
 		// Ruled by another country
-		["Uruguay", "1820-01-01", "Right", "Foreign Occupation"],
-		["Dominican Republic", "1830-01-01", "Center", "Haitian Rule"],
-		["Peru", "1882-06-01", "Right", "Foreign Occupation"],
-		["Paraguay", "1872-06-01", "Left", "Foreign Occupation"],
-		["Cuba", "1900-01-01", "Right", "US Occupation"],
-		["Cuba", "1906-10-01", "Center", "US Occupation"],
-		["Nicaragua", "1920-01-01", "Right", "US Occupation"],
-		["Dominican Republic", "1920-01-01", "Center", "US Occupation"],
-		["Haiti", "1934-08-14", "Right", "US Occupation"],
+		["Uruguay", "1820-01-01", "Right", "Foreign Rule"],
+		["Dominican Republic", "1830-01-01", "Center", "Foreign Rule"],
+		["Peru", "1882-06-01", "Right", "Foreign Rule"],
+		["Paraguay", "1872-06-01", "Left", "Foreign Rule"],
+		["Cuba", "1900-01-01", "Right", "Foreign Rule"],
+		["Cuba", "1906-10-01", "Center", "Foreign Rule"],
+		["Nicaragua", "1920-01-01", "Right", "Foreign Rule"],
+		["Dominican Republic", "1920-01-01", "Center", "Foreign Rule"],
+		["Haiti", "1934-08-14", "Right", "Foreign Rule"],
 		// Self-governed
 		["Haiti", "1934-08-16", "Right", "Autocracy"],
 		["Puerto Rico", "1898-10-19", "Right", "Democracy"],
@@ -204,7 +204,7 @@ describe("who governed", () => {
 
 	it.each([
 		["Mexico", "1864-01-01", "Benito Juárez", "Center", closed],
-		["Mexico", "1866-01-01", "Maximilian I", "Center", `${closed}, Monarchy`],
+		["Mexico", "1866-01-01", "Maximilian I", "Center", closed],
 		["Mexico", "1868-01-01", "Benito Juárez", "Center", "Autocracy"],
 		["Uruguay", "1843-02-15", "Fructuoso Rivera", "Left", "Autocracy"],
 		["Uruguay", "1843-02-17", "Manuel Oribe", "Right", "Autocracy"],
@@ -213,8 +213,8 @@ describe("who governed", () => {
 		["Haiti", "1807-03-09", "Henri Christophe", "Right", closed],
 		["Haiti", "1807-03-11", "Alexandre Pétion", "Left", closed],
 		["Haiti", "1815-01-01", "Alexandre Pétion", "Left", closed],
-		["Haiti", "1819-01-01", "Jean-Pierre Boyer", "Center", `${closed}, Military-Backed`],
-		["Haiti", "1830-01-01", "Jean-Pierre Boyer", "Center", `${closed}, Military-Backed`],
+		["Haiti", "1819-01-01", "Jean-Pierre Boyer", "Center", closed],
+		["Haiti", "1830-01-01", "Jean-Pierre Boyer", "Center", closed],
 	])("shows who held power when a country was split: %s on %s is %s", (country, date, name, leaning, government) => {
 		const shown = shownOn(country, date);
 		expect([shown.leader?.name, shown.leaning, shown.government.label]).toEqual([name, leaning, government]);
@@ -333,6 +333,12 @@ describe("the map, the panel and the key agree", () => {
 			expect(text("Leader")).toBe(leader?.name);
 			expect(text("Political Leaning")).toBe(leaning);
 			expect(text("Regime Type")).toBe(government.label);
+			const links = (label: string) =>
+				within(panel).getByText(label).closest("dt")?.nextElementSibling?.querySelectorAll("a").length;
+			expect(links("Regime Type"), `${country}: government links`).toBe(1);
+			expect(links("Political Leaning"), `${country}: leaning links`).toBe(
+				leader?.leaning === leanings.UNRATED ? 0 : 1,
+			);
 			unmount();
 		}
 	});

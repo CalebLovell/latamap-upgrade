@@ -93,6 +93,11 @@ CHANGES = {
     27022: ({"party": CONSERVATIVE, **rating("RIGHT", EN + "Pedro_Gual_Escand%C3%B3n")}, "His own page: Conservative Centralist party"),
     27021: ({"party": CONSERVATIVE, **rating("RIGHT", ES + "Manuel_Felipe_de_Tovar")}, "His own page: member of the Conservative Party"),
 }
+# The party line held the office ("Supreme Director", "President of the Superior Governing Junta"), not a party.
+OFFICE_AS_PARTY = [*range(1001, 1024), *range(6001, 6018), *range(6020, 6023), *range(21002, 21010), 22038]
+for leader in OFFICE_AS_PARTY:
+    assert leader not in CHANGES, leader
+    CHANGES[leader] = ({"party": "Independent"}, "The party line held the office, not a party. Worded like other leaders without one")
 # new id: the entry it follows
 ADDED = {27074: 27003, 27075: 27074, 15082: 15041, 4045: 4000, 18090: 18054, 18091: 18090, 15083: 15005, 25080: 25019}
 # prisma/seed.ts deletes these from the database.
