@@ -34,3 +34,11 @@ for (const viewport of [{ width: 360, height: 600 }, { width: 411, height: 764 }
 		});
 	}
 }
+
+test("the timeline fits on a phone", async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 600 });
+	await page.goto("/?timeline=true");
+	const list = page.getByRole("list").filter({ hasText: "American Revolution" });
+	await expect(list).toBeVisible({ timeout: 15000 });
+	await expect.poll(async () => (await box(list)).right).toBeLessThanOrEqual(360);
+});
