@@ -1,7 +1,7 @@
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 
-import { countries, createdAt, leaders, parseSeedDate, removedLeaderIds } from './seed/leaders';
+import { countries, createdAt, leaders, parseSeedDate } from './seed/leaders';
 import { regimePeriods } from './seed/regimes';
 
 const adapter = new PrismaPg({
@@ -41,9 +41,11 @@ async function main() {
 			});
 		},
 	);
-	// Entries dropped from the seed files: upserting never removes them, and they would overlap their replacements.
-	const removed = await prisma.leader.deleteMany({ where: { id: { in: removedLeaderIds } } });
-	console.log({ removedLeaders: removed.count });
+	// Upserting never removes entries dropped from the seed files, and they would overlap their replacements.
+	const dropped = { id: { notIn: leaders.map(({ id }) => id) } };
+	const removedLeaders = await prisma.leader.findMany({ where: dropped, select: { id: true, name: true }, orderBy: { id: 'asc' } });
+	await prisma.leader.deleteMany({ where: dropped });
+	console.log({ removedLeaders: removedLeaders.map(({ id, name }) => `${id} ${name}`) });
 
 	const seededLeaders = await Promise.all(upsertLeaderPromises);
 	console.log({ seededLeaders: seededLeaders.length });

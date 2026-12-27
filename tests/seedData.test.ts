@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { countryNames } from "~/data/map";
 import { getGovernment, getSource, governmentTypes, type LeaderSeed, leanings, regimes, rulerTypes, sources } from "~/data/types";
-import { countries, leaders, parseSeedDate, removedLeaderIds } from "../prisma/seed/leaders";
+import { countries, leaders, parseSeedDate } from "../prisma/seed/leaders";
 import { regimePeriods } from "../prisma/seed/regimes";
 
 const describeLeader = (l: LeaderSeed) => `${l.id} ${l.name}`;
@@ -15,11 +15,6 @@ describe("seed data", () => {
 			return dup;
 		});
 		expect(duplicates.map(describeLeader)).toEqual([]);
-	});
-
-	it("never reuses the id of a removed leader, because the seed script deletes those", () => {
-		const removed = new Set(removedLeaderIds);
-		expect(leaders.filter((l) => removed.has(l.id)).map(describeLeader)).toEqual([]);
 	});
 
 	it("only uses dates the seed can parse", () => {

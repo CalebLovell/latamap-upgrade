@@ -26,6 +26,9 @@
     "db:dev:stop": "dotenv -e .env -- prisma dev stop latamap",
     "db:migrate:prod": "dotenv -e .env.prod -- prisma migrate deploy",
     "db:seed:prod": "dotenv -e .env.prod -- prisma db seed",
+    "db:status:prod": "dotenv -e .env.prod -- prisma migrate status",
+    "db:backup:prod": "dotenv -e .env.prod -- tsx prisma/backup.ts save",
+    "db:restore:prod": "dotenv -e .env.prod -- tsx prisma/backup.ts restore",
     "db:studio:prod": "dotenv -e .env.prod -- prisma studio",
     "prepare": "husky"
   },

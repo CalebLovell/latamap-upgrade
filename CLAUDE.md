@@ -21,6 +21,7 @@ Latamap is a React app built with TanStack Start (SSR), Vite, Prisma (PostgreSQL
 - `npm run db:seed` — Seed the database
 - `npm run db:studio` — Open Prisma Studio
 - `npm run db:dev` / `db:dev:stop` — Start/stop the local dev database (`prisma dev`, no Docker)
+- `npm run db:status:prod` / `db:backup:prod` / `db:restore:prod -- <file>` — Check, back up (to `backups/`, gitignored) and restore **production**; ask before running
 - `npm run db:migrate:prod` / `db:seed:prod` / `db:studio:prod` — Same against **production** (`.env.prod`); ask before running
 
 ## Code Style & Conventions

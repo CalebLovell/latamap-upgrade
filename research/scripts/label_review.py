@@ -110,7 +110,7 @@ for leader in GOVERNMENT_AS_PARTY:
     CHANGES[leader] = ({**fields, "party": "Independent"}, f"{reason}. {note}" if reason else note)
 # new id: the entry it follows
 ADDED = {27074: 27003, 27075: 27074, 15082: 15041, 4045: 4000, 18090: 18054, 18091: 18090, 15083: 15005, 25080: 25019}
-# prisma/seed.ts deletes these from the database.
+# prisma/seed.ts deletes entries that are no longer in the seed files from the database.
 REMOVED = {
     20001: "Panama was not part of this republic",
     20002: "Merged into the colonial entry, which now runs to 1821",
