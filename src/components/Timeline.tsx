@@ -12,7 +12,7 @@ export const timelineConfig = {
 	step: 1,
 	min: 1789,
 	max: new Date().getFullYear(),
-	background: `var(--color-blue-900)`,
+	background: `rgb(31 41 55)`,
 	accent: `rgb(156 163 175)`,
 };
 
@@ -88,9 +88,9 @@ const Slider = ({ selectedYear, setSelectedYear }: Props) => {
 				type="button"
 				title="Previous Year"
 				onClick={decrement}
-				className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-blue-900 bg-white focus:ring-2 focus:ring-blue-900 focus:ring-offset-2 focus:outline-none active:scale-95"
+				className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-gray-800 bg-white focus:ring-2 focus:ring-gray-800 focus:ring-offset-2 focus:outline-none active:scale-95"
 			>
-				<ChevronLeftIcon className="mr-0.5 h-6 w-6 text-blue-900" />
+				<ChevronLeftIcon className="mr-0.5 h-6 w-6 text-gray-800" />
 			</button>
 			<Range
 				values={[selectedYear]}
@@ -133,15 +133,15 @@ const Slider = ({ selectedYear, setSelectedYear }: Props) => {
 						<div
 							key={key}
 							{...restProps}
-							className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-blue-900 bg-white focus:ring-2 focus:ring-blue-900 focus:ring-offset-2 focus:outline-none"
+							className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-gray-800 bg-white focus:ring-2 focus:ring-gray-800 focus:ring-offset-2 focus:outline-none"
 						>
-							<div className="absolute -top-10 rounded-sm bg-blue-900 px-2 py-1 text-white">
+							<div className="absolute -top-10 rounded-sm bg-gray-800 px-2 py-1 text-white">
 								{selectedYear}
 							</div>
 							<div
 								className={clsx(
 									`h-1/2 w-1`,
-									`${isDragged ? `bg-blue-900` : `bg-gray-400`}`,
+									`${isDragged ? `bg-gray-800` : `bg-gray-400`}`,
 								)}
 							/>
 						</div>
@@ -152,9 +152,9 @@ const Slider = ({ selectedYear, setSelectedYear }: Props) => {
 				type="button"
 				title="Next Year"
 				onClick={increment}
-				className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-blue-900 bg-white focus:ring-2 focus:ring-blue-900 focus:ring-offset-2 focus:outline-none active:scale-95"
+				className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-gray-800 bg-white focus:ring-2 focus:ring-gray-800 focus:ring-offset-2 focus:outline-none active:scale-95"
 			>
-				<ChevronRightIcon className="ml-0.5 h-6 w-6 text-blue-900" />
+				<ChevronRightIcon className="ml-0.5 h-6 w-6 text-gray-800" />
 			</button>
 		</>
 	);
