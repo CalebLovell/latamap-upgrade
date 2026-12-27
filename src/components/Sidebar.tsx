@@ -176,7 +176,7 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 									</button>
 								</div>
 								<div className="h-0.5 w-full bg-linear-to-r from-blue-400 via-orange-400 to-red-400" />
-								<div className="flex h-full w-full flex-col justify-between overflow-auto bg-radial-[at_bottom_right] from-red-50 via-orange-50 to-blue-50 p-2">
+								<div className="h-full w-full overflow-auto bg-radial-[at_bottom_right] from-red-50 via-orange-50 to-blue-50 p-2">
 									<div>
 										<div className="mb-1 text-xs leading-5 font-semibold text-gray-900">
 											Map Information
@@ -278,7 +278,7 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 											</React.Fragment>
 										))}
 									</div>
-									<div className="mt-2 space-y-1 border-t border-gray-300 pt-2 text-sm text-gray-900">
+									<div className="mt-2 space-y-1 text-sm text-gray-900">
 										{latestData.map(({ Icon, text }) => (
 											<div key={text} className="flex items-start gap-2">
 												<Icon className="mt-0.5 h-4 w-4 shrink-0 text-gray-600" />
