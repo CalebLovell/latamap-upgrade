@@ -176,6 +176,17 @@ describe("getGovernment", () => {
 		}
 	});
 
+	it("shows a colony without a leaning as colonial", () => {
+		const leader = createMockLeader({
+			rulerType: "spanishColony",
+			leaning: leanings.COLONIAL,
+		});
+		expect(getGovernment([], "Cuba", new Date(1850, 5, 1), leader)).toMatchObject({
+			type: "colonial",
+			label: "Spanish Colony",
+		});
+	});
+
 	it("uses the key's words, followed by military or monarchy", () => {
 		expect(government(regimes.ONE_PARTY_AUTOCRACY, null).label).toBe("Closed Autocracy");
 		expect(government(regimes.MULTI_PARTY_AUTOCRACY, "military").label).toBe(

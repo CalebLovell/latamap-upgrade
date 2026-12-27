@@ -49,6 +49,7 @@ describe("seed data", () => {
 			leanings.CENTRIST,
 			leanings.RIGHT,
 			leanings.UNRATED,
+			leanings.COLONIAL,
 		]);
 		const bad = leaders.filter((l) => !allowed.has(l.leaning));
 		expect(bad.map(describeLeader)).toEqual([]);
@@ -58,6 +59,7 @@ describe("seed data", () => {
 		const bad = leaders.filter(
 			(l) =>
 				l.leaning !== leanings.UNRATED &&
+				l.leaning !== leanings.COLONIAL &&
 				(!(l.leaningSource in sources) ||
 					l.leaningSource === "none" ||
 					!l.leaningSourceUrl?.startsWith("https://")),
@@ -65,10 +67,26 @@ describe("seed data", () => {
 		expect(bad.map(describeLeader)).toEqual([]);
 	});
 
-	it("gives unrated leaders no source", () => {
+	it("marks every colony without a named ruler as colonial, and nothing else", () => {
+		const colonial = leaders.filter((l) => l.leaning === leanings.COLONIAL);
+		expect(colonial).toHaveLength(26);
+		expect(
+			colonial.filter((l) => !l.rulerType?.endsWith("Colony")).map(describeLeader),
+		).toEqual([]);
+		expect(
+			leaders
+				.filter(
+					(l) =>
+						l.party === "Kingdom of Spain" && l.leaning !== leanings.COLONIAL,
+				)
+				.map(describeLeader),
+		).toEqual([]);
+	});
+
+	it("gives colonies and unrated leaders no leaning source", () => {
 		const bad = leaders.filter(
 			(l) =>
-				l.leaning === leanings.UNRATED &&
+				(l.leaning === leanings.UNRATED || l.leaning === leanings.COLONIAL) &&
 				(l.leaningSource !== "none" || l.leaningSourceUrl !== null),
 		);
 		expect(bad.map(describeLeader)).toEqual([]);
@@ -281,7 +299,9 @@ const first = Math.max(1789, parseSeedDate(l.tookOffice).getUTCFullYear());
 						leader,
 					);
 					const matches =
-						type === "foreignRule"
+						type === "colonial"
+							? /Colony$/.test(label) && l.leaning === leanings.COLONIAL
+							: type === "foreignRule"
 							? /(Colony|Occupation|Haitian Rule)$/.test(label)
 							: type && label.split(", ")[0] === governmentTypes[type].label;
 					if (!matches) problems.push(`${describeLeader(l)} ${year}: ${type} / ${label}`);

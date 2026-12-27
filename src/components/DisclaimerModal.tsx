@@ -134,18 +134,19 @@ export const DisclaimerModal = () => {
 								pattern. A single set of stripes means an autocracy where
 								opposition parties can compete in elections, and crossed stripes
 								(&#34;Closed Autocracy&#34;) mean there is only one party or no
-								elections at all. Dots mean foreign rule: a colony or an
-								occupied country. The data panel also says when a government was
-								a monarchy or &#34;Military-Backed&#34;, which means the
-								leader&#39;s power rested on armed force and includes civilians
-								who came to power through a coup or rebellion. LIED rates each
-								year as it stood on December 31, so leaders who left during a
-								year keep the rating from the year before. A military ruler
-								keeps it until an elected successor takes over. Puerto Rico uses
-								the United States&#39; ratings since it came under US rule.
-								Panama uses Colombia&#39;s ratings until it separated in 1903.
-								In 1821 and 1822 El Salvador, Honduras, Nicaragua and Costa Rica
-								use Guatemala&#39;s government type, and Uruguay uses
+								elections at all. Brown means a colony, which has no political
+								leaning. Dots mean foreign rule: an occupied country, or a
+								colony whose leader has a leaning. The data panel also says when
+								a government was a monarchy or &#34;Military-Backed&#34;, which
+								means the leader&#39;s power rested on armed force and includes
+								civilians who came to power through a coup or rebellion. LIED
+								rates each year as it stood on December 31, so leaders who left
+								during a year keep the rating from the year before. A military
+								ruler keeps it until an elected successor takes over. Puerto
+								Rico uses the United States&#39; ratings since it came under US
+								rule. Panama uses Colombia&#39;s ratings until it separated in
+								1903. In 1821 and 1822 El Salvador, Honduras, Nicaragua and
+								Costa Rica use Guatemala&#39;s government type, and Uruguay uses
 								Argentina&#39;s in 1814, because they were governed from there.
 								LIED skips a few early years, so there the government type is my
 								own reading of its criteria, and the link shows the page it
@@ -168,13 +169,13 @@ export const DisclaimerModal = () => {
 								powers of their own time, such as the Church, the crown, big
 								landowners or slavery, or mostly bring in new ones? Protecting
 								them counts as right, changing them counts as left, and a mix of
-								both counts as center. A few groups follow a rule instead.
-								Colonial and royal governments count as right, because the word
-								first meant supporters of the king. US officials who ran an
-								occupied country follow the president who sent them. Interim
-								leaders and juntas follow the government they served or were
-								tied to. Neutral caretakers count as center. These are my own
-								inferences, and the link shows the page each one rests on.
+								both counts as center. A few groups follow a rule instead. Royal
+								governors count as right, because the word first meant
+								supporters of the king. US officials who ran an occupied country
+								follow the president who sent them. Interim leaders and juntas
+								follow the government they served or were tied to. Neutral
+								caretakers count as center. These are my own inferences, and the
+								link shows the page each one rests on.
 							</Description>
 							<Description className="mb-2">
 								In short, please do not take this map as any sort of

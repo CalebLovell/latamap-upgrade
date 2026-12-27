@@ -139,7 +139,7 @@ export const regimes = {
 	FULL_DEMOCRACY: 7,
 } as const;
 
-/** The government types the map, the panel and the key all use. Each has its own look on the map (see RegimePatterns); a democracy is the only one without a pattern. */
+/** The government types the map, the panel and the key all use. Each has its own look on the map (see RegimePatterns); a democracy is the only one with neither a pattern nor its own color. */
 export const governmentTypes = {
 	democracy: { label: `Democracy`, pattern: null },
 	autocracy: { label: `Autocracy`, pattern: `government-autocracy` },
@@ -147,6 +147,9 @@ export const governmentTypes = {
 		label: `Closed Autocracy`,
 		pattern: `government-closed-autocracy`,
 	},
+	/** A colony with no ruler of its own to rate. Shown by color instead of a pattern. */
+	colonial: { label: `Colonial`, pattern: null },
+	/** An occupied country, or a colony whose leader has a leaning. */
 	foreignRule: { label: `Foreign Rule`, pattern: `government-foreign-rule` },
 } as const;
 
@@ -166,6 +169,9 @@ export const regimeTypes: Record<number, GovernmentType> = {
 
 /** Fill for countries with no leader data at the selected date, and for unrated leaders. */
 export const noDataColor = `rgb(229,231,235)`;
+
+/** Fill for colonies. Picked to stay apart from every leaning color and gray, also for color-blind people. */
+export const colonialColor = `rgb(170,130,90)`;
 
 /** Who held power during a leader's term, coded from V-Dem by research/scripts/easy_gains.py. LIED only measures elections, so military and monarchy are shown next to it; the rest are foreign rule and replace it. */
 export const rulerTypes = {
@@ -279,8 +285,11 @@ export const getGovernment = (
 	leader: LeaderReturn | undefined,
 ) => {
 	const ruler = getRulerLabel(leader);
-	if (ruler && foreignRulerTypes.has(leader?.rulerType ?? ``))
-		return { type: `foreignRule` as const, label: ruler, regime: undefined };
+	if (ruler && foreignRulerTypes.has(leader?.rulerType ?? ``)) {
+		const type: GovernmentType =
+			leader?.leaning === leanings.COLONIAL ? `colonial` : `foreignRule`;
+		return { type, label: ruler, regime: undefined };
+	}
 	const regime = getRegimeByDate(periods, country, date, leader);
 	const type = regime && regimeTypes[regime.regime];
 	const label =
@@ -298,6 +307,8 @@ export const leanings = {
 	CENTER_RIGHT: 5,
 	RIGHT: 6,
 	FAR_RIGHT: 7,
+	/** A whole colonial government, such as a viceroyalty: no leaning, and its own color. */
+	COLONIAL: 8,
 	/** No dataset rates this leader as left, center or right. */
 	UNRATED: 10,
 } as const;
@@ -311,6 +322,7 @@ export const leaningLabels = {
 	5: `Center Right`,
 	6: `Right`,
 	7: `Far Right`,
+	8: `Colonial`,
 	10: `Not Rated`,
 };
 
@@ -326,6 +338,7 @@ export const getLeaningColors = (mapColorType: MapKeyColorScheme) => {
 		5: `rgb(147,184,200)`,
 		6: `rgb(28,133,196)`,
 		7: `rgb(0,96,147)`,
+		8: colonialColor,
 		10: noDataColor,
 	};
 	const usaColors = {
@@ -337,6 +350,7 @@ export const getLeaningColors = (mapColorType: MapKeyColorScheme) => {
 		3: `rgb(147,184,200)`,
 		2: `rgb(28,133,196)`,
 		1: `rgb(0,96,147)`,
+		8: colonialColor,
 		10: noDataColor,
 	};
 	return mapColorType === `default` ? globalColors : usaColors;

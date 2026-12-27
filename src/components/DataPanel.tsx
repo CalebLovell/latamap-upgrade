@@ -21,6 +21,7 @@ import {
 	getRulerSource,
 	getSource,
 	leaningLabels,
+	leanings,
 } from "~/data/types";
 import { formatDateParam, parseDateParam } from "~/routes/index";
 import { toCalendarDate, toDateKey } from "~/utils/date";
@@ -179,18 +180,20 @@ export const DataPanel = () => {
 								<Row icon={UserGroupIcon} label="Political Party">
 									{party}
 								</Row>
-								<Row
-									icon={ScaleIcon}
-									label="Political Leaning"
-									source={
-										<SourceLink
-											source={leader.leaningSource}
-											url={leader.leaningSourceUrl}
-										/>
-									}
-								>
-									{leaning}
-								</Row>
+								{leader.leaning === leanings.COLONIAL ? null : (
+									<Row
+										icon={ScaleIcon}
+										label="Political Leaning"
+										source={
+											<SourceLink
+												source={leader.leaningSource}
+												url={leader.leaningSourceUrl}
+											/>
+										}
+									>
+										{leaning}
+									</Row>
+								)}
 								<Row
 									icon={BuildingLibraryIcon}
 									label="Regime Type"

@@ -55,6 +55,21 @@ describe("Key", () => {
 		expect(screen.getByText("Foreign Rule")).toBeInTheDocument();
 	});
 
+	it("lists 'Colonial' only when a colony is on the map", () => {
+		const { unmount } = render(<Key />);
+		expect(screen.queryByText("Colonial")).toBeNull();
+		unmount();
+		mockLeaders = [
+			createMockLeader({
+				rulerType: "spanishColony",
+				leaning: leanings.COLONIAL,
+			}),
+		];
+		render(<Key />);
+		expect(screen.getByText("Colonial")).toBeInTheDocument();
+		expect(screen.queryByText("Foreign Rule")).toBeNull();
+	});
+
 	it("lists 'None' only when a leader on the map has it", () => {
 		const { unmount } = render(<Key />);
 		expect(screen.queryByText("None")).toBeNull();
