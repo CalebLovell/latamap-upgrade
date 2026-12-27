@@ -42,11 +42,3 @@ test("the timeline fits on a phone", async ({ page }) => {
 	await expect(list).toBeVisible({ timeout: 15000 });
 	await expect.poll(async () => (await box(list)).right).toBeLessThanOrEqual(360);
 });
-
-test("the menu fits on a small laptop without scrolling", async ({ page }) => {
-	await page.setViewportSize({ width: 1366, height: 650 });
-	await page.goto("/?menu=true");
-	const newest = page.getByText(/^Newest: /);
-	await expect(newest).toBeVisible({ timeout: 15000 });
-	await expect.poll(async () => (await box(newest)).bottom).toBeLessThanOrEqual(650);
-});

@@ -1,5 +1,4 @@
 import { getRouteApi } from "@tanstack/react-router";
-import clsx from "clsx";
 import { type ReactNode, useRef } from "react";
 import Draggable from "react-draggable";
 import { RegimePatterns } from "~/components/RegimePatterns";
@@ -9,7 +8,6 @@ import {
 	governmentTypes,
 	leaningLabels,
 	leanings,
-	noDataColor,
 } from "~/data/types";
 
 const route = getRouteApi("/");
@@ -38,43 +36,17 @@ const KeyHeading = ({ children }: { children: ReactNode }) => (
 	</p>
 );
 
-const KeyRow = ({
-	swatch,
-	label,
-	gapAbove = false,
-}: {
-	swatch: ReactNode;
-	label: string;
-	gapAbove?: boolean;
-}) => (
-	<div className={clsx(`flex items-center`, gapAbove ? `mt-3` : `mt-1`)}>
+const KeyRow = ({ swatch, label }: { swatch: ReactNode; label: string }) => (
+	<div className="mt-1 flex items-center">
 		{swatch}
 		<p className="text-xs font-semibold text-black sm:text-sm">{label}</p>
 	</div>
 );
 
-const ColorRow = ({
-	color,
-	label,
-	gapAbove,
-}: {
-	color: string;
-	label: string;
-	gapAbove: boolean;
-}) => (
+const ColorRow = ({ color, label }: { color: string; label: string }) => (
 	<KeyRow
 		label={label}
-		gapAbove={gapAbove}
-		swatch={
-			<div
-				className={clsx(
-					swatchClass,
-					// Without an edge, this gray fades into the background.
-					color === noDataColor && `ring-1 ring-gray-500 ring-inset`,
-				)}
-				style={{ backgroundColor: color }}
-			/>
-		}
+		swatch={<div className={swatchClass} style={{ backgroundColor: color }} />}
 	/>
 );
 
@@ -103,8 +75,6 @@ export const Key = () => {
 						key={leaning}
 						color={colors[leaning]}
 						label={leaningLabels[leaning]}
-						// Colonial and No Data aren't leanings, so they stand apart.
-						gapAbove={leaning === leanings.COLONIAL}
 					/>
 				))}
 				<KeyHeading>Government Type</KeyHeading>
