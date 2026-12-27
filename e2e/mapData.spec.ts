@@ -3,7 +3,8 @@ import { expect, test } from "@playwright/test";
 // Reads the seeded database through the running site, so it also checks the seed script and the server.
 const cases = [
 	{ country: "Panama", date: "1812-01-01", leader: "Viceroyalty of New Granada", leaning: "Colonial", government: "Spanish Colony" },
-	{ country: "Haiti", date: "1815-01-01", leader: "Henry I", leaning: "Right", government: "Closed Autocracy, Monarchy" },
+	{ country: "Haiti", date: "1815-01-01", leader: "Alexandre Pétion", leaning: "Left", government: "Closed Autocracy" },
+	{ country: "Mexico", date: "1866-01-01", leader: "Maximilian I", leaning: "Center", government: "Closed Autocracy, Monarchy" },
 	{ country: "Venezuela", date: "1816-01-01", leader: "Captaincy General of Venezuela", leaning: "Colonial", government: "Spanish Colony" },
 	{ country: "Cuba", date: "1906-10-01", leader: "William H. Taft", leaning: "Center", government: "US Occupation" },
 	{ country: "Brazil", date: "2000-01-01", leader: "Fernando Henrique Cardoso", leaning: "Left", government: "Democracy" },

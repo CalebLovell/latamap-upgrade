@@ -226,7 +226,18 @@ export const uruguay: LeaderSeed[] = [
 		leaningSource: `wikipedia`,
 		leaningSourceUrl: `https://en.wikipedia.org/wiki/Uruguayan_Civil_War`,
 		tookOffice: `1 March 1839`,
-		leftOffice: `1 March 1843`,
+		leftOffice: `16 February 1843`,
+	},
+	{
+		id: 25080,
+		countryId,
+		name: `Manuel Oribe`,
+		party: `National Party / White Party`,
+		leaning: leanings.RIGHT,
+		leaningSource: `wikipedia`,
+		leaningSourceUrl: `https://en.wikipedia.org/wiki/Uruguayan_Civil_War`,
+		tookOffice: `16 February 1843`,
+		leftOffice: `8 October 1851`,
 	},
 	{
 		id: 25020,
@@ -236,7 +247,7 @@ export const uruguay: LeaderSeed[] = [
 		leaning: leanings.LEFT,
 		leaningSource: `wikipedia`,
 		leaningSourceUrl: `https://en.wikipedia.org/wiki/Uruguayan_Civil_War`,
-		tookOffice: `1 March 1843`,
+		tookOffice: `8 October 1851`,
 		leftOffice: `15 February 1852`,
 	},
 	{

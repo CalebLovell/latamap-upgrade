@@ -65,7 +65,7 @@ export const countries: Country[] = [
 ];
 
 /** Ids of leaders that used to be seeded. The seed script deletes them; never reuse one. */
-export const removedLeaderIds = [20001, 20002];
+export const removedLeaderIds = [15006, 20001, 20002];
 
 export const leaders = [
 	...usa,

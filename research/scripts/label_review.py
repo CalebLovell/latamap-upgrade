@@ -41,7 +41,18 @@ CHANGES = {
     6018: ({"rulerType": "spanishColony"}, "V-Dem: The Reconquista, 1814-1817. Spain governed Chile again"),
     6019: ({"rulerType": "spanishColony"}, "V-Dem: The Reconquista, 1814-1817. Spain governed Chile again"),
     25005: ({"rulerType": "foreignOccupation"}, "Governed Uruguay for Portugal, then Brazil. V-Dem starts in 1825, so this links to Wikipedia"),
-    15006: ({"rulerType": "monarchy"}, "King of Haiti, 1811-1820. V-Dem follows the southern republic, so this links to Wikipedia"),
+    15005: ({"leftOffice": "10 March 1807"}, "Elected president after Dessalines, then left to rule only the north. V-Dem follows the southern republic from 1807"),
+    15083: ({"name": "Alexandre Pétion", "party": "Independent", **rating("LEFT", EN + "Alexandre_P%C3%A9tion"),
+             "tookOffice": "10 March 1807", "leftOffice": "29 March 1818"},
+            "The owner's decision: follow V-Dem, which lists him as head of state in 1807-1817. "
+            "Changed the order of his time: \"seized commercial plantations from the rich gentry\" and gave the land to his supporters and the peasantry"),
+    15007: ({"tookOffice": "29 March 1818"}, "V-Dem: head of state from 1818. He succeeded Pétion in the south and took the north in 1820"),
+    25019: ({"leftOffice": "16 February 1843"}, "The owner's decision: show whoever had more power. See Oribe"),
+    25080: ({"name": "Manuel Oribe", "party": "National Party / White Party", **rating("RIGHT", EN + "Uruguayan_Civil_War"),
+             "tookOffice": "16 February 1843", "leftOffice": "8 October 1851"},
+            "The owner's decision. He besieged Montevideo and governed the rest of the country (es.wikipedia.org/wiki/Gobierno_del_Cerrito). "
+            "V-Dem lists Suárez, who held only the city. Rated like his first term"),
+    25020: ({"tookOffice": "8 October 1851"}, "His government held only Montevideo until the peace of 8 October 1851"),
     15041: ({"rulerType": "usOccupation", "leftOffice": "15 August 1934"}, "V-Dem: US occupation of Haiti until 15 August 1934"),
     15082: ({"name": "Sténio Vincent", "party": "Independent", **rating("RIGHT", EN + "St%C3%A9nio_Vincent"),
              "tookOffice": "15 August 1934", "leftOffice": "15 May 1941"}, "The rest of his term, after the occupation"),
@@ -83,9 +94,13 @@ CHANGES = {
     27021: ({"party": CONSERVATIVE, **rating("RIGHT", ES + "Manuel_Felipe_de_Tovar")}, "His own page: member of the Conservative Party"),
 }
 # new id: the entry it follows
-ADDED = {27074: 27003, 27075: 27074, 15082: 15041, 4045: 4000, 18090: 18054, 18091: 18090}
-# Not separate governments of Panama. prisma/seed.ts deletes them from the database.
-REMOVED = {20001: "Panama was not part of this republic", 20002: "Merged into the colonial entry, which now runs to 1821"}
+ADDED = {27074: 27003, 27075: 27074, 15082: 15041, 4045: 4000, 18090: 18054, 18091: 18090, 15083: 15005, 25080: 25019}
+# prisma/seed.ts deletes these from the database.
+REMOVED = {
+    20001: "Panama was not part of this republic",
+    20002: "Merged into the colonial entry, which now runs to 1821",
+    15006: "Henry I, king of the north only. The owner's decision: follow V-Dem, which lists the southern republic's presidents",
+}
 
 FIELDS = ["name", "party", "leaning", "leaningSource", "leaningSourceUrl", "rulerType", "tookOffice", "leftOffice"]
 ENTRY = r"\t\{\n\t\tid: %d,\n.*?\n\t\},\n"

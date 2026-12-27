@@ -230,16 +230,10 @@ export const rulerSourcePages: Record<
 	},
 };
 
-/** The same for one party's leaders. V-Dem follows the southern republic while Haiti was split, not the northern kingdom. */
-const rulerSourcePagesByParty: Record<string, string> = {
-	"Kingdom of Haiti": `https://en.wikipedia.org/wiki/Kingdom_of_Haiti`,
-};
-
 /** Where the leader's ruler type comes from: V-Dem, unless a page is listed above. */
 export const getRulerSource = (leader: LeaderReturn | undefined) => {
 	if (!leader || !getRulerLabel(leader)) return undefined;
 	const url =
-		rulerSourcePagesByParty[leader.party] ??
 		rulerSourcePages[leader.Country.name]?.[leader.rulerType as RulerType];
 	return url ? { source: `latamap`, url } : { source: `vdem`, url: null };
 };

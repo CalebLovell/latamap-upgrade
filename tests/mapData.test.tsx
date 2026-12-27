@@ -103,7 +103,7 @@ describe("the data is all there", () => {
 		["Peru", 88],
 		["Puerto Rico", 24],
 		["United States of America", 48],
-		["Uruguay", 80],
+		["Uruguay", 81],
 		["Venezuela", 76],
 	])("has at least all known leaders of %s", (country, count) => {
 		expect(leaders.filter((l) => l.Country.name === country).length).toBeGreaterThanOrEqual(count);
@@ -175,7 +175,6 @@ describe("who governed", () => {
 		["Brazil", "1825-01-01", "Center", "Autocracy, Monarchy"],
 		["Brazil", "1860-01-01", "Center", "Autocracy, Monarchy"],
 		["Haiti", "1805-01-01", "Left", `${closed}, Monarchy`],
-		["Haiti", "1815-01-01", "Right", `${closed}, Monarchy`],
 		["Haiti", "1855-01-01", "Right", `${closed}, Monarchy`],
 		// Ruled by another country
 		["Uruguay", "1820-01-01", "Right", "Foreign Occupation"],
@@ -204,16 +203,26 @@ describe("who governed", () => {
 	});
 
 	it.each([
-		["1864-01-01", "Benito Juárez"],
-		["1866-01-01", "Maximilian I"],
-		["1868-01-01", "Benito Juárez"],
-	])("Mexico on %s is led by %s", (date, name) => {
-		expect(shownOn("Mexico", date).leader?.name).toBe(name);
+		["Mexico", "1864-01-01", "Benito Juárez", "Center", closed],
+		["Mexico", "1866-01-01", "Maximilian I", "Center", `${closed}, Monarchy`],
+		["Mexico", "1868-01-01", "Benito Juárez", "Center", "Autocracy"],
+		["Uruguay", "1843-02-15", "Fructuoso Rivera", "Left", "Autocracy"],
+		["Uruguay", "1843-02-17", "Manuel Oribe", "Right", "Autocracy"],
+		["Uruguay", "1851-10-07", "Manuel Oribe", "Right", closed],
+		["Uruguay", "1851-10-09", "Joaquín Suárez", "Left", closed],
+		["Haiti", "1807-03-09", "Henri Christophe", "Right", closed],
+		["Haiti", "1807-03-11", "Alexandre Pétion", "Left", closed],
+		["Haiti", "1815-01-01", "Alexandre Pétion", "Left", closed],
+		["Haiti", "1819-01-01", "Jean-Pierre Boyer", "Center", `${closed}, Military-Backed`],
+		["Haiti", "1830-01-01", "Jean-Pierre Boyer", "Center", `${closed}, Military-Backed`],
+	])("shows who held power when a country was split: %s on %s is %s", (country, date, name, leaning, government) => {
+		const shown = shownOn(country, date);
+		expect([shown.leader?.name, shown.leaning, shown.government.label]).toEqual([name, leaning, government]);
 	});
 
 	it("marks every king and emperor as a monarchy, and nobody else", () => {
 		const isMonarchy = (l: (typeof leaders)[number]) =>
-			/^((First|Second) (Mexican Empire|Empire of Haiti)|Empire of Brazil|Kingdom of (Brazil|Haiti))$/.test(l.party);
+			/^((First|Second) (Mexican Empire|Empire of Haiti)|Empire of Brazil|Kingdom of Brazil)$/.test(l.party);
 		const bad = leaders.filter((l) => isMonarchy(l) !== (l.rulerType === "monarchy"));
 		expect(bad.map(describeLeader)).toEqual([]);
 	});
