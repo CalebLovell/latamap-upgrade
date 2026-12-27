@@ -131,7 +131,6 @@ describe("getLeaningColors", () => {
 
 describe("constants", () => {
 	it("leanings has expected keys", () => {
-		expect(leanings.NONE).toBe(0);
 		expect(leanings.FAR_LEFT).toBe(1);
 		expect(leanings.FAR_RIGHT).toBe(7);
 		expect(leanings.UNRATED).toBe(10);

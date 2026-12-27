@@ -49,7 +49,6 @@ describe("seed data", () => {
 
 	it("only uses the three-category leanings (plus non-ideological ones)", () => {
 		const allowed = new Set<number>([
-			leanings.NONE,
 			leanings.LEFT,
 			leanings.CENTRIST,
 			leanings.RIGHT,

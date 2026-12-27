@@ -296,7 +296,6 @@ export const getGovernment = (
 };
 
 export const leanings = {
-	NONE: 0,
 	FAR_LEFT: 1,
 	LEFT: 2,
 	CENTER_LEFT: 3,
@@ -311,7 +310,6 @@ export const leanings = {
 } as const;
 
 export const leaningLabels = {
-	0: `None`,
 	1: `Far Left`,
 	2: `Left`,
 	3: `Center Left`,
@@ -327,7 +325,6 @@ export type MapKeyColorScheme = `default` | `inverted`;
 
 export const getLeaningColors = (mapColorType: MapKeyColorScheme) => {
 	const globalColors = {
-		0: `rgb(100,100,100)`,
 		1: `rgb(157,0,0)`,
 		2: `rgb(215,17,27)`,
 		3: `rgb(223,139,139)`,
@@ -339,7 +336,6 @@ export const getLeaningColors = (mapColorType: MapKeyColorScheme) => {
 		10: noDataColor,
 	};
 	const usaColors = {
-		0: `rgb(100,100,100)`,
 		7: `rgb(157,0,0)`,
 		6: `rgb(215,17,27)`,
 		5: `rgb(223,139,139)`,

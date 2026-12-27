@@ -4,31 +4,29 @@ import Draggable from "react-draggable";
 import { RegimePatterns } from "~/components/RegimePatterns";
 import {
 	type GovernmentType,
-	getGovernment,
-	getLeadersByDate,
 	getLeaningColors,
 	governmentTypes,
 	leaningLabels,
 	leanings,
-	noDataColor,
 } from "~/data/types";
-import { parseDateParam } from "~/utils/date";
 
 const route = getRouteApi("/");
 
-/** Government types always in the legend. "Foreign Rule" is listed only on dates when the map shows it. */
-export const keyGovernments: GovernmentType[] = [
-	`democracy`,
-	`autocracy`,
-	`closedAutocracy`,
-];
-
-/** Leanings always in the legend. "Colonial" and "None" are listed only on dates when the map shows them. */
+/** The legend is the same on every date, so it lists every color and pattern the map can show. */
 export const keyLeanings = [
 	leanings.LEFT,
 	leanings.CENTRIST,
 	leanings.RIGHT,
+	leanings.COLONIAL,
+	leanings.UNRATED,
 ] as const;
+
+export const keyGovernments: GovernmentType[] = [
+	`democracy`,
+	`autocracy`,
+	`closedAutocracy`,
+	`foreignRule`,
+];
 
 const swatchClass = `mr-2 h-5 w-3 flex-none transition duration-500 ease-in-out sm:h-8`;
 
@@ -54,24 +52,11 @@ const ColorRow = ({ color, label }: { color: string; label: string }) => (
 
 export const Key = () => {
 	const nodeRef = useRef<HTMLDivElement>(null);
-	const { key, scheme, date } = route.useSearch();
-	const { leaders, regimePeriods } = route.useLoaderData();
+	const { key, scheme } = route.useSearch();
 
 	if (!key) return null;
 
 	const colors = getLeaningColors(scheme);
-	const day = parseDateParam(date);
-	const inOffice = getLeadersByDate(leaders, day);
-	const showNone = inOffice.some((x) => x.leaning === leanings.NONE);
-	const showColonial = inOffice.some((x) => x.leaning === leanings.COLONIAL);
-	const showForeignRule = inOffice.some(
-		(x) =>
-			getGovernment(regimePeriods, x.Country.name, day, x).type ===
-			`foreignRule`,
-	);
-	const governments = showForeignRule
-		? [...keyGovernments, `foreignRule` as const]
-		: keyGovernments;
 
 	return (
 		<Draggable
@@ -92,24 +77,11 @@ export const Key = () => {
 						label={leaningLabels[leaning]}
 					/>
 				))}
-				{showColonial ? (
-					<ColorRow
-						color={colors[leanings.COLONIAL]}
-						label={leaningLabels[leanings.COLONIAL]}
-					/>
-				) : null}
-				{showNone ? (
-					<ColorRow
-						color={colors[leanings.NONE]}
-						label={leaningLabels[leanings.NONE]}
-					/>
-				) : null}
-				<ColorRow color={noDataColor} label="No Data" />
 				<KeyHeading>Government</KeyHeading>
 				<svg className="absolute h-0 w-0" aria-hidden="true">
 					<RegimePatterns idSuffix="-key" />
 				</svg>
-				{governments.map((type) => {
+				{keyGovernments.map((type) => {
 					const { label, pattern } = governmentTypes[type];
 					return (
 						<KeyRow

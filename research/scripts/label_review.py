@@ -93,6 +93,9 @@ CHANGES = {
     27022: ({"party": CONSERVATIVE, **rating("RIGHT", EN + "Pedro_Gual_Escand%C3%B3n")}, "His own page: Conservative Centralist party"),
     27021: ({"party": CONSERVATIVE, **rating("RIGHT", ES + "Manuel_Felipe_de_Tovar")}, "His own page: member of the Conservative Party"),
 }
+# Nobody governed, so there is nobody to rate. These were the only entries with a leaning of their own, "None".
+for leader in [1025, 10009, 25999]:
+    CHANGES[leader] = ({"leaning": "UNRATED", "leaningSource": "none", "leaningSourceUrl": None}, "No leader to rate, so No Data like other unrated entries")
 # The party line held the office ("Supreme Director", "President of the Superior Governing Junta"), not a party.
 OFFICE_AS_PARTY = [*range(1001, 1024), *range(6001, 6018), *range(6020, 6023), *range(21002, 21010), 22038]
 for leader in OFFICE_AS_PARTY:
@@ -127,7 +130,7 @@ def literal(field: str, value: str | None) -> str:
 def apply(entry: str, fields: dict) -> str:
     for field, value in fields.items():
         line = f"{field}: {literal(field, value)},"
-        entry, count = re.subn(rf"\b{field}:\s*(?:`[^`]*`|null|leanings\.\w+),", lambda _: line, entry)
+        entry, count = re.subn(rf"\b{field}:\s*(?:`[^`]*`|null|source|leanings\.\w+),", lambda _: line, entry)
         if not count:
             assert field == "rulerType", field
             entry = re.sub(r"(\t+)(tookOffice:)", lambda m: f"{m[1]}{line}\n{m[1]}{m[2]}", entry)

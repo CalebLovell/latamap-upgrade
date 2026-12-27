@@ -7,22 +7,18 @@ let searchValue: {
 	scheme: "default" | "inverted";
 	date: string;
 } = { key: true, scheme: "default", date };
-let mockLeaders: LeaderReturn[] = [];
 
 vi.mock("@tanstack/react-router", () => ({
 	getRouteApi: () => ({
 		useSearch: () => searchValue,
-		useLoaderData: () => ({ leaders: mockLeaders, regimePeriods: [] }),
 	}),
 }));
 
-import { Key, keyLeanings } from "~/components/Key";
-import { type LeaderReturn, leaningLabels, leanings } from "~/data/types";
-import { createMockLeader } from "./factories";
+import { Key } from "~/components/Key";
+import { leaningLabels, leanings } from "~/data/types";
 
 afterEach(() => {
 	cleanup();
-	mockLeaders = [];
 	searchValue = { key: true, scheme: "default", date };
 });
 
@@ -33,58 +29,37 @@ describe("Key", () => {
 		expect(container).toBeEmptyDOMElement();
 	});
 
-	it("renders left, center and right", () => {
-		render(<Key />);
-		const labels = keyLeanings.map((l) => screen.getByText(leaningLabels[l]));
-		expect(labels).toHaveLength(3);
-		expect(screen.queryByText(leaningLabels[leanings.FAR_LEFT])).toBeNull();
-	});
-
 	it("separates leaning colors from government patterns", () => {
 		render(<Key />);
 		expect(screen.getByText("Leaning")).toBeInTheDocument();
 		expect(screen.getByText("Government")).toBeInTheDocument();
 	});
 
-	it("lists 'Foreign Rule' only when a country on the map is under it", () => {
-		const { unmount } = render(<Key />);
-		expect(screen.queryByText("Foreign Rule")).toBeNull();
-		unmount();
-		mockLeaders = [createMockLeader({ rulerType: "spanishColony" })];
-		render(<Key />);
-		expect(screen.getByText("Foreign Rule")).toBeInTheDocument();
-	});
-
-	it("lists 'Colonial' only when a colony is on the map", () => {
-		const { unmount } = render(<Key />);
-		expect(screen.queryByText("Colonial")).toBeNull();
-		unmount();
-		mockLeaders = [
-			createMockLeader({
-				rulerType: "spanishColony",
-				leaning: leanings.COLONIAL,
-			}),
-		];
-		render(<Key />);
-		const colonial = screen.getByText("Colonial");
-		const following = Node.DOCUMENT_POSITION_FOLLOWING;
-		expect(
-			screen.getByText("Leaning").compareDocumentPosition(colonial) & following,
-		).toBeTruthy();
-		expect(
-			colonial.compareDocumentPosition(screen.getByText("Government")) &
-				following,
-		).toBeTruthy();
-		expect(screen.getByText("Foreign Rule")).toBeInTheDocument();
-	});
-
-	it("lists 'None' only when a leader on the map has it", () => {
-		const { unmount } = render(<Key />);
-		expect(screen.queryByText("None")).toBeNull();
-		unmount();
-		mockLeaders = [createMockLeader({ leaning: leanings.NONE })];
-		render(<Key />);
-		expect(screen.getByText("None")).toBeInTheDocument();
+	it("lists every option, in the same order, on every date", () => {
+		const rows = () => {
+			const { container, unmount } = render(<Key />);
+			const text = [...container.querySelectorAll("p")].map(
+				(p) => p.textContent,
+			);
+			unmount();
+			return text;
+		};
+		for (const day of ["1800-01-01", "1900-01-01", "2002-01-01"]) {
+			searchValue = { key: true, scheme: "default", date: day };
+			expect(rows()).toEqual([
+				"Leaning",
+				"Left",
+				"Center",
+				"Right",
+				"Colonial",
+				"No Data",
+				"Government",
+				"Democracy",
+				"Autocracy",
+				"Closed Autocracy",
+				"Foreign Rule",
+			]);
+		}
 	});
 
 	it("renders every government type, with democracies unpatterned", () => {
