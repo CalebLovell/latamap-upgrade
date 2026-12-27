@@ -54,7 +54,8 @@ describe("DataPanel", () => {
 			}),
 		];
 		render(<DataPanel />);
-		expect(screen.getByText("Not Rated")).toBeInTheDocument();
+		const leaning = screen.getByText("Political Leaning").closest("dt");
+		expect(leaning?.nextElementSibling).toHaveTextContent("No Data");
 		expect(screen.queryByText("No published rating")).not.toBeInTheDocument();
 		expect(sourceLink()).toBeNull();
 	});

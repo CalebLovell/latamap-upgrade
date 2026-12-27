@@ -64,6 +64,9 @@ export const countries: Country[] = [
 	{ id: 28, name: `Trinidad and Tobago`, createdAt },
 ];
 
+/** Ids of leaders that used to be seeded. The seed script deletes them; never reuse one. */
+export const removedLeaderIds = [20001, 20002];
+
 export const leaders = [
 	...usa,
 	...mexico,

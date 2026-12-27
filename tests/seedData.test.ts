@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { countryNames } from "~/data/map";
 import { getGovernment, governmentTypes, type LeaderSeed, leanings, regimes, rulerTypes, sources } from "~/data/types";
-import { countries, leaders, parseSeedDate } from "../prisma/seed/leaders";
+import { countries, leaders, parseSeedDate, removedLeaderIds } from "../prisma/seed/leaders";
 import { regimePeriods } from "../prisma/seed/regimes";
 
 const describeLeader = (l: LeaderSeed) => `${l.id} ${l.name}`;
@@ -15,6 +15,11 @@ describe("seed data", () => {
 			return dup;
 		});
 		expect(duplicates.map(describeLeader)).toEqual([]);
+	});
+
+	it("never reuses the id of a removed leader, because the seed script deletes those", () => {
+		const removed = new Set(removedLeaderIds);
+		expect(leaders.filter((l) => removed.has(l.id)).map(describeLeader)).toEqual([]);
 	});
 
 	it("only uses dates the seed can parse", () => {
@@ -69,7 +74,7 @@ describe("seed data", () => {
 
 	it("marks every colony without a named ruler as colonial, and nothing else", () => {
 		const colonial = leaders.filter((l) => l.leaning === leanings.COLONIAL);
-		expect(colonial).toHaveLength(26);
+		expect(colonial).toHaveLength(27);
 		expect(
 			colonial.filter((l) => !l.rulerType?.endsWith("Colony")).map(describeLeader),
 		).toEqual([]);

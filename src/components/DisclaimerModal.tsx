@@ -128,7 +128,7 @@ export const DisclaimerModal = () => {
 								dataset has a rating, I use the political position on the
 								Wikipedia page of the leader or their party, or a published
 								report or biography. If those give none either, the leader is
-								marked &#34;Not Rated&#34; and shown in gray.
+								marked &#34;No Data&#34; and shown in gray.
 							</Description>
 							<Description className="mb-2">
 								Patterns show the type of government. Democracies have no

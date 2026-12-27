@@ -539,7 +539,7 @@ export const usa: LeaderSeed[] = [
 const spanishRule: LeaderSeed = {
 	id: 26047,
 	countryId: 23,
-	name: `Captain General of Puerto Rico`,
+	name: `Captaincy General of Puerto Rico`,
 	party: `Kingdom of Spain`,
 	leaning: leanings.COLONIAL,
 	leaningSource: `none`,

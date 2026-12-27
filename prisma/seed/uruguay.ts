@@ -70,6 +70,7 @@ export const uruguay: LeaderSeed[] = [
 		leaning: leanings.RIGHT,
 		leaningSource: `wikipedia`,
 		leaningSourceUrl: `https://en.wikipedia.org/wiki/Left%E2%80%93right_political_spectrum`,
+		rulerType: `foreignOccupation`,
 		tookOffice: `20 January 1817`,
 		leftOffice: `19 September 1825`,
 	},

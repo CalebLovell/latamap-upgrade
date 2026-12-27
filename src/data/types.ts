@@ -203,7 +203,7 @@ const guatemalaColony = `https://en.wikipedia.org/wiki/Captaincy_General_of_Guat
 const mexicanRule = `https://en.wikipedia.org/wiki/Central_America_under_Mexican_rule`;
 const rioDeLaPlata = `https://en.wikipedia.org/wiki/Viceroyalty_of_the_R%C3%ADo_de_la_Plata`;
 
-/** Wikipedia pages behind ruler types V-Dem does not back: it does not cover these countries at the time, only the larger territory they belonged to. */
+/** Wikipedia pages behind ruler types V-Dem does not back: it does not cover these countries at the time, or only the larger territory they belonged to. */
 export const rulerSourcePages: Record<
 	string,
 	Partial<Record<RulerType, string>>
@@ -217,17 +217,29 @@ export const rulerSourcePages: Record<
 	Guatemala: { monarchy: mexicanRule },
 	Honduras: { spanishColony: guatemalaColony, monarchy: mexicanRule },
 	Nicaragua: { spanishColony: guatemalaColony, monarchy: mexicanRule },
+	Panama: {
+		spanishColony: `https://en.wikipedia.org/wiki/Independence_of_Panama_from_Spain`,
+	},
 	Paraguay: { spanishColony: rioDeLaPlata },
 	"Puerto Rico": {
 		spanishColony: `https://en.wikipedia.org/wiki/Captaincy_General_of_Puerto_Rico`,
 	},
-	Uruguay: { spanishColony: rioDeLaPlata },
+	Uruguay: {
+		spanishColony: rioDeLaPlata,
+		foreignOccupation: `https://en.wikipedia.org/wiki/Portuguese_conquest_of_the_Banda_Oriental`,
+	},
+};
+
+/** The same for one party's leaders. V-Dem follows the southern republic while Haiti was split, not the northern kingdom. */
+const rulerSourcePagesByParty: Record<string, string> = {
+	"Kingdom of Haiti": `https://en.wikipedia.org/wiki/Kingdom_of_Haiti`,
 };
 
 /** Where the leader's ruler type comes from: V-Dem, unless a page is listed above. */
 export const getRulerSource = (leader: LeaderReturn | undefined) => {
 	if (!leader || !getRulerLabel(leader)) return undefined;
 	const url =
+		rulerSourcePagesByParty[leader.party] ??
 		rulerSourcePages[leader.Country.name]?.[leader.rulerType as RulerType];
 	return url ? { source: `latamap`, url } : { source: `vdem`, url: null };
 };
@@ -317,7 +329,7 @@ export const leaningLabels = {
 	6: `Right`,
 	7: `Far Right`,
 	8: `Colonial`,
-	10: `Not Rated`,
+	10: `No Data`,
 };
 
 export type MapKeyColorScheme = `default` | `inverted`;
