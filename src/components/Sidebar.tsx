@@ -5,6 +5,7 @@ import {
 	TransitionChild,
 } from "@headlessui/react";
 import {
+	ArrowPathIcon,
 	BookOpenIcon,
 	CalendarIcon,
 	ChatBubbleLeftEllipsisIcon,
@@ -12,12 +13,12 @@ import {
 	KeyIcon,
 	SwatchIcon,
 	TableCellsIcon,
+	UserCircleIcon,
 	XMarkIcon,
 } from "@heroicons/react/24/solid";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { format } from "date-fns";
 import * as React from "react";
-import { toCalendarDate } from "~/utils/date";
 
 const route = getRouteApi("/");
 
@@ -52,7 +53,7 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 							}),
 						});
 					},
-					icon: <CalendarIcon className="h-6 w-6 text-blue-900" />,
+					icon: <CalendarIcon className="h-5 w-5 text-blue-900" />,
 				},
 				{
 					title: `Invert Color Scheme`,
@@ -64,7 +65,7 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 								scheme: prev.scheme === `inverted` ? `default` : `inverted`,
 							}),
 						}),
-					icon: <SwatchIcon className="h-6 w-6 text-blue-900" />,
+					icon: <SwatchIcon className="h-5 w-5 text-blue-900" />,
 				},
 				{
 					title: `Toggle Map Key`,
@@ -73,7 +74,7 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 							from: "/",
 							search: (prev) => ({ ...prev, key: !prev.key }),
 						}),
-					icon: <KeyIcon className="h-6 w-6 text-blue-900" />,
+					icon: <KeyIcon className="h-5 w-5 text-blue-900" />,
 				},
 				{
 					title: `Toggle Data Panel`,
@@ -82,25 +83,24 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 							from: "/",
 							search: (prev) => ({ ...prev, panel: !prev.panel }),
 						}),
-					icon: <TableCellsIcon className="h-6 w-6 text-blue-900" />,
+					icon: <TableCellsIcon className="h-5 w-5 text-blue-900" />,
 				},
 			],
 		},
 	];
 
 	const latestData = [
-		{ label: `Last updated`, value: format(lastUpdated, `MMM do, yyyy`) },
 		{
-			label: `Newest leader`,
-			value: mostRecentLeader
-				? `${mostRecentLeader.name}, ${mostRecentLeader.Country.name}`
-				: `Unknown`,
+			Icon: ArrowPathIcon,
+			text: `Updated ${format(lastUpdated, `MMM do, yyyy`)}`,
 		},
 		{
-			label: `Took office`,
-			value: mostRecentLeader
-				? format(toCalendarDate(mostRecentLeader.tookOffice), `MMM do, yyyy`)
-				: `Unknown`,
+			Icon: UserCircleIcon,
+			text: `Newest: ${
+				mostRecentLeader
+					? `${mostRecentLeader.name}, ${mostRecentLeader.Country.name}`
+					: `Unknown`
+			}`,
 		},
 	];
 
@@ -138,8 +138,22 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 						leaveTo="-translate-x-full"
 					>
 						<DialogPanel className="h-full">
-							<div className="relative flex h-full w-80 shrink-0 flex-col items-center bg-white">
-								<div className="flex h-12 w-full items-center justify-end p-2">
+							<div className="relative flex h-full w-80 shrink-0 flex-col items-center bg-white md:w-104">
+								<div className="flex h-12 w-full items-center justify-between p-2">
+									<div className="flex items-center space-x-1">
+										{socials.map((x) => (
+											<a
+												key={x.title}
+												href={x.href}
+												className="rounded p-1.5 text-blue-900 transition duration-150 ease-in-out hover:rotate-12 hover:bg-gray-200"
+												target="_blank"
+												rel="noreferrer"
+											>
+												<span className="sr-only">{x.title}</span>
+												{x.svg}
+											</a>
+										))}
+									</div>
 									<button
 										title="Close Menu"
 										type="button"
@@ -164,7 +178,7 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 								<div className="h-0.5 w-full bg-linear-to-r from-blue-400 via-orange-400 to-red-400" />
 								<div className="flex h-full w-full flex-col justify-between overflow-auto bg-radial-[at_bottom_right] from-red-50 via-orange-50 to-blue-50 p-2">
 									<div>
-										<div className="mb-2 text-xs leading-6 font-semibold text-gray-900">
+										<div className="mb-1 text-xs leading-5 font-semibold text-gray-900">
 											Map Information
 										</div>
 										<div className="flex flex-col space-y-2 text-sm text-gray-900">
@@ -176,25 +190,22 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 											<p>
 												You can also click and drag the map to pan around, and
 												use the scroll wheel (or your fingers) to zoom in and
-												out.
-											</p>
-											<p>
-												The info panel and key are also both draggable and
+												out. The info panel and key are also both draggable and
 												toggleable.
 											</p>
 										</div>
 										{sections.map(({ title, options }) => (
 											<React.Fragment key={title}>
-												<div className="my-2 text-xs leading-6 font-semibold text-gray-900">
+												<div className="my-1 text-xs leading-5 font-semibold text-gray-900">
 													{title}
 												</div>
-												<div className="space-y-2">
+												<div className="space-y-1.5 md:space-y-1">
 													{options.map((x) => (
 														<button
 															type="button"
 															key={x.title}
 															onClick={x.onClick}
-															className="flex w-full items-center justify-between rounded-md border border-gray-400 bg-gray-200 p-2 text-center text-sm font-medium text-gray-900 transition duration-150 ease-in-out hover:bg-gray-300 active:scale-95"
+															className="flex w-full items-center justify-between rounded-md border border-gray-400 bg-gray-200 px-2 py-1.5 text-center text-sm font-medium text-gray-900 transition duration-150 ease-in-out hover:bg-gray-300 active:scale-95"
 														>
 															{x.title}
 															{x.icon}
@@ -212,12 +223,12 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 																}),
 															});
 														}}
-														className="flex w-full items-center justify-between rounded-md border border-gray-400 bg-gray-200 p-2 text-center text-sm font-medium text-gray-900 transition duration-150 ease-in-out hover:bg-gray-300 active:scale-95"
+														className="flex w-full items-center justify-between rounded-md border border-gray-400 bg-gray-200 px-2 py-1.5 text-center text-sm font-medium text-gray-900 transition duration-150 ease-in-out hover:bg-gray-300 active:scale-95"
 													>
 														Send Feedback
-														<ChatBubbleLeftEllipsisIcon className="h-6 w-6 text-blue-900" />
+														<ChatBubbleLeftEllipsisIcon className="h-5 w-5 text-blue-900" />
 													</button>
-													<div className="my-2 text-xs leading-6 font-semibold text-gray-900">
+													<div className="my-1 text-xs leading-5 font-semibold text-gray-900">
 														Read More
 													</div>
 													<button
@@ -233,29 +244,29 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 																}),
 															});
 														}}
-														className="plausible-event-name=Disclaimer flex w-full items-center justify-between rounded-md border border-gray-400 bg-gray-200 p-2 text-center text-sm font-medium text-gray-900 transition duration-150 ease-in-out hover:bg-gray-300 active:scale-95"
+														className="plausible-event-name=Disclaimer flex w-full items-center justify-between rounded-md border border-gray-400 bg-gray-200 px-2 py-1.5 text-center text-sm font-medium text-gray-900 transition duration-150 ease-in-out hover:bg-gray-300 active:scale-95"
 													>
 														Methodology Disclaimer
-														<ExclamationTriangleIcon className="h-6 w-6 text-blue-900" />
+														<ExclamationTriangleIcon className="h-5 w-5 text-blue-900" />
 													</button>
 													<a
-														className="flex w-full items-center justify-between rounded-md border border-gray-400 bg-gray-200 p-2 text-center text-sm font-medium text-gray-900 transition duration-150 ease-in-out hover:bg-gray-300 active:scale-95"
+														className="flex w-full items-center justify-between rounded-md border border-gray-400 bg-gray-200 px-2 py-1.5 text-center text-sm font-medium text-gray-900 transition duration-150 ease-in-out hover:bg-gray-300 active:scale-95"
 														href="https://www.caleblovell.com/blog/building-latamap-website"
 														target="_blank"
 														rel="noreferrer"
 													>
 														Website Building Process
-														<BookOpenIcon className="h-6 w-6 text-blue-900" />
+														<BookOpenIcon className="h-5 w-5 text-blue-900" />
 													</a>
 													<a
-														className="flex w-full items-center justify-between rounded-md border border-gray-400 bg-gray-200 p-2 text-center text-sm font-medium text-gray-900 transition duration-150 ease-in-out hover:bg-gray-300 active:scale-95"
+														className="flex w-full items-center justify-between rounded-md border border-gray-400 bg-gray-200 px-2 py-1.5 text-center text-sm font-medium text-gray-900 transition duration-150 ease-in-out hover:bg-gray-300 active:scale-95"
 														href="https://www.caleblovell.com/blog/going-viral-on-twitter"
 														target="_blank"
 														rel="noreferrer"
 													>
 														Going Viral on Twitter
 														<svg
-															className="h-6 w-6 text-blue-900"
+															className="h-5 w-5 text-blue-900"
 															fill="currentColor"
 															viewBox="0 0 24 24"
 															aria-hidden="true"
@@ -267,32 +278,13 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 											</React.Fragment>
 										))}
 									</div>
-									<div>
-										<div className="my-2 text-xs leading-6 font-semibold text-gray-900">
-											Latest Data
-										</div>
-										<dl className="space-y-1 text-sm">
-											{latestData.map(({ label, value }) => (
-												<div key={label} className="flex justify-between gap-4">
-													<dt className="shrink-0 text-gray-600">{label}</dt>
-													<dd className="text-right text-gray-900">{value}</dd>
-												</div>
-											))}
-										</dl>
-										<div className="flex items-center justify-center space-x-2 pt-2">
-											{socials.map((x) => (
-												<a
-													key={x.title}
-													href={x.href}
-													className="rounded p-2 text-blue-900 transition duration-150 ease-in-out hover:rotate-12 hover:bg-gray-200"
-													target="_blank"
-													rel="noreferrer"
-												>
-													<span className="sr-only">{x.title}</span>
-													{x.svg}
-												</a>
-											))}
-										</div>
+									<div className="mt-2 space-y-1 border-t border-gray-300 pt-2 text-sm text-gray-900">
+										{latestData.map(({ Icon, text }) => (
+											<div key={text} className="flex items-start gap-2">
+												<Icon className="mt-0.5 h-4 w-4 shrink-0 text-gray-600" />
+												<p>{text}</p>
+											</div>
+										))}
 									</div>
 								</div>
 							</div>
@@ -310,7 +302,7 @@ const socials = [
 		href: `https://twitter.com/CalebLovell`,
 		svg: (
 			<svg
-				className="h-6 w-6"
+				className="h-5 w-5"
 				fill="currentColor"
 				viewBox="0 0 24 24"
 				aria-hidden="true"
@@ -324,7 +316,7 @@ const socials = [
 		href: `https://github.com/CalebLovell`,
 		svg: (
 			<svg
-				className="h-6 w-6"
+				className="h-5 w-5"
 				fill="currentColor"
 				viewBox="0 0 24 24"
 				aria-hidden="true"
@@ -342,7 +334,7 @@ const socials = [
 		href: `https://www.linkedin.com/in/caleblovell/`,
 		svg: (
 			<svg
-				className="h-6 w-6"
+				className="h-5 w-5"
 				fill="currentColor"
 				aria-hidden="true"
 				xmlns="http://www.w3.org/2000/svg"
