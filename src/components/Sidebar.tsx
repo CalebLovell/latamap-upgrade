@@ -270,7 +270,10 @@ export const Sidebar = ({ lastUpdated, mostRecentLeader }: SidebarProps) => {
 									<div>
 										<div className="mt-2 space-y-1 text-sm text-gray-900">
 											{latestData.map(({ Icon, text }) => (
-												<div key={text} className="flex items-start gap-2">
+												<div
+													key={text}
+													className="flex items-start justify-center gap-2"
+												>
 													<Icon className="mt-0.5 h-4 w-4 shrink-0 text-gray-600" />
 													<p>{text}</p>
 												</div>
