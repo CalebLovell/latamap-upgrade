@@ -92,13 +92,6 @@ export const DisclaimerModal = () => {
 								icons in the data panel open the source behind each rating.
 							</Description>
 							<Description className="mb-2">
-								Roughly speaking, left means pushing for new values, right means
-								conserving existing ones, and center is a mix of both.
-								&#34;Colonial&#34; means the country was a colony with no leader
-								of its own to rate, and &#34;No Data&#34; means I found nothing
-								reliable enough to base a rating on.
-							</Description>
-							<Description className="mb-2">
 								This gets harder and more absurd the farther back in time you
 								go. The oldest political parties have often switched ideologies
 								and priorities significantly throughout their history, and
